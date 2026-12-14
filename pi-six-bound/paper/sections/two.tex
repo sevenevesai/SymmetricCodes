@@ -1,0 +1,48 @@
+\section{Two copies}\label{two:section}
+
+The scalar inequalities are a spin version of the enumerator test
+in~\cite[Appendix~A]{KT26}. We give the normalization used for
+both scalar ranges in Section~\ref{cert:section}.
+
+Let $\Pi_a$ project onto spin $a$ in $V_j^{\otimes2}$ and let
+$\Omega_2$ be the twirl of $P\otimes P$. Write
+\[
+ v_a=\operatorname{Tr}(\Pi_a\Omega_2),\qquad
+ \Omega_2=\sum_{a=0}^n v_a\Pi_a/D_a .
+\]
+Then $v\ge0$ and $\sum_a v_a=4$. Define matrices and vectors by
+\[
+ T_{\ell a}=D_\ell[j\,j\,a\,;\,j\,j\,\ell],\qquad
+ D_{aa}=(-1)^{n-a},\qquad
+ A=TDv,\qquad B=Tv,\qquad H=2B-A,
+\]
+where $D$ is diagonal.
+
+\begin{lemma}[Scalar separation]\label{two:test}
+For a code of distance at least $d$ we have $A,H\ge0$ and
+$H_\ell=0$ for $\ell<d$. In particular such a code cannot exist
+if some vector $y$ satisfies
+\[
+ y^T\begin{pmatrix}TD\\ 2T-TD\end{pmatrix}<0
+\]
+entrywise, with $y$ nonnegative except possibly in the first $d$
+positions of its second half.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{cross:pair}, specifically~\eqref{cross:theta}, $B$ gives the spin traces after applying
+$\Theta$ on the second factor of $\Omega_2$. The conversion between
+trace and normalized block coordinates accounts for the factor
+$D_\ell$ in $T$. Since $F_{12}$ acts by $D_{aa}$, the corresponding
+traces starting with $F_{12}\Omega_2$ give $A$.
+
+Before twirling, the first transformed operator is the orthogonal
+projector onto vectorizations of $P\operatorname{End}(V_j)P$.
+The second is $|\operatorname{vec}P\rangle\langle\operatorname{vec}P|$,
+as follows by expanding the swap in matrix units. Since
+$\|\operatorname{vec}P\|^2=2$, twice the first minus the second
+projects onto the traceless part with eigenvalue two there.
+By~\eqref{eq:kl} this part is orthogonal to tensor ranks below $d$.
+Spin traces are unchanged by twirling, proving all the assertions
+on $A,H$. Pairing with $y$ gives a nonnegative number, whereas the
+displayed strict inequality and $\sum_a v_a=4$ give a negative one.
+\end{proof}

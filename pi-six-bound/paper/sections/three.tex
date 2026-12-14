@@ -1,0 +1,93 @@
+\section{Three copies}\label{three:section}
+
+The moment here follows Zhang~\cite{Z26} and
+Xiang~\cite[Section~4]{X26}. We derive the equations in the
+coordinates of~\eqref{eq:blocks} and give a reduced positivity
+test for lengths $26,43,44$ in Section~\ref{cert:section}.
+
+Use the basis $((j j)a,j)J$, with labels
+$|J-j|\le a\le\min(n,J+j)$ in integer steps. Write $X_J$ for
+the blocks of the twirl of $P^{\otimes3}$. They are positive
+semidefinite and commute with both transpositions, which by~\eqref{cross:exchange} have matrices
+\[
+ \Delta_J(a,a)=(-1)^{n-a},\qquad
+ R_J(a,b)=(-1)^{n+a+b}\sqrt{D_aD_b}[j\,j\,a\,;\,j\,J\,b]
+\]
+for $F_{12},F_{23}$, respectively, with $\Delta_J$ diagonal.
+The range of the moment is orthogonal
+to the sign representation since $\bigwedge^3 C=0$.
+Partial time reversal on the third factor preserves positivity,
+since each rotated tensor cube is a product across this cut.
+
+For fixed pair spins $a,b$ let
+\[
+ W_{ab}(\ell,J)=(-1)^{j+J}\sqrt{D_\ell D_J}
+                    [a\,j\,J\,;\,j\,b\,\ell].
+\]
+Here $J$ admits both labels and $|a-b|\le\ell\le\min(a+b,n)$.
+Relative to~\eqref{cross:U} this drops a row sign $(-1)^{b+\ell}$.
+On the list $(X_J(a,b))_J$ the third-factor reversal $\Theta_3$
+therefore acts by $W_{ab}^T\operatorname{diag}((-1)^\ell)W_{ab}$.
+
+\begin{lemma}[One traced spin]\label{three:kl}
+Set $S_J=R_J-I/2$. For every admitted $\ell<d$,
+\begin{equation}\label{three:linear}
+ \sum_J W_{ab}(\ell,J)(S_JX_J)(a,b)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $E$ in a detected rank,
+\[
+ \operatorname{Tr}_3[(I\otimes I\otimes E)(F_{23}-I/2)P^{\otimes3}]
+ =P\otimes\left(PEP-\tfrac12\operatorname{Tr}(PE)P\right)=0 .
+\]
+The swap exchanges a retained spin with the traced spin. The
+identity holds for every collective rotation of $P$, so we may
+twirl. Vectorize the operator before inserting $E$. Vanishing of
+the contractions for all $E$ of tensor rank $\ell$ is equivalent
+to zero component on spin $\ell$ for the third ket and bra, since
+that rank is closed under adjoints. In a singlet the remaining
+ket and bra must couple to the same spin. By~\eqref{cross:U}
+their joint coefficient is the left side of~\eqref{three:linear}
+up to the row sign.
+\end{proof}
+
+Choose real multipliers $\lambda_{\ell ab}$ for $a\le b$ in~\eqref{three:linear}. Define upper triangular $Z_J$ by
+$Z_J(a,b)=\sum_{\ell<d}W_{ab}(\ell,J)\lambda_{\ell ab}$ there.
+Choose symmetric $Y_J\succeq0$ commuting with the first swap.
+For each block, suppress the label $J$, write $D=\Delta_J$,
+and put
+\[
+ M=SZ+Z^TS-2(\Theta_3Y)_J,\qquad
+ M_0=(M+DMD)/2,\qquad
+ H=[M+2RM_0R]_{+,+}.
+\]
+The subscript restricts to indices of positive swap sign.
+
+\begin{proposition}[Three-copy separation]\label{three:test}
+If $H\succ0$ in every nonempty restriction, no code of the stated
+length and distance at least $d$ exists.
+\end{proposition}
+\begin{proof}
+Summing the trace pairings of $M$ with $X$ gives at most zero by
+Lemma~\ref{three:kl}, self-adjointness of $\Theta_3$ and positivity
+of $\Theta_3 X$. Averaging $M$ by conjugation under the six
+permutations preserves this pairing. Its average is
+$(M_0+RM_0R+DRM_0RD)/3$ by the three cosets of $\{I,D\}$.
+The positive-swap compression of this average equals $H/3$.
+
+The average commutes with the permutations, so it preserves the
+orthogonal complement of the sign-isotypic part. Let $E$ be the
+span of the eigenvectors with eigenvalue at most zero of the
+average restricted to this complement. Then $E$ is invariant
+under the permutations. It contains no nonzero vector of positive
+swap sign by the hypothesis on $H$. Hence $D$ acts on $E$ by $-I$.
+Conjugacy gives the same for every transposition, so $E$ lies in
+the sign-isotypic part and $E=0$. This proves strict positivity
+off the sign-isotypic part. If the restriction to positive swap
+sign is empty, the same argument shows that the block is entirely
+sign-isotypic, so the moment vanishes there. The pairing with $X$
+must therefore be positive, since the moment is supported off the
+sign-isotypic part and is nonzero, its operator trace
+$\sum_J\sqrt{D_J}\operatorname{Tr}X_J$ being eight.
+\end{proof}

@@ -1,0 +1,123 @@
+\section{Introduction}\label{sec:introduction}
+
+A symmetric qubit code of length $n$ is a complex two-plane $C$
+in $\operatorname{Sym}^n(\mathbb C^2)$. In particular every physical
+permutation acts as the identity on the code. Write $P$ for the
+orthogonal projector onto $C$. Its distance is
+\[
+ d(C)=\min\{|\operatorname{supp} E|: PEP\notin\mathbb C P\},
+\]
+where $E$ runs through operators on $n$ qubits. Thus $d(C)\ge d$
+is equivalent to correction of every erasure of $d-1$ sites by the
+Knill--Laflamme condition~\cite{KL97}. In the symmetric space it
+also gives correction of $d-1$ deletions, since permuting the
+deleted sites to the end fixes the code.
+
+For a subgroup of $\mathrm{SO}(3)$ we use the collective action of
+its preimage in $\mathrm{SU}(2)$. Invariance means preservation of
+the subspace. The octahedral group $O$ consists of the rotations of
+a cube with faces perpendicular to the coordinate axes.
+
+\begin{theorem}\label{thm:main}
+Every symmetric qubit code of distance at least six has length at
+least $28$. At length $28$ there are exactly two such codes invariant
+under the rotation group $O$ of a cube with faces perpendicular to
+the coordinate axes. They are complex conjugates in the computational basis
+and have distance six. Every symmetric qubit code of distance at
+least eight has length at least $47$, and there is a symmetric
+qubit code of distance eight at length $49$.
+\end{theorem}
+
+Both lower bounds allow degenerate codes with no prescribed
+collective symmetry. The lower bound at distance six was proved
+earlier by Yu~\cite[Theorem~1]{Y26}, in the two-mode formulation of
+Corollary~\ref{cor:loss}. The count at $28$ imposes $O$ with fixed axes.
+The existence of distance-eight codes at $47$ or $48$ is open.
+
+A fixed-number two-mode code lies in the span of the Fock states
+$|n-w,w\rangle$ of total photon number $n$. For up to $t$ losses
+the errors span the monomials in the two annihilation operators of
+total degree at most $t$. This matches physical photon loss with
+equal rates in the two modes, since each Kraus operator is such a
+monomial times the no-jump factor of the total photon number, and
+that factor is a scalar at fixed total photon number.
+
+\begin{corollary}\label{cor:loss}
+The minimum total photon number of a two-dimensional fixed-number
+two-mode code correcting all losses of at most five photons is $28$.
+For at most seven losses the minimum lies in $\{47,48,49\}$.
+\end{corollary}
+\begin{proof}
+Identify the unit Dicke vector of weight $w$ with $|n-w,w\rangle$.
+For any $t\le n$, contraction by a fixed string of length $t$ and
+weight $a$ agrees with annihilation of $t-a$ photons from the first
+mode and $a$ from the second, multiplied by $\sqrt{(n-t)!/n!}$.
+Both give output weight $w-a$, with squared contraction coefficient
+$\binom{n-t}{w-a}/\binom nw$ using zero for an inadmissible weight.
+Thus products of errors for each common total $t$ give exactly the
+compression tests on $t$ sites, up to scale. Different totals give
+orthogonal outputs. Apply~\cite{KL97} and Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{History and significance.}
+Bond et al.~\cite{BMOSV26} conjecture from numerical searches that
+a symmetric qubit code correcting $d-1$ deletions has length at
+least $(3d^2+1)/4$ at every distance $d$. Their
+Conjecture~3.1~\cite{BMOSV26} is stated for odd $d=2t+1$ and
+bounds the distance of every such code by $d\le\sqrt{12n-3}/3$,
+which already requires length at least $28$ at $d=6$ and $49$ at
+$d=8$. Giannisis Manes, Subramanian and Jiang~\cite[Supplement,
+Conjecture~5]{GMSJ26} state the minimum $\lceil(3d^2+1)/4\rceil$
+at every distance and note that it matches the conjecture of Bond
+et al. They give an exact octahedral construction for $(28,6)$
+and report scalar lower bounds of $26$ and $43$ qubits at
+distances six and eight, respectively~\cite[Supplement, Section~VII]{GMSJ26}.
+Zhang~\cite{Z26} and Xiang~\cite{X26} report exact minimum lengths
+at distances five and seven, respectively.
+Yu~\cite[Theorem~1]{Y26} closed the two-length gap at distance six,
+which confirms the conjectured minimum of both at that distance. Yu
+excludes $26$ and $27$ photons in the two-mode formulation by dual
+certificates for a three-copy moment of the code projector with
+positivity conditions after partial
+transposition~\cite[Proposition~1]{Y26}. We prove the same exclusion
+with other certificates, a three-copy test on one swap eigenspace at
+length $26$ and a four-copy test at length $27$, and we classify the
+octahedral solutions at length $28$. At
+distance eight we exclude the next four lengths beyond the scalar
+test. Giannisis Manes et al.\ report a $(49,8)$ code found
+numerically and checked by a numerical Knill--Laflamme
+residual~\cite[Supplement, Table~S1]{GMSJ26}. We give an existence
+proof at that length. The conjectured minimum fails at distance nine,
+where He~\cite[Theorem~1]{H26} constructed a code correcting four
+errors on $59<61$ qubits.
+
+\paragraph{Proof strategy.}
+We start with the spin enumerators of Kubischta and
+Teixeira~\cite[Appendices~A--B]{KT26}. We then use a three-copy
+moment of the code projector as in~\cite{Z26,X26} and Xiang's
+four-copy moment of an alternating pair~\cite[Section~5]{X26}.
+We give separating forms in orthonormal spin coordinates.
+The three-copy test at $26,43,44$ uses only a compression to one
+swap eigenspace. The four-copy test at $27,45,46$ uses a
+penalty vanishing on the physical
+moment, so its verification needs neither an algebraic basis for the
+Pl\"ucker space nor couplings to lower moments. Integer bounds on
+recoupling errors suffice in both cases. At length $28$ the
+reduction of octahedral invariance to a projective plane and two
+scalar lines follows~\cite[Supplement, Section~VII.C]{GMSJ26}.
+The new step is the exhaustive solution. Elimination on the
+plane gives a cubic with just one admissible root, so exactly two
+planes have distance six.
+At length $49$ we restrict the two words to a five-column family
+and solve eight real quadratic equations by contraction.
+
+\paragraph{Organization.}
+Section~\ref{sec:setup} gives the detection equations.
+Section~\ref{cross:section} fixes the recoupling conventions.
+Sections~\ref{two:section} to~\ref{four:section} derive the three
+separation criteria. Section~\ref{cert:section} gives the finite
+certificates and their error bounds. Section~\ref{end:section}
+assembles the lower bounds. Section~\ref{oct:section} supplies the
+two sharp examples. Section~\ref{nine:section} gives the
+distance-eight code and completes the proof.
+Section~\ref{open:section} records remaining questions.

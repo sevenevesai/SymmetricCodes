@@ -1,0 +1,92 @@
+\section{Crossing and partial time reversal}\label{cross:section}
+
+The spin changes of basis in the three tests use the same
+recoupling identity. We specify the phases, since a partial
+transpose and a change of tensor pairing give different matrices.
+
+Write $J_s|s,m\rangle=(-1)^{s-m}|s,-m\rangle$. This real unitary
+intertwines the conjugate representation with the original one.
+On a direct sum of inequivalent spins take $J$ to be the direct sum
+of the $J_s$. Define $\Theta(A)=JA^T J^\dagger$, using the magnetic
+basis for transpose. We apply this map on specified factors and the
+identity elsewhere. In each application $J^T=\pm J$ with one common
+sign. The partial map is an orthogonal involution for the
+Hilbert--Schmidt inner product, hence self-adjoint. It commutes with
+twirling and preserves positivity on sums of positive product
+operators across the indicated cut.
+
+Denote a $6j$ symbol by
+\[
+ [a\,b\,c\,;\,d\,e\,f]=
+ \begin{Bmatrix}a&b&c\\d&e&f\end{Bmatrix}.
+\]
+We use the usual Racah formula~\cite[Chapter~9]{VMK88}, also
+given in \href{https://dlmf.nist.gov/34.4.E2}{DLMF (34.4.2)}.
+The overlap between $((x y)p,z)w$ and $(x,(y z)q)w$ is
+\[
+ (-1)^{x+y+z+w}\sqrt{D_pD_q}\,[x\,y\,p\,;\,z\,w\,q].
+\]
+The magnetic label of the final spin is common and suppressed.
+Exchanging rows of a coupled pair $(x y)p$ costs the phase
+$(-1)^{x+y-p}$. Thus the overlap between $((x y)p,z)w$ and
+$((x z)q,y)w$ is
+\begin{equation}\label{cross:exchange}
+ (-1)^{y+z+p+q}\sqrt{D_pD_q}\,[x\,y\,p\,;\,w\,z\,q].
+\end{equation}
+Indeed, first interchange $x,y$, apply association, then interchange
+$y,q$ and use column symmetry of the symbol.
+
+Consider the invariant matrix units of~\eqref{eq:blocks},
+\[
+ E^K_{ab,ce}=\frac{1}{\sqrt{D_K}}
+ \sum_m |(a b)K,m\rangle\langle(c e)K,m|.
+\]
+Vectorize by $|u\rangle\langle v|\mapsto u\otimes J\bar v$, taking
+the product of the two spin maps on a coupled pair. This product
+acts as the spin map in each coupled summand by the simultaneous
+magnetic reversal identity for Clebsch--Gordan coefficients.
+Consequently $E^K_{ab,ce}$ vectorizes to the unit singlet
+$((a b)K,(c e)K)0$.
+
+\begin{lemma}[Two pairings]\label{cross:pair}
+The coefficient of $((a c)L,(b e)L)0$ in this vectorized matrix
+unit is
+\begin{equation}\label{cross:U}
+ U_{abce}(L,K)=(-1)^{b+c+K+L}\sqrt{D_KD_L}
+                  [a\,b\,K\,;\,e\,c\,L].
+\end{equation}
+For fixed external spins $U$ is orthogonal. If $b=e=j$, partial
+time reversal on the second factor has matrix
+$U^T\operatorname{diag}((-1)^L)U$ on these units. If all four
+spins are integers or all four are half-odd-integers, the
+coefficient from $E^K_{ab,ce}$ to $E^L_{ae,cb}$ under the same
+operation is
+\begin{equation}\label{cross:theta}
+ \sqrt{D_KD_L}\,[a\,b\,K\,;\,c\,e\,L].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Coupling the first three factors to $e$ and the fourth to total
+zero gives the same singlet. For example, with $m+\gamma+\delta=0$,
+the two coefficients on spins $K,c,e$ are equal by cyclic symmetry
+of the $3j$ symbol,
+\[
+ \frac{(-1)^{K-m}}{\sqrt{D_K}} C^{K,-m}_{c\gamma,e\delta}
+ =
+ \frac{(-1)^{e+\delta}}{\sqrt{D_e}} C^{e,-\delta}_{Km,c\gamma}.
+\]
+Now~\eqref{cross:exchange} gives~\eqref{cross:U}. Both pairings are
+orthonormal bases of the singlet space.
+
+On the vectorized factors, time reversal on the second module
+exchanges factors two and four and supplies $(-1)^{2b}$, since
+$J_b^2=(-1)^{2b}I$. For $b=e=j$ the exchange on their spin-$L$
+summand gives $(-1)^{2j-L}$, proving the diagonal formula. For the
+direct coefficient, reverse the incoming bra order, use
+$U_{abec}(L,K)$, then reverse the outgoing bra order. The total
+phase exponent is
+\[
+ 2b+(c+e-K)+(b+e+K+L)+(c+b-L)=4b+2c+2e .
+\]
+Under the stated parity condition this is even.
+\end{proof}

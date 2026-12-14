@@ -1,0 +1,20 @@
+name: Certificates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pi-six-bound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -O -S pi-six-bound/replay.py
+      - run: python -O -S pi-six-bound/reject.py
+      - run: python -O pi-six-bound/controls.py
+      - run: python -O -S pi-eight-bound/replay.py 0 43 44
+      - run: python -O -S pi-eight-bound/fortynine.py
+      - run: python -O -S pi-eight-bound/challenge.py
+      - run: python -O pi-eight-bound/interval.py 0 26 43 44 27

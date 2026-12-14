@@ -1,0 +1,120 @@
+\section{Four copies}\label{four:section}
+
+The last test uses the alternating-pair construction and
+lifted detection identity of Xiang~\cite[Section~5]{X26}. We give
+the argument, then derive a dual test on the entire space of two
+alternating pairs. Section~\ref{cert:section} verifies the test at
+lengths $27,45,46$.
+
+\subsection{The physical moment}
+
+Let $W_\pm$ be the two swap eigenspaces of $V_j^{\otimes2}$,
+with projections $\Pi_\pm$ and spin labels
+$\mathcal A_\pm=\{a:0\le a\le n,\ (-1)^{n-a}=\pm1\}$. For an
+orthonormal basis $f,g$ of $C$ put
+\[
+ \phi=(f\otimes g-g\otimes f)/\sqrt2,\qquad
+ \rho=|\phi\rangle\langle\phi|,\qquad x=\phi\otimes\phi .
+\]
+Twirl $|x\rangle\langle x|=\rho\otimes\rho$ to obtain $\Sigma$,
+with blocks $X_K$ on $W_-\otimes W_-$. The moment is positive
+semidefinite with trace one. Partial time reversal $\Theta_{34}$
+on the second alternating pair preserves its positivity by the
+product form before averaging. In the coupled basis of a pair the
+spin map is $\bigoplus_{b\in\mathcal A_-}J_b$. Thus~\eqref{cross:theta} gives $\Theta_{34}$.
+
+Let $\Pi_{\sigma\tau}=\Pi_\sigma^{(12)}\Pi_\tau^{(34)}$.
+In the full four-spin basis $((j j)a,(j j)b)K$, denote the matrix
+of $F_{23}$ by $R^{(4)}_K$. Define its two submatrices
+\[
+ M_K=R^{(4)}_K[--,--],\qquad B_K=R^{(4)}_K[++,--],
+\]
+where the signs select the pair spins. To compute the swap in
+these coordinates, put
+\[
+ C^{aK}_{bJ}=(-1)^{a+n+K}\sqrt{D_bD_J}[a\,j\,J\,;\,j\,K\,b].
+\]
+This is the association coefficient to the basis
+$(((j j)a,j)J,j)K$. Hence, with $R_J$ from
+Section~\ref{three:section},
+\begin{equation}\label{four:swap}
+ R^{(4)}_K(ab,ce)=\sum_J C^{aK}_{bJ} R_J(a,c) C^{cK}_{eJ}.
+\end{equation}
+
+\begin{lemma}[Alternation and detection]\label{four:kl}
+The blocks obey $M_KX_K=X_K/2$. For any $E,F$ of tensor ranks
+below $d$,
+\begin{equation}\label{four:tr}
+ \operatorname{Tr}_{34}\big[(I\otimes I\otimes E\otimes F)
+                  \Pi_{++}F_{23}\Sigma\big]=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the two-letter basis $f,g$ write
+$x_{ijkl}=\epsilon_{ij}\epsilon_{kl}/2$ with
+$\epsilon_{12}=-\epsilon_{21}=1$ and zero diagonal. Alternating
+$F_{23}x$ on each pair gives $x/2$ by
+$\epsilon_{ik}\epsilon_{jl}-\epsilon_{il}\epsilon_{jk}
+=\epsilon_{ij}\epsilon_{kl}$. Averaging gives the first identity.
+
+The vector $x$ is fixed by $(13)(24)$, so $F_{23}x$ is fixed by
+$(12)(34)$. In particular projecting its first pair to $W_+$
+already puts its second pair in $W_+$. Before this projection we
+have
+\[
+ \operatorname{Tr}_{34}\big[(I\otimes I\otimes E\otimes F)
+                       F_{23}|x\rangle\langle x|\big]
+       =c(E)c(F)\rho/2 .
+\]
+Indeed both ket and bra are in $C^{\otimes4}$, so~\eqref{eq:kl}
+replaces $E,F$ by their scalars in the trace. Tracing factor four
+of $\rho$ gives $P/2$ on factor three. Tracing the swap against
+$P/2$ multiplies the second factor by $P/2$, giving $\rho/2$.
+The first-pair projection kills this operator on the left. Every
+rotated code satisfies the same identity after projection.
+This proves~\eqref{four:tr}.
+\end{proof}
+
+\subsection{Recoupled constraints}
+
+For $a,b\in\mathcal A_+$ and $c,e\in\mathcal A_-$, write $ab,ce$
+for the two pair labels. For each admitted $L$, $a,c$ and pair
+of ranks $p,q<d$ coupling to $L$, we obtain
+\begin{equation}\label{four:linear}
+ \sum_{K,b,e} U_{abce}(L,K)\,R^{(4)}_L(be,pq)
+                 (B_KX_K)(ab,ce)=0 .
+\end{equation}
+To see this, $\Pi_{++}F_{23}\Sigma$ maps $--$ to $++$ with blocks
+$B_KX_K$. Vectorization and~\eqref{cross:U} couple the first ket
+and bra spins $a,c$ to $L$ and the remaining spins $b,e$ to $L$.
+In the latter coupling the four slots are the two kets followed
+by the two vectorized bras. Testing against ranks $p,q$ couples
+each ket with its own bra. The change to this pairing exchanges
+the two middle slots and has entries $R^{(4)}_L(be,pq)$.
+As in Lemma~\ref{three:kl}, contraction against every component
+in those ranks forces the singlet coefficient to vanish by~\eqref{four:tr}. We use just the equations with $p<q$ or with
+$p=q$ and $L$ odd. Necessity of this subset suffices.
+
+\begin{proposition}[Four-copy separation]\label{four:test}
+Choose real multipliers $\lambda_{L,ac,pq}$ for the indicated
+equations and define
+\[
+ \Lambda_K(ab,ce)=\sum_{L,p,q}U_{abce}(L,K)
+                R^{(4)}_L(be,pq)\lambda_{L,ac,pq}.
+\]
+Suppose there are real symmetric blocks $Y_K\succeq0$ on $--$
+and a real number $\eta$ such that in every nonempty block
+\begin{equation}\label{four:dual}
+ H_K=B_K^T\Lambda_K+\Lambda_K^TB_K-2(\Theta_{34}Y)_K
+                      +\eta(I-2M_K)\succ0 .
+\end{equation}
+Then no code of the stated length and distance at least $d$ exists.
+\end{proposition}
+\begin{proof}
+Pair~\eqref{four:dual} with $X$ and sum over $K$. The first two
+terms give zero by~\eqref{four:linear}. The last gives zero by
+Lemma~\ref{four:kl}. The remaining term gives
+$-2\langle Y,\Theta_{34}X\rangle\le0$. Strict positivity of $H_K$
+contradicts positivity of the moment, which is nonzero since its
+operator trace is one.
+\end{proof}

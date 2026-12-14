@@ -1,0 +1,172 @@
+\section{Finite certificates}\label{cert:section}
+
+We now verify the separating inequalities for both distances.
+The supplementary integer lists supply the multipliers.
+We specify their order and the full arithmetic test so the finite
+part of the argument can be repeated independently.
+
+\subsection{Data and arithmetic}
+
+Table~\ref{cert:table} gives the sizes. All indices increase
+lexicographically within a list unless another order is indicated.
+All supplied integers have absolute value below $2^{40}$.
+The entries of $Y$ in the last two lists are recorded after
+division by a common factor. Restore this factor before the tests.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrrrr}
+\toprule
+$d$ & $n$ & Copies & Weights & Entries of $Y$ & Factor & Maximum\\
+\midrule
+6 & $6$--$25$ & 2 & 660 & 0 & 1 & 131241829\\
+6 & 26 & 3 & 510 & 2744 & 1 & 202839092\\
+6 & 27 & 4 & 3882 & 84917 & 1 & 312408781\\
+\midrule
+8 & $8$--$42$ & 2 & 1820 & 0 & 1 & 289905401\\
+8 & 43 & 3 & 1450 & 11385 & 1 & 276669273\\
+8 & 44 & 3 & 1486 & 12167 & 1 & 1501847869\\
+8 & 45 & 4 & 20748 & 1029227 & 512 & 654949817\\
+8 & 46 & 4 & 21260 & 1146665 & 64 & 1708777054\\
+\bottomrule
+\end{tabular}
+\caption{Scalar or detection weights, independent entries of $Y$,
+and maximum absolute value after restoring the factor.}\label{cert:table}
+\end{table}
+
+The scalar list gives $2(n+1)$ entries of $y$ at each $n$ in
+increasing order. For three copies read first $(a,b,\ell)$ with
+$a\le b$, $|a-b|\le\ell\le\min(a+b,n,d-1)$. Next read the upper
+triangles of $Y_J$ in increasing $J$, positive swap sign followed
+by negative sign for each $J$. Entries between signs vanish.
+
+For four copies take $\eta=2^{90}$. Read $(L,a,c,p,q)$
+in~\eqref{four:linear} with $1\le L\le 2d-2$, using only the indicated
+subset and admissible couplings $(a,c,L),(p,q,L)$. At $45,46$
+these weights fill the first line of the list, the second line
+holds only the factor in Table~\ref{cert:table}, and the remaining
+lines hold the entries of $Y$ divided by that factor. At $27$ the
+list is read as one sequence of integers without a factor.
+Then for
+$K=0,\ldots,2(n-1)$ take the upper triangle of $Y_K$ on $--$.
+Identify $(a,b,c,e)$ with $(b,a,e,c)$ and with its transpose
+$(c,e,a,b)$, reading just the first occurrence of each orbit.
+The same symmetries hold after $\Theta_{34}$ by~\eqref{cross:theta}
+and the symmetries of the $6j$ symbol.
+
+In the Racah formula each triangular factor is the square root
+of a rational and the sum is integral. Indeed the denominator
+factorial arguments in the term with numerator $(z+1)!$ sum to
+$z$, so the quotient is $(z+1)$ times a multinomial coefficient.
+The scalar symbols are rational since the four triangular factors
+come in equal pairs. For all other calculations, each elementary
+recoupling coefficient, including its dimension factors, has form
+$s\sqrt{p/q}$ with $p\ge0$, $q>0$ integers and $s\in\{0,\pm1\}$.
+Replace it by
+\[
+ 2^{-h}s\left\lfloor\sqrt{\left\lfloor2^{2h}p/q\right\rfloor}
+                          \right\rfloor .
+\]
+This incurs entrywise error less than $2^{-h}$ and preserves the
+absolute bound one. We apply the rule to $R_J,W_{ab},C^{aK}_{bJ}$,
+$U$ and the direct coefficients in~\eqref{cross:theta} as needed.
+Products and sums of the replacements are exact.
+
+\begin{lemma}[Precision for three copies]\label{cert:three}
+With $h=100$, the error in each $H$ of
+Proposition~\ref{three:test} has operator norm less than one.
+\end{lemma}
+\begin{proof}
+Put $m=n+1\le49$. Each entry of $M$ sums at most $4m^2$ products,
+counting repeated terms, since each internal label in $SZ$ or
+$\Theta_3Y$ has at most $m$ choices. The selection of equal swap
+signs in $M_0$ just zeros entries. Each entry of $H$ thus sums
+at most $12m^4$ products. Each has one integer multiplier and at
+most four recoupling factors, allowing a shift by $-1/2$ on the
+diagonal of $R_J$. Each factor has modulus at most two before and
+after replacement. Telescoping and bounding the operator norm by
+$m$ times the maximum entry gives error at most
+$12m^5\cdot 2^{40}\cdot 4\cdot2^3\cdot2^{-100}<1$.
+\end{proof}
+
+\begin{lemma}[Precision for four copies]\label{cert:four}
+Use $h=144$ in~\eqref{four:dual} and round each resulting entry
+down to the nearest integer. In a block of size $r$ the total error
+in operator norm is less than $2r$.
+\end{lemma}
+\begin{proof}
+Put $m=n+1\le49$ and take $d\le8$. In one entry of $B^T\Lambda$
+there are at most $m^2$ intermediate pairs, $(2d-1)d^2$ choices for $L,p,q$, and
+$m^2$ choices for the two intermediate spins in the two applications
+of~\eqref{four:swap}. Each product has at most seven elementary
+factors. In the reversal there are fewer than $2m$ choices for the
+summed spin. The penalty uses at most $m$ products of three factors.
+Since each factor has modulus at most one, the entry error before
+rounding is bounded by
+\[
+ 2^{-144}\big(14m^4(2d-1)d^2\,2^{40}
+             +4m\,2^{40}+6m\,2^{90}\big)<1 .
+\]
+Rounding adds less than one. The maximum absolute row sum is
+therefore less than $2r$.
+\end{proof}
+
+\subsection{Strict positivity}
+
+For small integer matrices we use leading principal minors. For
+large ones we use the following integer test.
+
+\begin{lemma}[Integer triangular test]\label{cert:chol}
+Let $A$ be a symmetric integer matrix of size $r$, let $b$ be a
+nonnegative integer, and set $P_0=2^{80}$,
+$Q=P_0^2(A-(b+1)I)$. Form the lower triangle column by column,
+putting
+\[
+ \begin{split}
+ t_i&=Q_{ii}-\sum_{k<i}L_{ik}^2,\qquad
+ L_{ii}=\lfloor\sqrt{t_i}\rfloor,\\
+ L_{ji}&=\left\lfloor\frac{Q_{ji}-\sum_{k<i}L_{jk}L_{ik}}
+                              {L_{ii}}\right\rfloor \quad(j>i).
+ \end{split}
+\]
+If $t_i>0$ and $0<2rL_{ii}<P_0^2$ at every step, then $A\succ bI$.
+\end{lemma}
+\begin{proof}
+The diagonal residual $t_i-L_{ii}^2$ is integral and at most
+$2L_{ii}$. In the same column below the diagonal, the residual
+is between zero and $L_{ii}-1$. By symmetry every absolute row
+sum of $Q-LL^T$ is less than $P_0^2$. Thus $Q\succ-P_0^2 I$,
+which gives the claim.
+\end{proof}
+
+\begin{proposition}[Verified inequalities]\label{cert:result}
+The supplied integer lists satisfy the separation hypotheses of
+Lemma~\ref{two:test} and Propositions~\ref{three:test}
+and~\ref{four:test} at the lengths of Table~\ref{cert:table}.
+\end{proposition}
+\begin{proof}
+The following are finite integer and rational calculations with the
+supplementary data.
+\begin{enumerate}
+\item Throughout both scalar ranges the sign test on $y$ passes and all
+$n+1$ entries of $y^T\binom{TD}{2T-TD}$ are strictly negative.
+\item At $n=26,43,44$ each nonempty diagonal sign block of
+$Y_J$ has positive leading minors. For each nonempty restriction
+in Proposition~\ref{three:test}, the dyadic $H-I$, scaled by
+$2^{400}$, has positive leading minors. There are $39,65,67$
+restrictions, with largest sizes $14,22,23$, respectively. To
+compute the minors, start with previous pivot one, replace the
+trailing matrix at each step by
+$(a_{11}a_{ij}-a_{i1}a_{1j})_{i,j>1}$ divided by the previous
+pivot, and retain $a_{11}$ as the new pivot. The determinant
+identity for bordered minors gives successive leading determinants
+as pivots. Lemma~\ref{cert:three} now applies.
+\item At $n=27,45,46$ all blocks pass Lemma~\ref{cert:chol} on
+$Y_K$ with $b=0$ and on the rounded $H_K$ with $b=2r$. There
+are $53,89,91$ blocks, with largest sizes $131,353,368$,
+respectively. Lemma~\ref{cert:four} gives strict positivity of
+the original $H_K$.
+\end{enumerate}
+These tests prove the required inequalities. The supplied verification
+procedure implements the indicated loops.
+\end{proof}

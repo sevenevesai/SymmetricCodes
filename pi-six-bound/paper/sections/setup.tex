@@ -1,0 +1,63 @@
+\section{Detection and invariant moments}\label{sec:setup}
+
+We put the compression tests in two forms. The spin formulation
+from~\cite[Theorem~B1]{KT26} gives the constraints for the lower
+bound. String coordinates give the equations for
+Sections~\ref{oct:section} and~\ref{nine:section}.
+
+Let $V_s$ denote the spin-$s$ representation of dimension $D_s=2s+1$.
+Set $j=n/2$, so that $V_j=\operatorname{Sym}^n(\mathbb C^2)$.
+A triple $(a,b,c)$ is admissible if $|a-b|\le c\le a+b$ and
+$a+b+c$ is integral. We use real Condon--Shortley coefficients
+for the orthogonal decomposition
+$V_a\otimes V_b=\bigoplus_c V_c$, summing over admissible triples.
+Throughout, missing channels have coefficient zero. By tensor rank
+$\ell$ on $V_j$ we mean the spin-$\ell$ summand of
+$\operatorname{End}(V_j)$ under conjugation. Each occurs once for
+$0\le\ell\le n$.
+
+\begin{lemma}[Two forms of the detection equations]\label{eq:detection}
+Let $0\le t\le n$. Distance greater than $t$ is equivalent to
+\begin{equation}\label{eq:kl}
+ PEP=c(E)P,\qquad c(E)=\tfrac12\operatorname{Tr}(PE),
+ \qquad E\text{ of tensor rank }\ell\le t .
+\end{equation}
+For an orthogonal basis $f,g$ of equal norm, let $f_i,g_i$ be the
+amplitudes at each individual string of weight $i$. Put
+\[
+ L_{ab}^{t}(f,g)=\sum_{h=0}^{n-t}\binom{n-t}{h}
+                     \overline{f_{h+a}}g_{h+b}.
+\]
+The same condition is equivalent to $L_{ab}^{t}(f,g)=0$ and
+$L_{ab}^{t}(f,f)=L_{ab}^{t}(g,g)$ for $0\le a,b\le t$.
+\end{lemma}
+\begin{proof}
+Permute the support to the first $t$ sites, tensoring with identities
+when necessary. Only the compression to $V_{t/2}$ on these sites
+matters. The subsequent map from $\operatorname{End}(V_{t/2})$
+to $\operatorname{End}(V_j)$ is equivariant and injective. Indeed
+expectation in $z^{\otimes n}$ gives expectation in $z^{\otimes t}$
+times $\|z\|^{2(n-t)}$. The coefficients in $z,\bar z$ recover all
+matrix entries by polynomial independence. Multiplicity one then
+identifies the image with the ranks $0,\ldots,t$. This
+proves~\eqref{eq:kl}, including the scalar by taking traces. A matrix unit
+between strings of weights $a,b$ gives $L_{ab}^{t}$ by summing over
+the remaining sites. Taking adjoints supplies the reverse
+off-diagonal equations.
+\end{proof}
+
+Write $F_{rs}$ for the transposition of factors $r,s$.
+A twirl is the Haar probability average of conjugation by the same
+rotation on every factor. We write the resulting invariant operator
+in the form
+\begin{equation}\label{eq:blocks}
+ \bigoplus_K X_K\otimes I_{D_K}/\sqrt{D_K}
+\end{equation}
+with multiplicities first. The Hilbert--Schmidt inner product becomes
+the sum of the block inner products. Positive semidefiniteness amounts
+to $X_K\succeq0$ for every $K$. We use $A\succeq B$ for positivity
+of $A-B$ and $\succ$ for positive definiteness. We can replace the
+blocks by their real parts throughout the separating inequalities.
+Indeed complex conjugation preserves positivity and all the linear
+constraints below have real coefficients in the coupled basis.
+This step takes place after forming the moment of a complex code.

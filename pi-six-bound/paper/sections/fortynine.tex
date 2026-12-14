@@ -1,0 +1,100 @@
+\section{A certificate at length forty-nine}\label{nine:section}
+
+The proposed length at distance eight is $49$~\cite[Supplement,
+Conjecture~5]{GMSJ26}. Giannisis Manes, Subramanian and Jiang
+report a binary-octahedral code at this length found numerically,
+with a numerical Knill--Laflamme residual and no
+proof~\cite[Supplement, Table~S1]{GMSJ26}. Here we give a short
+existence proof using only the string equations of
+Lemma~\ref{eq:detection}. The
+parameters specify two words without any assumption on their
+rotation group.
+
+Use five columns indexed in the order
+\[
+  (j,h)=(20,2),(36,6),(28,2),(24,2),(16,4).
+\]
+In each column set the amplitude at each string of weight $w$ to
+\[
+ F_{w,(j,h)}=2^h\left(2^{24}\mathbf 1_{w=j}+
+  2\mathbf 1_{4\mid w}\,[y^j](1-y)^w(1+y)^{49-w}\right).
+\]
+For $u\in\mathbb R^9$ indexed from zero put
+\[
+ z=(u_0,u_1+i u_5,u_2+i u_6,u_3+i u_7,u_4+i u_8)^T,\qquad
+ f=Fz,\qquad g_w=f_{49-w}.
+\]
+The two words have equal norms. Their weights are $0$ and $1$
+modulo four, respectively, so they are orthogonal.
+
+\begin{proposition}[A quadratic system]\label{nine:code}
+Some $u$ in the following box gives a code of distance eight.
+Its first coordinate is fixed at $10^{12}$ and the other eight
+lie within one unit of the corresponding coordinates of
+\[
+\begin{split}
+ v=(&10^{12},-228870887476,400333181136,-527658111589,\\
+    &820976539992,-635919376302,-753229419263,\\
+    &14211827143,-288908854239)^T .
+\end{split}
+\]
+\end{proposition}
+\begin{proof}
+Use the $256$ real quadratics given by twice the real and imaginary
+parts of
+\[
+ L_{ab}^7(f,g),\qquad D_{ab}^7=L_{ab}^7(f,f)-L_{ab}^7(g,g),
+ \qquad 0\le a,b\le7 .
+\]
+Of these $256$ forms, $204$ vanish identically.
+Let $\Phi$ consist of twice the real parts of $D_{ab}^7$ at
+\[
+ (0,0),(0,4),(1,1),(1,5),(2,2),(3,3),
+\]
+including also twice the imaginary part immediately after each
+off-diagonal term. Write each quadratic as $u^TAu$ with a
+symmetric matrix $A$. Use a prime for the derivative in coordinates
+$1,\ldots,8$, so its $j$-th entry at $v$ is $2(Av)_j$.
+The following calculations involve only rational numbers.
+\begin{enumerate}
+\item Invert $\Phi'(v)$ by row reduction and set
+$\Psi=\Phi'(v)^{-1}\Phi$. For every one of the $256$ forms $q$ the
+matrix of $q-q'(v)\Psi$ is zero. This test includes the
+coefficients involving $u_0$.
+\item With $A_i$ the matrices of $\Psi_i$, the bounds are
+\[
+ \|\Psi(v)\|_\infty<9/25,\qquad
+ 2\max_i\sum_{j,k=1}^8 |(A_i)_{jk}|<10^{-10}.
+\]
+\item Set $r=2\operatorname{Im}D^8_{0,8}$ using the analogous
+eight-site difference, with matrix $B$. Substitution gives
+\[
+ |r(v)|>3\cdot 10^{11}
+ \left(\sum_{j=1}^8 |r'_j(v)|+\sum_{j,k=1}^8 |B_{jk}|\right).
+\]
+\end{enumerate}
+These finite tests are reproducible by the displayed formulas.
+For instance to obtain the matrix of twice a real part, use the
+coefficient matrix of the real bilinear expression with two copies
+of $u$, then add its transpose. Use the same rule for an imaginary
+part, with the sign of the first imaginary factor reversed by
+conjugation.
+
+Subtract $\Psi(u)$ from the eight free coordinates. Since $\Psi'(v)=I$,
+the second bound in step two bounds the derivative of this map
+on the entire box in the maximum norm. Together with the first
+bound it makes the map a contraction of the box into itself.
+At its fixed point all the quadratics vanish by step one. The
+variation of $r$ on the box from its center is at most the sum in
+parentheses in step three, so $r$ remains nonzero. The words are
+therefore nonzero, and Lemma~\ref{eq:detection} gives distance
+exactly eight.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{end:lower} gives the lower bounds $28$ and $47$.
+Proposition~\ref{oct:both} gives the two conjugate codes at $28$
+and exhausts the octahedrally invariant cases at that length.
+Proposition~\ref{nine:code} gives the upper bound $49$ at
+distance eight.
+\end{proof}

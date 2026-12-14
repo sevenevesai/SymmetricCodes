@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Minimum length of symmetric qubit codes at distance six and bounds at distance eight},pdfauthor={Mark T. Short}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Minimum length of symmetric qubit codes\\at distance six and bounds at distance eight}
+\author{Mark T. Short\\[2pt]\small Independent researcher\\\small\url{https://seveneves.ai}}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of Yu's theorem that the minimum length of a
+two-dimensional complex symmetric qubit code of distance at least
+six is $28$.
+Equivalently, the least fixed photon number for a two-dimensional two-mode code
+correcting up to five losses is $28$.
+At this length a fixed octahedral rotation group preserves
+exactly two such subspaces, complex conjugates of distance six.
+At distance at least eight we bound the minimum length between
+$47$ and $49$, inclusive.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/setup}
+\input{sections/crossing}
+\input{sections/two}
+\input{sections/three}
+\input{sections/four}
+\input{sections/certificates}
+\input{sections/assembly}
+\input{sections/octahedral}
+\input{sections/fortynine}
+\input{sections/open}
+\input{sections/acknowledgments}
+\input{sources/references}
+\end{document}

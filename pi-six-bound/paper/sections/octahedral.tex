@@ -1,0 +1,174 @@
+\section{Sharpness and octahedral classification}\label{oct:section}
+
+The octahedral example of Giannisis Manes, Subramanian and
+Jiang~\cite[Supplement, Section~VII.C]{GMSJ26} attains length $28$.
+They verify symbolically that it detects every error of tensor
+rank at most five and fails at rank six. The decomposition below
+and the parametrization by $\mathbb P^2$ follow their
+construction: the same generators, the quotient $S_3$, the even
+symmetrized basis split by weight modulo four, and a paired basis
+whose multiplicity vector in $\mathbb C^3$ is our point $z$. What
+is new here is the exhaustive solution of the equations for every
+octahedrally invariant two-plane at that length: exactly two
+planes have distance at least six. This proves sharpness and the
+count in Theorem~\ref{thm:main}.
+
+\subsection{Invariant planes}
+
+Use the collective rotations induced by
+\[
+ -\frac{i}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \qquad e^{-i\pi/4}\operatorname{diag}(1,i),
+\]
+and call their actions at length $28$ respectively $H$ and $W$.
+They generate $O$ on the spin space. Indeed they interchange
+coordinate axes up to signs, their permutations of the three axes
+generate $S_3$, and the square of the second and its conjugates
+give the coordinate half-turns. These half-turns and the identity
+form a normal Klein four group. Its three nontrivial characters are
+permuted transitively under $O$. On an invariant two-plane their
+multiplicities must therefore all vanish.
+
+In per-string coordinates, invariance under the coordinate
+half-turns about $z$ and $x$ means even support and
+$f_i=f_{28-i}$, respectively. Their common fixed space has dimension
+eight. The two eigenspaces of $W$ there have dimension four each.
+Table~\ref{oct:table} gives a basis for each, written as three
+columns $F$ and a vector $p$ for sign $+$, and three columns $G$
+and a vector $q$ for sign $-$. Reflect the entries about weight
+$14$ and use zero on unspecified weights.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$i$ & $F_1$ & $F_2$ & $F_3$ & $p$ &
+$i$ & $G_1$ & $G_2$ & $G_3$ & $q$\\
+\midrule
+2 & $-1664$ & $-9152$ & 2046528 & $-2185$ &
+0 & 5733 & 204204 & 449553984 & $-4095$\\
+6 & 64 & 0 & 227392 & $-57$ &
+4 & 245 & $-2068$ & 2046528 & 1\\
+10 & 0 & 64 & 27200 & $-9$ &
+8 & $-43$ & $-148$ & 62016 & 1\\
+14 & 0 & 0 & 69696 & 7 &
+12 & 5 & 44 & 52800 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Two bases of amplitudes per string.}\label{oct:table}
+\end{table}
+
+\begin{lemma}[Projective parameters]\label{oct:planes}
+Every $O$-invariant plane in this space is either
+$\langle p,q\rangle$ or
+\begin{equation}\label{oct:plane}
+ C_z=\langle Fz,Gz/\sqrt3\rangle,\qquad z\in\mathbb P^2(\mathbb C).
+\end{equation}
+The latter basis is orthogonal with equal norms for any common
+representative of $z$. The parameter is unique.
+\end{lemma}
+\begin{proof}
+Both four-column tables have rank four by elimination. Substitution
+using
+\[
+ H_{ij}=2^{-14}\sum_h(-1)^h\binom ih\binom{28-i}{j-h}
+\]
+gives $Hp=p$, $Hq=-q$, $2HF=-F+G$ and $2HG=3F+G$.
+Thus the representation factors through $S_3$ with one trivial
+line, one sign line and three copies of its irreducible plane.
+On the plane spanned by $Fz,Gz/\sqrt3$, the matrix of $H$ is
+$\tfrac12\left(\begin{smallmatrix}-1&\sqrt3\\\sqrt3&1\end{smallmatrix}\right)$.
+The distinct $W$ signs give orthogonality and unitarity of $H$
+gives equality of norms. A reducible invariant plane consists of
+the two scalar lines. An irreducible one has zero projections onto
+them and its positive $W$ line determines $Fz$ up to scale.
+Applying $H$ forces the negative line to be spanned by $Gz$.
+\end{proof}
+
+The reducible plane fails detection already on three sites, since
+$L^3_{02}(p,q)=-13424640\ne0$ for the entries of
+Table~\ref{oct:table}. On four sites the diagonal equations fail
+as well. The two ratios $L^4_{00}(p,p)/\|p\|^2$ and
+$L^4_{00}(q,q)/\|q\|^2$ are $251/1260$ and $10237/49140$.
+
+\subsection{Elimination}
+
+Write $z=(a,b,c)^T$ and set
+\[
+ r=(|a|^2,\Re(\bar a b),\Re(\bar a c),|b|^2,\Re(\bar b c),|c|^2)^T .
+\]
+Define the following matrix on these real variables.
+\[
+ \mathcal L=
+ \begin{pmatrix}
+ 116025&0&0&-2530528&-4641070720&-4336547353600\\
+ 0&255&0&292&1033600&-752460800\\
+ 0&0&42829800&8021&708623240&381265582400
+ \end{pmatrix}.
+\]
+
+\begin{lemma}[Reduced detection equations]\label{oct:reduce}
+The plane $C_z$ has distance at least six exactly when
+$\mathcal Lr=0$ and $\Im(\bar a b)=0$.
+\end{lemma}
+\begin{proof}
+For each $0\le i,j\le5$ form the $3$-by-$3$ matrices
+\[
+ A_{ij}(U,V)_{\alpha\beta}=
+ \sum_{h=0}^{23}\binom{23}{h}U_{h+i,\alpha} V_{h+j,\beta}
+\]
+and take $A_{ij}(F,G)$ and $3A_{ij}(F,F)-A_{ij}(G,G)$.
+By Lemma~\ref{eq:detection} each must satisfy $z^\dagger A z=0$.
+From each $A$ take one row with the three diagonals and three
+sums $A_{\alpha\beta}+A_{\beta\alpha}$ in the order of $r$, and
+a second with differences $A_{\alpha\beta}-A_{\beta\alpha}$ for
+$\alpha<\beta$ in lexicographic order. These give the real and
+imaginary parts. Eliminating the first nonzero column successively
+in the two lists of $72$ rows gives the rows of $\mathcal L$ and
+$(1,0,0)$, respectively, after clearing denominators and dividing
+by common factors.
+\end{proof}
+
+The last three columns of $\mathcal L$ are independent, so $a=0$
+would force $z=0$. Scale to $a=1$. Then $b=t$ is real. Put
+$u=\Re c$, $v=|c|^2$. The system becomes
+\[
+ [\mathcal L_3+t\mathcal L_5,\ \mathcal L_6,\
+   \mathcal L_1+t\mathcal L_2+t^2\mathcal L_4](u,v,1)^T=0 ,
+\]
+using subscripts for columns. Its determinant is
+\[
+ -3612340712448000(143t+35)Q(t),\qquad
+ Q(t)=5155568t^2-355520t-29575 .
+\]
+All three roots are nonzero. The upper left minor of order two is
+a nonzero constant times $t$, so each determines $u,v$ uniquely.
+At $t=-35/143$ we obtain $v-u^2=-11025/288876150784$, which is
+impossible. At the other two roots, solving and reducing modulo
+$Q$ gives
+\begin{align*}
+ u&=\frac{41228t-7375}{27287040},&
+ v&=\frac{13(270556t+27805)}{25578216407040},\\
+ v-u^2&=\frac{3(5851573684t-528842225)}{22031370398597120}.
+\end{align*}
+The quadratic has roots of opposite signs, and $Q(1/10)<0$.
+Only the positive root gives $v-u^2\ge0$, with strict inequality.
+
+\begin{proposition}[The two planes at equality]\label{oct:both}
+At length $28$ exactly two $O$-invariant planes have distance at
+least six. Each has distance six.
+\end{proposition}
+\begin{proof}
+In~\eqref{oct:plane} take the
+positive root $t$ and
+$z=(1,t,u\pm i\sqrt{v-u^2})^T$. Lemmas~\ref{oct:planes}
+and~\ref{oct:reduce} and the elimination show that the two resulting
+planes are distinct conjugates and exhaust the invariant solutions.
+Using the table in the six-site difference gives
+\[
+ 3L^6_{00}(Fz,Fz)-L^6_{00}(Gz,Gz)
+ =-\frac{64^2\cdot1890(25124t+15143)}{2663}\ne0
+\]
+after reduction modulo $Q$. Thus each code has distance exactly
+six.
+\end{proof}
