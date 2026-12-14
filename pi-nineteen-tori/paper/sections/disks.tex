@@ -1,0 +1,129 @@
+\section{The axial quadrics at orders two and three}\label{disk:section}
+
+The counts in this section are over the reals with one fixed
+axial direction and a prescribed perpendicular half-turn.
+Section~\ref{orb:section} then allows both axes to move.
+The upper bounds use the complex perturbation in
+Lemma~\ref{pr:count}.
+
+\begin{proposition}[Exhaustion of the real axial systems]\label{disk:real}
+For a real word supported at the multiples of $q$ take the signed
+partner of Lemma~\ref{ax:sign} and omit the norm equation.
+For $q=2$ there are exactly eight real projective solutions,
+given by $A_0,A_\pi,B_0,B_\pi$ and their transforms under
+$x_j\mapsto(-1)^j x_j$. For $q=3$ there are exactly four,
+given by $D_0,D_\pi$ and the same transforms.
+\end{proposition}
+\begin{proof}
+Use the $p$ real variables $x_j$ of~\eqref{ax:scale}.
+All imaginary equations vanish. The rows of Table~\ref{ax:table}
+other than the norm give $m=p-1$ homogeneous quadrics
+$F_i=x^{\mathsf T}A_i x$ on these variables.
+Each displayed point is a solution by Proposition~\ref{cert:circles}
+and the phase action. They are distinct in projective space.
+Indeed the transforms change the relative sign of the first
+two gauge entries. Within one positive chart the phase at $h$
+distinguishes the endpoints, and~\eqref{cert:separate}
+separates the two order-two graphs after normalization.
+
+They are simple real projective zeros. At a real phase the
+restriction to the $p$ real chart variables is injective on
+differentials by Lemma~\ref{arc:inverse}. The imaginary rows
+have zero derivative in these variables, so the real rows
+including the norm have rank $p$. Deleting the norm leaves
+only the radial kernel. The sign transform is an invertible
+symmetry of the system, so the same holds there.
+
+\begin{table}[htbp]
+\centering
+\caption{Disjoint nonreal enclosures. The last column bounds the
+ratio of the right side to the left side in~\eqref{pr:rouche}.}
+\label{disk:counts}
+\begin{tabular}{crrrrr}
+\toprule
+$q$ & $m$ & Simple boxes & Cubic disks & Nonreal count & Ratio\\
+\midrule
+2 & 9 & 432 & 24 & 504 & 0.077\\
+3 & 6 & 54 & 2 & 60 & 0.039\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The finite calculation described below gives
+Table~\ref{disk:counts}. It verifies the open dense contributions
+in Lemma~\ref{pr:count}. For $q=2$ the count with real points
+is $8+432+3\cdot24=512=2^9$ and for $q=3$ it is
+$4+54+3\cdot2=64=2^6$. The equality assertion in that lemma
+excludes all other real points.
+\end{proof}
+
+\subsection{Reproducing the disk tests}
+
+For clarity we describe how to obtain short proposals and verify
+the inequalities defining the counts. Use the integer rows given
+by~\eqref{ax:rows}, multiplied by $2^{16}$ with the scaling
+of~\eqref{ax:scale}. Root proposals can be made in unit Dicke
+coordinates, where the coefficients of the quadrics are better
+balanced. Interpolate from a unitary change of the diagonal
+system $z_i^2=z_m^2$ for $0\le i<m$ to the target, after making
+the symmetric matrices in each list orthonormal in the Frobenius
+inner product. The initial solutions have coordinates $\pm1$
+in the changed basis, modulo common sign. Continue the solutions
+projectively, using the current conjugate vector as the normal
+to the affine chart for each predictor and its Newton corrections.
+Near a cluster use one approximate solution for the group.
+The proof needs only the successful local tests and disjointness.
+It uses no assertion about paths, their number, their limits
+or multiplicities inferred from proximity.
+
+Return to the scaled variables. For a simple box choose a
+coordinate $j$ of largest modulus and rescale it to one.
+Make four Newton corrections to the system with $x_j=1$
+adjoined. With the resulting constant predictor and $r=2^{-50}$
+verify~\eqref{pr:contract} on the box, taking $M$ an approximate
+inverse at its centre. Here there is no parameter and the sum
+contains just the constant term.
+
+For a cubic disk in Lemma~\ref{pr:disk} take the same chart. Use a nonsingular submatrix
+proposal in its affine derivative, dropping row $k$ and column $g$.
+One can select them by the largest coordinates of the last left
+and right singular vectors after scaling rows to unit length.
+To approximate the centre $c$, let $a$ be a candidate value of
+$x_g$. Use Newton corrections on $G(0,c)=0$. Write $\mathcal Q$
+for the quadratic part of $G$ including two zero rows, let
+$M$ approximate $G_x(0,c)^{-1}$ and $e$ be the last coordinate
+column. Form
+\[
+  p_1=Me,\qquad
+  p_2=-M\mathcal Q(p_1),\qquad
+  p_3=-M\mathcal Q'(p_1)p_2.
+\]
+These are predictors for the coefficients of orders one through
+three in the unscaled variable $x_g-a$. For the omitted $H$ its
+predicted second and third coefficients are
+\[
+        h=H'(c)p_2+H(p_1),\qquad
+        l=H'(c)p_3+H'(p_1)p_2 .
+\]
+Shift the centre by $-p_1 h/(3l)$, updating $a$, to reduce the
+quadratic term. After four such corrections and a final solve
+take
+\[
+  t=2^{-28},\qquad r=2^{-10}t^3,\qquad
+  Y(s)=c+p_1 ts+p_2 t^2 s^2+p_3 t^3 s^3 .
+\]
+Evaluate the degree-six polynomials $M G(s,Y(s))$ and $H(Y(s))$
+by convolution. For derivative bounds evaluate directly in
+rectangles of real and imaginary radius $R$ at $c$.
+These tests give~\eqref{pr:contract} and the ratios of
+Table~\ref{disk:counts} by outward arithmetic at $192$ bits.
+The polynomial coefficients used in the tests may be rounded
+to dyadic numbers before evaluation since the inequalities
+use the resulting predictors themselves.
+
+For each enclosure in its own chart some imaginary part excludes
+zero. For every pair $x,y$ of enclosures with $x_j=1$ the
+interval for $x_j y_i-y_j x_i$ excludes zero for at least one $i$.
+The comparisons use the full rectangles. These two tests show
+that the compact sets avoid real projective space and are pairwise
+disjoint, as needed in the count.

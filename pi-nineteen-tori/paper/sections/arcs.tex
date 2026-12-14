@@ -1,0 +1,98 @@
+\section{Uniform certificates on angular intervals}\label{arc:section}
+
+We now construct graphs in the positive charts. This section
+specifies a test covering a full interval with one polynomial
+predictor, including a criterion to join successive intervals.
+The test works for both orders in Table~\ref{ax:table}.
+
+\subsection{Charts}
+
+For order two take $(b,h)=(2,4)$ and for order three take
+$(b,h)=(1,5)$. In the positive chart of~\eqref{ax:fix} use
+$\theta=\arg x_h$ as the remaining angular parameter. On the
+$\ell$th quarter, $\ell=0,1,2,3$, use
+\begin{equation}\label{arc:angle}
+ \theta=\ell\pi/2+2\arctan t,\qquad
+ x_h=\mathrm i^\ell(1+\mathrm i t)^2 y_h,\qquad 0\le t\le1 .
+\end{equation}
+The real variables $y$ are the real parts in order, with
+$\operatorname{Re}x_h$ replaced by $y_h$, followed by the
+imaginary parts outside $b,b+1,h$. Thus $x=L(t)y$ for a
+$2p$-by-$(2p-3)$ real matrix and we require
+$y_b,y_{b+1},y_h>0$. At a quarter joint one doubles $y_h$
+to pass from $t=1$ to $t=0$.
+
+Multiply the axial rows of Lemma~\ref{ax:sign}, including
+$\|f\|^2-1$, by $2^{16}$ after~\eqref{ax:scale}. All coefficients
+are integral since $s_i\le256$. For order two we equivalently
+use~\eqref{real:tests}, with the same scaling on its transverse
+rows. Write the square system as
+\[
+ G(s,y)=A(Ly,Ly)-a=0,\qquad
+ t=(2j+1+s)/(2N),\qquad -1\le s\le1 ,
+\]
+where $j=0,\ldots,N-1$ is the interval index in a quarter.
+Here $A$ is the vector of bilinear forms obtained by using the
+two slots of each product, $a$ is zero except for $2^{16}$ in
+the norm row, and $L=L(t)$.
+
+For any polynomial matrix $D(s)=\sum_d D_d s^d$ put
+$[D]=\sum_d|D_d|$ with entrywise absolute values.
+Use the infinity norm, with maximum row sum for matrices.
+Write $C(u)$ for the linear map $v\mapsto A(u,v)+A(v,u)$.
+Use $|C|(l)$ to mean that all coefficients in this linear matrix
+function are replaced by absolute values before evaluation on $l$.
+Use the same convention for $B$ of Lemma~\ref{real:bilinear}.
+
+\begin{lemma}[Uniform inverse test]\label{arc:inverse}
+Let $Y(s)$ be a real polynomial column, $X=LY$,
+$l=[L]\mathbf1$, $F=G(s,Y)$ and $J=C(X)L$. Put
+$\rho=2^{-14}$. Suppose a constant square matrix $P$ satisfies
+\begin{equation}\label{arc:check}
+ \begin{aligned}
+ \delta&=\|[I-PJ]\|_\infty+
+       \rho\big\||P|\,|C|(l)[L]\big\|_\infty<1/2,\\
+ \epsilon&=\|[PF]\|_\infty<\rho/32 .
+ \end{aligned}
+\end{equation}
+For every $s\in[-1,1]$ there is exactly one solution within
+$\rho$ of $Y(s)$, and it lies within $2\epsilon$.
+It is locally real analytic in $s$ and $G_y$ is invertible there.
+For order two the additional test
+\begin{equation}\label{arc:rank}
+ \|[I-P_0 B(X)]\|_\infty+
+       \rho\big\||P_0|\,|B|(l)\big\|_\infty<1
+\end{equation}
+with a constant $20$-by-$24$ matrix $P_0$ guarantees the transverse
+rank in Lemma~\ref{real:bilinear}.
+\end{lemma}
+\begin{proof}
+For $\|y-Y\|_\infty\le\rho$ we have $|Ly-X|\le\rho l$.
+Thus $\delta$ bounds the derivative in $y$ of $y-PG(s,y)$
+on the entire box. Its displacement at $Y$ is at most
+$\epsilon$, so it is a contraction of the box into itself.
+Both $P$ and $G_y$ are invertible since their product differs
+from the identity by norm less than one. The contraction bound
+gives the claimed distance and the implicit function theorem
+gives local analyticity. Applying the same perturbation estimate
+to $P_0 B(Ly)$ in~\eqref{arc:rank} gives an invertible product.
+\end{proof}
+
+\begin{lemma}[Joining boxes]\label{arc:join}
+Suppose~\eqref{arc:check} holds for consecutive intervals and the
+two values of $X$ at their common endpoint differ by less than
+$\rho/4$ in infinity norm. Their solutions agree in $x$ coordinates
+at that endpoint, also across consecutive quarters and at a full
+turn.
+\end{lemma}
+\begin{proof}
+We have $\|L\|_\infty\le2$. Thus the first exact endpoint differs
+from the second predictor in $x$ coordinates by less than
+$4\epsilon+\rho/4<3\rho/8$. The inverse of $L$ on its image
+has norm at most $\sqrt2$, since $|x_h|=(1+t^2)|y_h|$.
+The two endpoint images of $L$ agree. The first solution therefore
+belongs to the second uniqueness box. In a neighborhood of the
+joint one may use the common phase $\theta$ with $|x_h|$ as
+radial coordinate. These are analytic changes of coordinates
+when the three specified entries are nonzero.
+\end{proof}

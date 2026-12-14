@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={A tetrahedral graph and real tori of nineteen-qubit codes},pdfauthor={Mark T. Short}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{A tetrahedral graph and real tori\\of nineteen-qubit codes}
+\author{Mark T. Short\\[2pt]\small Independent researcher\\\small\url{https://seveneves.ai}}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the space of two-dimensional symmetric codes of distance
+at least five on nineteen qubits, modulo collective rotations.
+Inside the locus with nontrivial rotation stabilizer we prove that
+one connected component is the complete graph on four vertices.
+Its vertices exhaust the time-reversal-invariant orbits with
+noncyclic stabilizer, with groups $D_2,D_3,D_3$ and the tetrahedral
+group, and the space of all code planes is smooth of real dimension
+six near their connecting families.
+The dihedral vertex is the code of Aydin, Alekseyev and Barg, where
+this local description is due to Tiwari.
+Before taking rotations, two connected components of real code
+planes are two-tori, lifting to four three-tori of ordered real frames.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/setup}
+\input{sections/axes}
+\input{sections/real}
+\input{sections/arcs}
+\input{sections/certificates}
+\input{sections/incidence}
+\input{sections/ambient}
+\input{sections/orders}
+\input{sections/projective}
+\input{sections/disks}
+\input{sections/orbits}
+\input{sections/assembly}
+\input{sections/open}
+\input{sections/acknowledgments}
+\input{sources/references}
+\end{document}

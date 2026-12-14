@@ -1,0 +1,116 @@
+\section{Neighborhoods of the graph and the real components}\label{asm:section}
+
+The classification of marked axes lets us control all approaching
+symmetries. We combine it with the local rank tests to prove that
+the graph is a component even when nearby planes are initially
+allowed to be arbitrary complex solutions.
+
+\begin{lemma}[Local rotation quotient]\label{asm:slice}
+At a plane $C$ over the graph of Proposition~\ref{orb:edges} the
+local quotient is a three-ball modulo a faithful action of $H_C$
+by rotations, centered at a fixed point. Each nonidentity
+stabilizer element fixes a line in the ball.
+\end{lemma}
+\begin{proof}
+Use a rotation-invariant metric on the smooth neighborhood of
+Proposition~\ref{amb:local}, for example the one induced by
+the Hilbert--Schmidt metric on projectors. The orbit has
+dimension three by Lemma~\ref{sec:finite}. At $C$ let $L$ be the
+orthogonal complement of its tangent in $T_C\mathcal C$. Then
+$\dim L=3$, and $H_C$ acts orthogonally on $L$.
+Map $(R,u)$ to $R\exp_C u$ for rotations $R$ near the identity
+and $u\in L$ small. The differential is an isomorphism at $(I,0)$,
+so these are local coordinates. For a sufficiently small ball
+in $L$, two exponential images in the ball can only be related
+by an element of $H_C$. Indeed, otherwise a sequence of such
+rotations between images tending to $C$ has a subsequence
+tending to some $R_0\in H_C$ by compactness. Compose by
+$R_0^{-1}$ and use equivariance of the exponential and uniqueness
+of the local coordinates to obtain the identity. This also
+identifies the stabilizer at each nearby image with its stabilizer
+in the linear action. The chart and its translates give the
+claimed quotient model.
+
+Fix a nonidentity $h\in H_C$. In $\mathcal C$ the local fixed
+locus of $h$ has real dimension two. In fact time reversal holds
+locally, and the axial eigenspaces of orders two and three on
+the plane remain distinct. The corresponding lines vary
+smoothly by projection onto the fixed residue spaces. By
+Proposition~\ref{orb:edges} the marked plane has one of the
+positive charts, where the implicit function test gives exactly
+one angular parameter. Restoring the axial phase gives one more,
+and the overall phase disappears on planes.
+The fixed tangent space has this same dimension by equivariance
+of the exponential on the full tangent space. On the orbit
+tangent the action is by conjugation on the infinitesimal rotations,
+with one fixed direction, the axial generator. Thus the fixed
+space in $L$ has dimension one. An orthogonal map of order two or
+three in dimension three with this property is a nonidentity
+proper rotation. This proves faithfulness and the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\Gamma$ be the image of Proposition~\ref{orb:edges}.
+It is compact and connected. At a point in the slice of
+Lemma~\ref{asm:slice} with nontrivial stabilizer, some nonidentity
+$h\in H_C$ fixes the point. In a sufficiently small neighborhood
+its plane belongs to the axial family for that marking by the
+fixed-locus argument of the lemma. There are finitely many $h$,
+so this proves that $\Gamma$ is relatively open in $\mathcal S$.
+It is also relatively closed by compactness, hence a connected
+component.
+
+The sphere about the centre in the slice has quotient a
+two-sphere. To see this, the sphere quotient is a connected
+closed surface since every point stabilizer acts on its tangent
+disk by cyclic rotations. Its Euler characteristic is two.
+Indeed take an invariant subdivision with the fixed poles as
+vertices and barycentrically subdivide so that setwise stabilizers
+fix each simplex pointwise. One may start from the arrangement of
+all translates of finitely many great circles, taking two distinct
+ones through each pole and including three coordinate circles.
+Counting simplex orbits with signs gives the average of the
+Euler characteristics of the fixed sets, by summing the number
+of fixed simplices over group elements. Each nonidentity rotation
+fixes two poles and the identity fixes the sphere. The classification
+of closed surfaces now gives the claim. Taking the cone gives a
+three-ball in the quotient. This proves the neighborhood assertion
+together with Proposition~\ref{amb:local}. The distance and
+stabilizers follow from Propositions~\ref{cert:circles}
+and~\ref{orb:edges}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:real}]
+In the even chart~\eqref{real:z} there are two circles $A,B$.
+Act on each by both phases of~\eqref{ax:phases}. There are no
+stabilizers of the phase action by the two consecutive nonzero
+entries. The positive representative and the two phases are
+recovered smoothly by~\eqref{ax:fix}, and the angular parameter
+is recovered from $x_h$ in that representative. Hence the two
+phases and the angular parameter give a smooth injective
+immersion of $(\mathbb R/2\pi\mathbb Z)^3$ with smooth inverse
+on its image, and each family of ordered frames is a three-torus. The local uniqueness of the
+graph and the rank in Lemma~\ref{real:bilinear} show that each is
+open in the entire real frame solution set. Each is compact and
+connected. Reversing the second column supplies two more such
+components, disjoint by odd support. These are exactly the two
+signs in the asserted formula.
+
+For planes, the orientation-preserving basis changes remove the
+first phase and the other basis changes interchange the two
+signs. The first phase acts freely through the first factor.
+Hence the images are two disjoint two-tori. They are open
+since projection from frames to planes is locally a product,
+and compactness again gives whole components. Their rotation
+images follow from Proposition~\ref{orb:edges}.
+
+Finally a plane in the graph is invariant under $\Theta$.
+If it admits a real basis after rotation it is preserved in
+those coordinates by $\mathsf K$ and hence by the half-turn $J_n$.
+Conversely if it has a half-turn, rotate its axis to $y$.
+The product of the inverse half-turn with $\Theta$ is then
+ordinary conjugation, which gives a real basis by taking real
+and imaginary parts. This criterion is also stated by
+Tiwari~\cite[Section~4.2]{T26}. The stabilizers on the graph therefore
+give exactly the stated real images.
+\end{proof}

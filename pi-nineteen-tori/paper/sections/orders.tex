@@ -1,0 +1,143 @@
+\section{Excluding larger axial orders}\label{ord:section}
+
+The next three sections classify the possible vertices without
+any derivative assumption. Here we reduce the order of every
+stabilizing rotation to two or three on planes invariant under
+time reversal. Axial phases are unrestricted at the start of
+this argument.
+
+\begin{lemma}[Scalar actions]\label{ord:scalar}
+On a plane in $\mathcal C$ invariant under time reversal,
+no rotation of order $q\ge2$ preserving the plane acts by a scalar.
+\end{lemma}
+\begin{proof}
+A scalar action would put the plane on one residue $a$ modulo
+$q$, with $2a\equiv n$ by time reversal. This excludes even $q$.
+With at most five weights the main diagonal tests in
+Lemma~\ref{sec:test} interpolate every weight projector on the
+support. A nonzero compression of such a projector has rank one,
+contrary to scalar compression. This excludes $q\ge5$.
+
+For $q=3$ we would have the six weights $2+3j$,
+$0\le j\le5$. Use any orthonormal basis of the plane.
+The traceless parts of the six compressed weight projectors
+must have the form $(-1)^j\binom5j A$ with a common nonzero
+traceless Hermitian matrix $A$. Indeed each matrix entry annihilates
+all polynomial moments through degree four. These have a
+one-dimensional annihilator given by the fifth difference,
+and a nonzero compression cannot have zero traceless part.
+After diagonalizing $A$, positivity and rank one force the two
+words to occupy the two alternating triples, with every entry on
+its triple nonzero. On shift three from odd $j$ to even $j+1$
+there are exactly two nonzero products. Degrees zero and one
+isolate them, contradicting the cross equations.
+\end{proof}
+
+Now take distinct residues $a<a'=n-a\bmod q$, represented by
+integers in $[0,q-1]$. Write $f$ for the word on the first residue
+and $u_j=f_{a+qj}$ for $0\le j<m$, where $m$ is the number of
+available slots in that residue. The partner on the second residue
+has the same number of slots. At least three $u_j$ are nonzero.
+Indeed the main diagonal tests of degrees one and three give
+\[
+  \sum_i b_i (n-2i)|f_i|^2
+  =\sum_i b_i (n-2i)^3|f_i|^2=0 .
+\]
+The numbers $n-2i$ are nonzero and have distinct squares on
+this residue, since opposite weights are in the other one.
+Thus even two nonzero entries are impossible.
+In particular $q\le9$.
+
+\begin{lemma}[Real phases at higher orders]\label{ord:real}
+For $4\le q\le9$ as above an axial rotation and common phase can
+make the $u_j$ real.
+\end{lemma}
+\begin{proof}
+Write $k_0=a'-a$, so $n=2a+q(m-1)+k_0$.
+In a product test of~\eqref{ax:rows}, the paired indices of
+$u$ sum to $m-1$ on shift $k_0$ and to $m$ on shift $k_0-q$.
+For odd shifts of absolute value one or three use $r=0$.
+For shifts of absolute value two use $r=1$. In each case every
+indicated unordered product has a nonzero real coefficient,
+since the two orders add and for even shifts the paired indices
+are distinct. On a shift of absolute value one, $r=2$ is also
+available. Any two unordered products have different squared
+offsets $(n-2i-k)^2$, so those two rows are independent on any
+two products. Thus at most two products on that shift must both
+vanish. With three products, a nonzero solution has all three
+nonzero with identical phase modulo $\pi$.
+
+The available pairs are in Table~\ref{ord:cases}. Denote by
+$\phi_j$ the argument of a nonzero $u_j$ modulo $\pi$. We show
+it is affine in $j$ on the support, the exact condition for
+the assertion.
+\begin{table}[htbp]
+\centering
+\caption{Residues with $a<a'$ and at least three slots. The last
+column is the rank in the proof of Proposition~\ref{ord:exclude}
+for each listed pair.}\label{ord:cases}
+\begin{tabular}{cclc}
+\toprule
+$q$ & $m$ & $(a,a')$ & Rank\\
+\midrule
+4 & 5 & $(0,3),(1,2)$ & 210\\
+5 & 4 & $(0,4),(1,3)$ & 56\\
+6 & 4 & $(0,1)$ & 56\\
+6 & 3 & $(2,5),(3,4)$ & 15\\
+7 & 3 & $(0,5),(1,4),(2,3)$ & 15\\
+8 & 3 & $(0,3),(1,2)$ & 15\\
+9 & 3 & $(0,1)$ & 15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $m=3$ all slots are occupied. At $k_0=1$ the two products
+are impossible. At $k_0=3$ their phases satisfy
+$\phi_0+\phi_2=2\phi_1$. At $k_0=5$ the shift $k_0-q=-2$ has
+the single product $u_1u_2$, impossible.
+
+For $m=4$, $k_0=1$ forces $u_0u_3=u_1u_2=0$. At $k_0=4$
+the shift $-1$ forces $u_1u_3=u_2^2=0$. Both leave at most
+two entries. For $k_0=2$, the relation between $u_0u_3$ and
+$u_1u_2$ forces both nonzero since at least three entries occur.
+The shift $-3$ also relates $u_1u_3$ and $u_2^2$.
+The two phase equations make the three successive differences
+equal.
+
+For $m=5$, $k_0=3$ gives $u_1u_4=u_2u_3=0$ on shift $-1$.
+Hence the support contains $0$ and one index from each pair.
+In the shift-three equation the terms are $u_0u_4,u_1u_3,u_2^2$.
+Only the support $\{0,2,4\}$ has more than one nonzero term,
+and then $\phi_0+\phi_4=2\phi_2$.
+For $k_0=1$ the three products $u_0u_4,u_1u_3,u_2^2$
+cannot all vanish with three occupied slots. They have equal
+phase and all slots are occupied. The additional shift $-3$
+gives $\phi_1+\phi_4=\phi_2+\phi_3$. Together these identities
+make all four differences equal.
+\end{proof}
+
+\begin{proposition}[Order bound]\label{ord:exclude}
+Every nonidentity rotation preserving a time-reversal-invariant
+plane in $\mathcal C$ has order two or three.
+\end{proposition}
+\begin{proof}
+Use Lemmas~\ref{ord:scalar} and~\ref{ord:real}. For each pair
+in Table~\ref{ord:cases} use~\eqref{ax:rows} with $f$ real,
+omitting the norm, and $|k|+r\le4$. Use the $m$ variables
+$s_i f_i$ on the chosen residue and clear the denominator by
+$2^{16}$. The diagonal equations use $k\equiv0$, the products
+$k\equiv k_0$ modulo $q$. This gives integer homogeneous quadrics.
+
+Multiply each quadric by all monomials of degree $m-1$ and put the
+coefficients of the results in rows, indexed in the columns by
+monomials of degree $m+1$. Row reduction modulo $65537$ gives
+the ranks in the table. To reproduce a row for exponent vector
+$\alpha$, add each coefficient of $u_i u_j$ in the scaled
+variables to column $\alpha+e_i+e_j$. Eliminate each successive
+pivot by multiplying by its inverse modulo the prime and subtracting
+multiples from the remaining rows. For $m=3,4,5$ the ranks equal
+$\binom{2m}{m+1}$, the full numbers of columns. A nonzero maximal
+minor modulo the prime is nonzero over $\mathbb Q$. Hence every
+pure power of degree $m+1$ belongs to the ideal, precluding a
+nonzero solution.
+\end{proof}

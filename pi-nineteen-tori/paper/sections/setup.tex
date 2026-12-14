@@ -1,0 +1,72 @@
+\section{String coordinates and the erasure equations}\label{sec:setup}
+
+We derive the equations for both real and complex frames. Their
+diagonal form will give the smaller axial systems and the rank
+tests on unrestricted variations.
+
+From now on $f_i$ is the amplitude of each individual string of
+weight $i$. Thus the unit Dicke coefficients are $\sqrt{b_i}f_i$
+for $b_i=\binom ni$. Reversal of weights preserves this scaling.
+For integers $k,r$ with $r\ge0$ define
+\begin{equation}\label{eq:band}
+ W_i(k,r)=\binom{n-|k|}{\min(i,i+k)}(n-2i-k)^r,\quad
+ D_{kr}(f,g)=\sum_i W_i(k,r)\bar f_i g_{i+k},
+\end{equation}
+summing over $0\le i,i+k\le n$. For $r=0$ the power is one.
+
+\begin{lemma}[Tests on diagonals]\label{sec:test}
+The columns $f,g$ are an ordered orthonormal frame of distance
+at least $m+1$ precisely when
+\begin{equation}\label{eq:frame}
+ \|f\|^2+\|g\|^2=2,\qquad
+ D_{kr}(f,f)-D_{kr}(g,g)=D_{kr}(g,f)=0
+ \quad (|k|+r\le m).
+\end{equation}
+One can take just $k\ge0$ for the difference and take as the cross
+tests $\sum_i W_i(k,r)f_i\bar g_{i+k}$ for both signs.
+\end{lemma}
+\begin{proof}
+The matrix elements on the first $m$ sites in string coordinates
+give the forms
+\[
+  \sum_{j=0}^{n-m}\binom{n-m}j \bar f_{j+a}g_{j+b},
+  \qquad 0\le a,b\le m.
+\]
+Indeed the other $n-m$ sites must have the same string in both
+terms. By permutation symmetry these tests suffice on every
+$m$-set. For $k=b-a\ge0$ put $i=j+a$ and $l=m-k$. Dividing the
+coefficient by $\binom{n-k}i$ gives
+\[
+ \frac{i^{\underline a}(n-k-i)^{\underline{l-a}}}
+      {(n-k)^{\underline l}},
+\]
+with falling factorials. As $a$ runs from $0$ to $l$ these
+polynomials form a basis up to degree $l$. Evaluation on
+$0,\ldots,l$ gives a triangular matrix with nonzero diagonal.
+Thus the powers in~\eqref{eq:band} give exactly the same span.
+Taking adjoints gives the other sign. Equality of the two diagonal
+compressions and vanishing of the cross terms are the scalar
+compression condition. The constant diagonal and the norm row
+enforce orthonormality. This proves~\eqref{eq:frame}.
+\end{proof}
+
+Let $X,Z$ denote the Pauli bit and phase flips and
+$J=ZX=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Use subscript $n$ for tensor power and $\mathsf K$ for entrywise
+conjugation. Then $\Theta=J_n\mathsf K$. The identity
+$U J U^{\mathsf T}=J$ for $U\in\mathrm{SU}(2)$ proves the
+commutation with rotations used above. At odd length $\Theta^2=-I$
+and $\langle u,\Theta u\rangle=0$.
+
+\begin{lemma}[Finite stabilizers]\label{sec:finite}
+Every $H_C$ is finite.
+\end{lemma}
+\begin{proof}
+The stabilizer is a closed subgroup of the compact rotation group.
+A positive-dimensional stabilizer would preserve the plane under
+a nonzero infinitesimal rotation. Up to conjugation and a scalar
+this generator has distinct eigenvalues $n-2i$ on the weight
+lines. It is a sum of single-site operators, so its compression
+is scalar. The invariant plane would lie in one eigenspace,
+of dimension one.
+\end{proof}

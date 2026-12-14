@@ -1,0 +1,67 @@
+\section{Real frames near a half-turn family}\label{real:section}
+
+Time reversal is an assumption in Lemma~\ref{ax:sign}. To show
+it is forced locally among real frames, we first parametrize
+all such frames without that assumption. The key point for
+Section~\ref{cert:section} is that part of the resulting system
+is exactly linear in the entries on one parity after fixing the
+other parity.
+
+Put
+\[
+ U=\frac{1+\mathrm i}{2}(I-\mathrm i X).
+\]
+Then $U$ is unitary,
+$U\mathsf K U^{-1}=X\mathsf K$ and $U J U^{-1}=\mathrm i Z$.
+For any two real columns $F,G$ change frame by setting
+\begin{equation}\label{real:z}
+ z=U_n(F+\mathrm i G)/\sqrt2,\qquad
+ w=U_n(F-\mathrm i G)/\sqrt2=X_n\bar z.
+\end{equation}
+This gives a bijection of pairs of real vectors with the single
+complex vector $z$, with orthonormality equivalent to that of
+$z,w$. Both the collective unitary and the logical change preserve
+the distance conditions. Since $\mathrm i^{19}=-\mathrm i$,
+$G=J_n F$ is equivalent to $z$ having even support. The sign
+$G=-J_nF$ gives odd support, and reversing the sign of $G$
+interchanges the two parities. At even support $w=-\Theta z$.
+
+\begin{lemma}[Transverse system]\label{real:bilinear}
+For the columns of~\eqref{real:z} the distance conditions through
+order four are the unit norm for $z$ and the tests
+\begin{equation}\label{real:tests}
+ \begin{aligned}
+ \sum_i W_i(k,r)\bar z_i z_{i+k}&=0
+       &&(k\ge0,\ r\text{ odd}),\\
+ \sum_i W_i(k,r) z_i z_{n-i-k}&=0
+       &&(k\text{ of either sign},\ r\text{ even}),
+ \end{aligned}
+ \qquad |k|+r\le4 .
+\end{equation}
+Write $x_j=s_{2j}z_{2j}$ and $v_j=s_{2j+1}z_{2j+1}$, using
+real and imaginary parts as in~\eqref{ax:scale}. There are $24$
+real equations of the form $B(x)v=0$. At $v=0$ the remaining
+$17$ equations give the first system of Table~\ref{ax:table}.
+\end{lemma}
+\begin{proof}
+Substitute the partner $w$ from~\eqref{real:z} into
+Lemma~\ref{sec:test}. In both sums the replacement $i\mapsto n-i-k$
+now has only the sign $(-1)^r$. This proves~\eqref{real:tests}.
+Terms involving both parities occur in the first sum at odd $k$
+and the second sum at even $k$. They give respectively three and
+nine complex equations, hence $24$ real rows homogeneous of degree
+one in each of $x,v$. At $v=0$ the other rows are the norm and
+the indicated axial tests, with a possible sign on product rows
+because the partner is $-\Theta z$.
+\end{proof}
+
+Consequently if $B(x)$ has rank $20$ at an even solution then all
+nearby solutions of the real frame problem have $v=0$. Indeed
+a nonvanishing maximal minor persists and $B(x)v=0$ then forces
+the conclusion. No bound on a second variation in $v$ is needed.
+
+Finally, on these real frames the first phase in~\eqref{ax:phases}
+corresponds to all orientation-preserving logical basis changes.
+This follows by multiplying $F+\mathrm i G$ by a unit scalar.
+The second phase, up to the first, is a real physical rotation
+in the original coordinates by $UJU^{-1}=\mathrm i Z$.

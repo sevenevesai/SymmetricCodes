@@ -1,0 +1,174 @@
+\section{Introduction}\label{sec:introduction}
+
+Put $n=19$ and $V=\operatorname{Sym}^n(\mathbb C^2)$. For a complex
+two-plane $C\subset V$ with orthogonal projector $P$ let
+\[
+ d(C)=\min\{k: PAP\notin\mathbb C P
+                 \text{ for some operator }A\text{ on } k\text{ sites}\}.
+\]
+Write $\mathcal C$ for the closed set $d(C)\ge5$ in the complex
+Grassmannian. By the Knill--Laflamme criterion~\cite{KL97} this
+is the condition for correcting every error on at most two qubits,
+or every erasure of four qubits.
+
+Use the action on planes of the same single-qubit rotation at all
+sites, with scalar phases suppressed. Our orbit space and the
+subset with extra symmetry are
+\[
+ \mathcal M=\mathcal C/\mathrm{SO}(3),\qquad
+ \mathcal S=\{[C]\in\mathcal M:H_C\ne1\},\qquad
+ H_C=\{R\in\mathrm{SO}(3):RC=C\}.
+\]
+Time reversal $\Theta$ in the real unit Dicke basis is
+$(\Theta f)_i=(-1)^i\overline{f_{n-i}}$. It commutes with the spin
+rotations, and $\Theta^2=-I$. Say that $C$ is invariant under time
+reversal if $\Theta C=C$. Write $C_q$ for cyclic rotations of order
+$q$, $D_q$ for the dihedral rotation group of order $2q$, and $T$
+for the rotation group of a tetrahedron.
+
+\begin{theorem}\label{thm:main}
+A connected component $\Gamma$ of $\mathcal S$ is the complete graph
+on four vertices $V_2,W_0,W_1,V_T$ with respective stabilizers
+$D_2,D_3,D_3,T$. The open edges from $V_T$ to $W_0,W_1$ have
+stabilizer $C_3$. The other four open edges have stabilizer $C_2$.
+All the planes over $\Gamma$ have distance exactly five.
+On a neighborhood of these planes $\mathcal C$ is smooth of real
+dimension six, every plane is invariant under time reversal, and
+the corresponding neighborhood in $\mathcal M$ is a topological
+three-manifold.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(256,154)(-28,-17)
+\linethickness{0.65pt}
+\put(0,0){\line(1,0){200}}
+\put(0,0){\line(5,6){100}}
+\put(200,0){\line(-5,6){100}}
+\put(100,120){\line(0,-1){80}}
+\put(0,0){\line(5,2){100}}
+\put(200,0){\line(-5,2){100}}
+\put(0,0){\circle*{5}}
+\put(200,0){\circle*{5}}
+\put(100,120){\circle*{5}}
+\put(100,40){\circle*{5}}
+\put(-6,-1){\makebox(0,0)[r]{$V_2$}}
+\put(206,-1){\makebox(0,0)[l]{$W_0$}}
+\put(100,130){\makebox(0,0){$W_1$}}
+\put(100,27){\makebox(0,0){$V_T$}}
+\put(36,60){\makebox(0,0){$C_2$}}
+\put(164,60){\makebox(0,0){$C_2$}}
+\put(100,-10){\makebox(0,0){$C_2$}}
+\put(47,30){\makebox(0,0){$C_2$}}
+\put(153,30){\makebox(0,0){$C_3$}}
+\put(113,75){\makebox(0,0){$C_3$}}
+\end{picture}
+\caption{The graph $\Gamma$. The outer triangle comes from one
+component of real planes. The edge from $V_2$ to $V_T$ comes from
+another.}
+\label{sec:graph}
+\end{figure}
+
+\begin{theorem}\label{thm:global}
+The four vertices of $\Gamma$ are all rotation classes in
+$\mathcal C$ invariant under time reversal with noncyclic
+stabilizer. A time-reversal-invariant plane in $\mathcal C$ whose class
+is not one of these vertices has stabilizer $1$, $C_2$ or $C_3$.
+\end{theorem}
+
+Use real subspaces of $\operatorname{Sym}^n(\mathbb R^2)$
+whose complexifications belong to $\mathcal C$, without dividing
+by rotations. An ordered real frame is a real orthonormal basis
+of such a subspace.
+
+\begin{corollary}\label{cor:real}
+Two connected components of the real plane space are diffeomorphic
+to two-tori, mapping onto the outer triangle and the edge $V_2 V_T$
+of Figure~\ref{sec:graph}, respectively. The ordered frames over
+these components form four connected components, each a three-torus.
+Every such frame $(f,g)$ satisfies
+\[
+             g_i=\pm(-1)^i f_{19-i}
+\]
+with the sign constant on each of the four components. The only points of $\Gamma$ with
+no real representative are the interiors of the two $C_3$ edges.
+\end{corollary}
+
+The corollary asserts existence of the stated components. We do
+not determine whether there are further real components, or whether
+$\mathcal S$ is connected.
+
+\paragraph{History and significance.}
+Aydin, Alekseyev and Barg~\cite[Section~7]{AAB24} give a
+nineteen-qubit code using nine quadrics for real words on
+opposite parities. Kubischta and
+Teixeira~\cite[Section~IV.C]{KT25} obtain the same count of
+equations for codes on which the binary dihedral group of order
+eight acts transversally. Zhang~\cite[Theorem~1]{Z26} reports a
+computer-assisted exclusion of all shorter lengths.
+
+The code of~\cite{AAB24} is invariant under time reversal and
+under two perpendicular half-turns.
+Tiwari~\cite[Section~3]{T26} proved that near it the planes of
+distance at least five form a smooth manifold of real dimension
+six, all invariant under time reversal, that its stabilizer is
+exactly $D_2$, with three distinct quadrupole moments, and that the
+local quotient by rotations is $\mathbb R^3/D_2$ with trivial
+stabilizer away from three axes. By Theorem~\ref{thm:global} this
+code is the vertex $V_2$, and Tiwari's three axes are the three
+edges at $V_2$. His argument splits the derivative by the sign of
+time reversal and uses the quadrupole, as do
+Lemma~\ref{amb:diff} and Lemma~\ref{inc:klein}; he also states
+the criterion for a real frame used in the proof of
+Corollary~\ref{cor:real}~\cite[Section~4.2]{T26}.
+
+Giannisis Manes, Subramanian and
+Jiang~\cite[Supplement, Section~VI.D and Table~S1]{GMSJ26}
+construct numerically a nineteen-qubit code of distance five with
+binary tetrahedral symmetry, and Zhang~\cite[Theorem~1]{Z26b}
+certifies an exact one. By Theorem~\ref{thm:global} a
+time-reversal-invariant code with tetrahedral stabilizer at this
+length is the vertex $V_T$.
+Bond et al.~\cite[Conjectures~3.2 and~3.3]{BMOSV26} conjecture
+that minimal real codes obey signed reversal and form a manifold
+of dimension $t+1$.
+
+Theorem~\ref{thm:main} extends Tiwari's local description from
+$V_2$ to the whole graph. The vertices $W_0,W_1$ with stabilizer
+$D_3$, the edges, the identification of the graph as a component
+and the exhaustion in Theorem~\ref{thm:global} were not found in
+earlier work in a search on December~14, 2026.
+On the four components of Corollary~\ref{cor:real} the signed
+relation and the dimension $t+1=3$ of the frame space hold. We do
+not decide either conjecture of~\cite{BMOSV26}, since further real
+components are not excluded.
+The proofs require no lower bound on length.
+
+\paragraph{Proof strategy.}
+For a specified rotation axis we construct circles of solutions
+after fixing two phases. A uniform inverse estimate continues them
+through entire angular intervals. A transverse rank test proves
+that the real families are components. The time-reversal
+selection rule of~\cite[Equation~(6)]{KT26}, rederived in
+Lemmas~\ref{ax:sign} and~\ref{amb:diff}, splits the derivative of
+the unrestricted equations into two blocks, as in~\cite{T26}.
+A second rank test on both blocks controls all nearby complex
+planes. To prove exhaustiveness at the vertices
+we count nonreal projective roots of the real axial equations.
+Small disks with a cubic term dominating on the boundary account
+for roots missed by a simple-root count. Explicit changes of axes
+then determine every identification between our circles.
+
+\paragraph{Organization.}
+Sections~\ref{sec:setup} and~\ref{ax:section} derive the
+equations. Section~\ref{real:section} gives the real charts. Sections~\ref{arc:section}
+and~\ref{cert:section} construct the circles.
+Section~\ref{inc:section} identifies the junctions.
+Section~\ref{amb:section} treats nearby complex planes.
+Section~\ref{ord:section} bounds the axial orders.
+Sections~\ref{pr:section} and~\ref{disk:section} bound the real
+solution counts.
+Sections~\ref{orb:section} and~\ref{asm:section} assemble the graph
+and the real components. Section~\ref{open:section} lists open
+questions. The proofs use the accompanying finite certificates.

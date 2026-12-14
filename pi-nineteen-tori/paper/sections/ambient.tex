@@ -1,0 +1,126 @@
+\section{The local space of complex planes}\label{amb:section}
+
+The ordinary derivative of~\eqref{eq:frame} has more rows than
+needed at our solutions. We exploit the decomposition into
+time-reversal signs to identify the relevant ranks, the method
+that Tiwari~\cite[Section~3.1]{T26} applied at the plane $V_2$.
+The resulting
+local smoothness will let us analyze the orbit space near the
+junctions.
+
+Use $m=4$ and the real system of Lemma~\ref{sec:test} on the
+$80$ real entries of two unrestricted complex words. It has
+$1+3\cdot25=76$ real rows. At a solution $(f,\Theta f)$ write
+any variation uniquely as the sum of two variations of the forms
+\[
+  (h,\Theta h),\qquad (h,-\Theta h).
+\]
+Here the two vectors denoted by $h$ may be chosen independently.
+Write the two signs as $\sigma=1,-1$.
+
+\begin{lemma}[Derivative rows]\label{amb:diff}
+For sign $\sigma$ the only active rows, besides normalization,
+have $(-1)^{k+r}=-\sigma$. Up to nonzero factors the diagonal
+and product rows for that sign are
+\begin{align*}
+ &\sum_i W_i(k,r)(\bar h_i f_{i+k}+\bar f_i h_{i+k}),\qquad k\ge0,\\
+ &\sum_i(-1)^{i+k}W_i(k,r)
+           (h_i f_{n-i-k}+\sigma f_i h_{n-i-k})
+                   \qquad(k\text{ of either sign}).
+\end{align*}
+The plus sign has the additional normalization row and a total of
+$31$ real rows. The minus sign has $45$ rows and its kernel
+contains $h=\mathrm i f$.
+\end{lemma}
+\begin{proof}
+Differentiate the diagonal difference using the sign identity in
+the proof of Lemma~\ref{ax:sign}. The displayed expression has
+multiplier $1-\sigma(-1)^{k+r}$. For the product row the two
+summands exchange under $i\mapsto n-i-k$ with factor
+$\sigma(-1)^{n+k+r}$, giving the same selection.
+The derivative of the sum of norms is supported on the plus sign.
+In each parity the number of real diagonal tests equals the number
+of signed pairs $(k,r)$ in that parity, since opposite nonzero
+shifts give the two real parts of one complex equation. The product
+tests give twice as many. For odd parity we count $3+7=10$ signed
+pairs at levels one and three. For even parity we count
+$1+5+9=15$. This gives the stated dimensions. Common phase change
+gives the indicated direction for the minus sign.
+\end{proof}
+
+\begin{proposition}[Unrestricted ranks]\label{amb:rank}
+At every point of the three graphs the two ranks are $31$ and $39$.
+\end{proposition}
+\begin{proof}
+For order two we can negate the second word if necessary.
+Use the real variables of~\eqref{ax:scale} for the first word,
+and $s_i h_i$ for all weights of the variation, splitting real
+and imaginary parts. Multiply the rows of Lemma~\ref{amb:diff}
+by $2^{16}$ and use the main diagonal with $(k,r)=(0,0)$ for
+the norm derivative. To condition the check, for each row whose
+largest absolute integer coefficient is less than $2^{35}$,
+multiply by the least power of two bringing it to at least
+$2^{35}$. For the plus sign take the transpose. For the minus
+sign remove the column for the imaginary variation at weight
+$qb$, since the phase direction is nonzero there.
+These give real linear matrix functions $E_+(x),E_-(x)$ of
+sizes $40$ by $31$ and $45$ by $39$, respectively.
+
+For each $X$ of Section~\ref{cert:section} put $E=E_+$ or $E_-$.
+For a proposed left inverse $M$ of $E(X(0))$, rounded in units of
+$2^{-80}$, compute
+\begin{equation}\label{amb:check}
+ \|[I-M E(X)]\|_\infty+
+  2^{-32}\big\||M|\,|E|(\mathbf1)\big\|_\infty .
+\end{equation}
+The integer comparisons give the strict upper bounds in
+Table~\ref{amb:bounds}. By $\epsilon<2^{-34}$ and
+Lemma~\ref{arc:inverse}, the error in $x$ is less than $2^{-32}$
+per real coordinate. Thus~\eqref{amb:check} bounds the defect on
+the actual graph. This proves full column rank in both cases,
+giving the assertion by Lemma~\ref{amb:diff}.
+\end{proof}
+\begin{table}[htbp]
+\centering
+\caption{Upper bounds for the left inverse defects in~\eqref{amb:check}.}
+\label{amb:bounds}
+\begin{tabular}{crr}
+\toprule
+Graph & Plus sign & Minus sign\\
+\midrule
+$A$ & 0.130 & 0.078\\
+$B$ & 0.193 & 0.382\\
+$D$ & 0.109 & 0.041\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Local smoothness]\label{amb:local}
+Near all the represented planes and their rotations,
+$\mathcal C$ is smooth of dimension six and consists of planes
+invariant under time reversal.
+\end{proposition}
+\begin{proof}
+First restrict to frames $(f,\Theta f)$. The norm and the $30$
+real tests of~\eqref{ax:rows} with unrestricted $f$ have
+derivative of rank $31$ by the plus sign in Proposition~\ref{amb:rank}. Thus their solutions
+form a local manifold of dimension $40-31=9$. Allowing an
+independent unit phase on the second column gives a submanifold
+of solutions of dimension ten, since the first column and that
+phase are recovered smoothly. On the other hand, the full
+derivative has rank $31+39=70$ since its two sets of rows are
+disjoint. Choose $70$ independent rows. The zero set of these
+rows is a smooth manifold of dimension ten near the frame.
+The submanifold just constructed is contained in the full
+solution set, which is itself contained in that manifold.
+By the inverse function theorem the inclusion between the
+two manifolds is locally open. Thus the sets agree near the
+frame. In particular every nearby solution spans a plane
+invariant under time reversal.
+
+Passing from frames to planes removes four dimensions for
+$\mathrm U(2)$. There are smooth local sections obtained by
+projecting the given frame onto a nearby plane and
+orthonormalizing. All assertions persist under rotations by
+equivariance.
+\end{proof}

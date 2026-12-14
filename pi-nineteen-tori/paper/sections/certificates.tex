@@ -1,0 +1,115 @@
+\section{Three certified circles}\label{cert:section}
+
+The tests of Section~\ref{arc:section} give two graphs for order two
+and one for order three. We give their starting coordinates, bounds
+and winding numbers. Section~\ref{inc:section} uses the graphs
+to compare different axes. Proposition~\ref{cert:wind} also records
+coordinate degrees along each circle. Section~\ref{amb:section} returns
+to the same enclosures for the unrestricted derivative.
+
+\begin{proposition}[Angular graphs]\label{cert:circles}
+There are positive-chart solutions $A(\theta),B(\theta)$ of the
+order-two system and $D(\theta)$ of the order-three system for
+the full circle of $\theta$ in~\eqref{arc:angle}. Each is a
+real analytic graph, locally unique with the phases fixed.
+All entries are nonzero and the distance is exactly five.
+On $A,B$ the transverse rank in Lemma~\ref{real:bilinear} is $20$.
+Moreover
+\begin{equation}\label{cert:separate}
+ |x_0|^2<0.10\ \text{on } A,\qquad
+ |x_0|^2>0.11\ \text{on } B .
+\end{equation}
+Conjugation on each graph is $\theta\mapsto-\theta$.
+\end{proposition}
+\begin{proof}
+Use the following three starting vectors in unit Dicke coordinates
+on the selected residue, in order $A,B,D$. Divide each entry by
+$10^5$.
+\[
+\begin{aligned}
+ &(23276,-27242,38453,28730,30791,32826,-44331,14433,31951,34524),\\
+ &(35129,-21142,36954,24242,45468,-17822,-2565,27681,-39661,-40433),\\
+ &(22288,48624,31206,-35565,49349,31161,38652).
+\end{aligned}
+\]
+To obtain predictors, rescale by~\eqref{ax:scale} and take Newton
+corrections in the positive chart at $s=-1,-1/2,0,1/2,1$
+in order, passing the last corrected point forward. Use the
+quarter change in Section~\ref{arc:section}. Interpolate the five
+values of $y$ with a quartic and round the coefficients to multiples
+of $2^{-46}$. At $s=0$ propose an inverse of $J(0)$ and a left
+inverse of $B(X(0))$ when needed, rounding to multiples of
+$2^{-80}$. Only the resulting rational data enter the inequalities.
+
+\begin{table}[htbp]
+\centering
+\caption{Uniform upper bounds, rounded out. Each graph uses $N$
+intervals per quarter. The last column bounds the left side
+of~\eqref{arc:rank}.}\label{cert:bounds}
+\begin{tabular}{crrrr}
+\toprule
+Graph & $N$ & $\delta$ & $\epsilon/\rho$ & Transverse\\
+\midrule
+$A$ & 256 & 0.183 & $1.87\cdot10^{-7}$ & 0.084\\
+$B$ & 256 & 0.376 & $8.57\cdot10^{-7}$ & 0.089\\
+$D$ & 128 & 0.065 & $1.18\cdot10^{-7}$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The finite verification gives Table~\ref{cert:bounds} and the
+joining inequality of Lemma~\ref{arc:join} on each adjacent pair.
+Here are details of the integer checks. The coefficients of $L$
+have denominator $(2N)^2$. With $X$ of degree at most six form
+the coefficients of $J=C(X)L$ by convolution. For the residual
+use $2F=C(X)X-2a$. Form the product by the proposed inverse
+before summing coefficient absolute values in~\eqref{arc:check}.
+In all cases $\epsilon<2^{-34}$. The comparison
+$Y_i(0)>\rho+\sum_{j\ge1}|[s^j]Y_i|$ holds at $i=b,b+1,h$.
+
+For the coordinate and distance tests set $c=X(0)$,
+$w=[X-c]+\rho\mathbf1$. The box $c\pm w$ contains every
+solution point on the interval since $\|x-X\|_\infty\le4\epsilon$.
+For each complex entry, summing the squares of
+$\max(0,|c_i|-w_i)$ over the two parts gives a strictly positive
+lower bound on its squared modulus. This lower bound and the
+corresponding upper bound with $|c_i|+w_i$ give~\eqref{cert:separate}.
+For at least one real component $x^{\mathsf T}H x$ of the tests
+at $|k|+r=5$ on each interval, the comparison
+\[
+ |c^{\mathsf T}H c|>
+ w^{\mathsf T}|H||c|+(|c|+w)^{\mathsf T}|H|w
+\]
+holds. This proves the claimed distance by Lemma~\ref{ax:sign}.
+
+These checks and the two lemmas give locally unique graphs on
+the circle. At $\theta=0,\pi$ the imaginary entries of the
+starting predictor at that endpoint are smaller than $\rho/8$
+in absolute value. Conjugation of the exact solution stays in
+the uniqueness box and is again a solution. Thus the endpoints
+are real. The reflected conjugate graph solves the same problems
+and agrees at $\theta=0$. The agreement set is open by local
+uniqueness and closed by continuity. It is the entire circle.
+\end{proof}
+
+\begin{proposition}[Coordinate windings]\label{cert:wind}
+With increasing $\theta$ the winding numbers of the complex
+coordinates in the positive charts are as follows.
+\begin{align*}
+ A&:\quad(-1,0,0,0,1,1,1,1,3,3),\\
+ B&:\quad(-2,-1,0,0,1,2,2,3,4,5),\\
+ D&:\quad(0,0,0,0,0,1,1).
+\end{align*}
+\end{proposition}
+\begin{proof}
+For each interval use the predictor at $s=-1$ as a polygon vertex.
+Both this point and the next vertex are in $c\pm w$ of the proof
+above, by the joining inequality. Each coordinate rectangle is
+convex and omits the origin. Straight interpolation therefore
+gives a homotopy from the graph to the polygon in nonzero
+coordinates. In the integer calculation for an edge from $(a,b)$
+to $(u,v)$ add one if $b\le0<v$ and $av-bu>0$, subtract one if
+$v\le0<b$ and $av-bu<0$, and otherwise add zero. These count
+signed crossings of the positive real ray with a half-open
+convention at vertices. Summing gives the displayed vectors.
+\end{proof}

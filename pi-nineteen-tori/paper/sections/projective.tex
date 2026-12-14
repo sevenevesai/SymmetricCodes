@@ -1,0 +1,111 @@
+\section{Counting real projective points}\label{pr:section}
+
+The remaining noncyclic stabilizers require real words when
+appropriate axes are fixed. Here we give a way to bound their
+number even in the presence of multiple complex roots. The
+argument uses a local disk test and a perturbation proof of the
+degree bound needed in Section~\ref{disk:section}.
+
+Use $m$ real homogeneous quadrics $F_i$ in $m+1$ variables and
+extend them as holomorphic polynomials over $\mathbb C$.
+We work in complex projective space, taking a chart $x_j=1$
+when the corresponding coordinate is nonzero. A simple zero in
+this chart means an invertible derivative in the $m$ affine
+variables.
+
+\begin{lemma}[Counting by perturbation]\label{pr:count}
+Suppose there are $r$ distinct simple real projective zeros,
+and disjoint compact sets avoiding real projective space,
+each containing certified nonreal zeros. For each such set assume
+there are a neighborhood of the original system in complex
+coefficient space and an open dense subset of it on which the
+system has at least $l_i$ distinct simple zeros in that set. Then
+\[
+                        r+\sum_i l_i\le 2^m .
+\]
+In case of equality there is no further real zero.
+\end{lemma}
+\begin{proof}
+Put $d=2^m$. For a dense open set of complex systems the span of
+the quadrics times all monomials of degree $d-2$ has codimension
+at most $2^m$ in degree $d$. Indeed this holds for
+$x_1^2,\ldots,x_m^2$. The remaining monomials are square-free
+in $x_1,\ldots,x_m$ with $x_0$ filling the degree. A nonzero
+minor remains nonzero on a dense open set. If $d+1$ distinct
+projective zeros existed there, their evaluations on degree $d$
+would be independent. For each point, take a product of $d$
+linear forms, one vanishing at each other point and all nonzero
+at the given point. The codimension bound forbids this.
+
+The simple real zeros persist as complex zeros in disjoint small
+neighborhoods by the implicit function theorem. Intersect the
+finitely many open dense conditions with the preceding rank
+condition to obtain the inequality. If there were another real
+zero, one could first perturb while keeping that point fixed and
+make it simple. In its affine chart add arbitrarily small linear
+terms centered there, homogenized to degree two, so the derivative
+is invertible. This now gives one more persistent zero in a
+disjoint neighborhood. A further generic perturbation as above
+contradicts equality.
+\end{proof}
+
+\subsection{Local enclosures}
+
+For a simple nonreal witness we augment the system by $x_j=1$
+as one additional equation on $\mathbb C^{m+1}$. A contraction
+in the complex infinity norm yields a simple zero and therefore
+one persistent point. For a cluster omit one quadric $H=F_k$.
+Take as $G(s,x)$ the remaining quadrics together with
+\[
+              x_j-1,\qquad x_g-a-ts,\qquad |s|\le1,
+\]
+where $g\ne j$ and $t>0$. Thus $G$ is still square.
+For a complex polynomial column $Y(s)=\sum_d Y_d s^d$ put
+$X=\{x:\|x-Y_0\|_\infty\le R\}$, where
+$R=r+\sum_{d\ge1}\|Y_d\|_\infty$. The norm for a complex entry
+uses its modulus.
+
+\begin{lemma}[Cubic disk]\label{pr:disk}
+Suppose $r>0$ and a constant square matrix $M$ satisfies
+\begin{equation}\label{pr:contract}
+  2\sum_d\|[s^d]M G(s,Y(s))\|_\infty<r,\qquad
+  2\sup_{x\in X}\|I-M G_x(s,x)\|_\infty<1.
+\end{equation}
+The derivative $G_x$ here is independent of $s$.
+Write $H(Y(s))=\sum_d h_d s^d$. If
+\begin{equation}\label{pr:rouche}
+ |h_3|>\sum_{d\ne3}|h_d|+
+                   r\sup_{x\in X}\|H'(x)\|_\infty ,
+\end{equation}
+the projective image in the chart of the part of $X$ on $x_j=1$
+contributes $l_i=3$ in Lemma~\ref{pr:count} when disjoint from
+real projective space.
+\end{lemma}
+\begin{proof}
+For each $s$, the map $x\mapsto x-M G(s,x)$ contracts the
+closed $r$-ball about $Y(s)$ into its interior. As in
+Lemma~\ref{arc:inverse}, the fixed point $x(s)$ is a zero
+of $G$ with invertible $G_x$. It is holomorphic throughout
+the disk, with local continuations across its boundary by the
+implicit function theorem. On $|s|=1$, the mean value bound
+along the segment from $Y(s)$ to $x(s)$ and~\eqref{pr:rouche}
+give
+\[
+               |H(x(s))-h_3 s^3|<|h_3 s^3|.
+\]
+Rouch\'e's theorem gives three zeros with multiplicity in the
+disk. They are interior points of the allowed box.
+
+All tests are strict, so small coefficient changes preserve the
+argument. For fixed nearby $G$ and $H$ one can add a small
+multiple of $x_j^2$ to $H$. This adds a constant to the holomorphic
+function on the disk. Its derivative has only finitely many
+zeros on the closed disk, since the function extends locally past
+the circle and the count precludes a constant. Avoiding their
+values gives three distinct simple zeros. The coordinate
+$x_g=a+ts$ distinguishes the points. Invertibility of $G_x$
+and simplicity in the remaining parameter imply simplicity for
+the original affine system by elimination of the other variables.
+Thus the required property is dense and is open by persistence
+of simple zeros.
+\end{proof}

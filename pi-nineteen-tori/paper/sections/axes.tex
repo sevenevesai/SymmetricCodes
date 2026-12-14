@@ -1,0 +1,97 @@
+\section{Time reversal and axial coordinates}\label{ax:section}
+
+The time-reversal selection rule of~\cite[Equation~(6)]{KT26} takes a short form in
+the coordinates of Lemma~\ref{sec:test}. We include the calculation.
+It gives both the families used below and the polynomial tests
+for excluding other stabilizers.
+
+\begin{lemma}[Signed partner]\label{ax:sign}
+For a unit vector $f$, the plane spanned by $f,\Theta f$ has
+distance at least $m+1$ if and only if
+\begin{equation}\label{ax:rows}
+ \begin{aligned}
+ D_{kr}(f,f)&=0 &&(k\ge0),\\
+ \sum_i (-1)^{i+k} W_i(k,r) f_i f_{n-i-k}&=0
+                         &&(k\text{ of either sign})
+ \end{aligned}
+ \qquad (|k|+r\le m,\ k+r\text{ odd}).
+\end{equation}
+Every plane invariant under time reversal has such a frame.
+\end{lemma}
+\begin{proof}
+Set $g=\Theta f$ in~\eqref{eq:frame}. Replacing $i$ by $n-i-k$
+changes $W_i$ by $(-1)^r$. It follows that
+$D_{kr}(g,g)=(-1)^{k+r}D_{kr}(f,f)$. In the second sum
+of~\eqref{ax:rows} the same replacement gives the factor
+$(-1)^{n+k+r}$, so for $k+r$ even it vanishes identically.
+The observation after Lemma~\ref{sec:test} gives the assertion
+about frames.
+\end{proof}
+
+An order-$q$ rotation about $z$ acts, up to a scalar, at weight
+$j$ by $\exp(2\pi\mathrm i j/q)$. Its eigenspaces are grouped by
+weight modulo $q$. On an invariant plane also preserved by
+$\Theta$ we can take $f$ supported in a residue $a$ and $\Theta f$
+in $n-a$. If these residues are distinct, $f$ is unique up to
+phase for a fixed choice of $a$. If equal, the whole plane lies
+in one residue. We will rule out the latter possibility in
+Section~\ref{ord:section}.
+
+For $q=2,3$ use the residues $0,1$. Put
+\begin{equation}\label{ax:scale}
+ s_i=2^{\lfloor(\log_2 b_i)/2\rfloor},\qquad
+ x_j=s_{qj} f_{qj},\qquad 0\le j<p=\lfloor n/q\rfloor+1.
+\end{equation}
+We use $x$ also for the $2p$ real entries, real parts first.
+The diagonal terms of~\eqref{ax:rows} require $k\equiv0$ and the
+products require $k\equiv1$ modulo $q$. This gives
+Table~\ref{ax:table}, where a pair $(k,r)$ calls for both parts
+of the equation except on the main diagonal of the first row
+of~\eqref{ax:rows}.
+\begin{table}[htbp]
+\centering
+\caption{Axial systems through order four. The count includes the
+unit norm equation.}\label{ax:table}
+\begin{tabular}{crllr}
+\toprule
+$q$ & $p$ & Diagonal $(k,r)$ & Product $(k,r)$ & Real rows\\
+\midrule
+2 & 10 & $(0,1),(0,3),(2,1)$ &
+$(\pm1,0),(\pm1,2),(\pm3,0)$ & 17\\
+3 & 7 & $(0,1),(0,3),(3,0)$ &
+$(1,0),(1,2),(-2,1)$ & 11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two phase parameters act by
+\begin{equation}\label{ax:phases}
+ x_j\longmapsto e^{\mathrm i(\phi+j\alpha)} x_j .
+\end{equation}
+They correspond to a logical phase and rotations about the fixed
+axis. When two consecutive entries $x_b,x_{b+1}$ are nonzero,
+there is a unique pair of phases modulo $2\pi$ putting both on
+the positive real axis. Call this the positive chart. A representative
+is given by
+\begin{equation}\label{ax:fix}
+ x_j\frac{\bar x_b}{|x_b|}
+      \left(\frac{w}{|w|}\right)^{b-j},
+ \qquad w=x_{b+1}/x_b.
+\end{equation}
+In particular the action is free there.
+
+\begin{lemma}[Axis normalizer]\label{ax:norm}
+With distinct residues, rotations preserving the axis line act
+on the residue-zero word up to~\eqref{ax:phases} by identity
+or conjugation. A half-turn about a perpendicular axis preserves
+the plane precisely when its representative in the positive chart
+is real.
+\end{lemma}
+\begin{proof}
+A rotation preserving the directed axis gives the second phase.
+Every other element of the normalizer is an axial rotation times
+the Pauli $X$ rotation. Its new first line is obtained from
+$X_n\Theta f$, which agrees with conjugation up to the factor
+$(-1)^{n-qj}$ on entry $j$. This is a phase of~\eqref{ax:phases}.
+Uniqueness in the positive chart proves the last assertion.
+\end{proof}

@@ -1,0 +1,114 @@
+\section{Classifying the marked and unmarked axes}\label{orb:section}
+
+The previous sections bound the axial orders and count real
+projective solutions. We now pass from marked axes to rotation
+orbits. In particular we need to know how many different axes
+of a given order on one plane can appear in the positive charts.
+
+\begin{lemma}[Rotation groups with small orders]\label{orb:poles}
+A nontrivial finite subgroup of $\mathrm{SO}(3)$ with all
+nonidentity elements of order two or three is conjugate to
+$C_2,C_3,D_2,D_3$ or $T$. In $D_3$ and $T$ the axes of a
+given order are conjugate as unoriented lines. In $D_2$ the
+three axes form three separate classes.
+\end{lemma}
+\begin{proof}
+For order $h$ of the group, take on the unit sphere the points
+fixed by nonidentity elements. The stabilizers are cyclic of
+orders $a_i=2,3$ on the respective point orbits.
+Each nonidentity element fixes two points, so
+\[
+             \sum_i(1-1/a_i)=2-2/h.
+\]
+There are two or three orbits. For two, both stabilizers have
+order $h$, so the group is cyclic. For three the triples
+are $(2,2,2),(2,2,3),(2,3,3)$ giving $h=4,6,12$.
+In the first two cases a two-point orbit gives a preserved
+line by taking the difference of the two vectors. A noncyclic
+rotation group preserving a line consists of axial rotations
+and a coset of half-turns about perpendicular axes. This gives
+$D_2,D_3$ respectively. In the last case a four-point orbit is
+a regular tetrahedron. The stabilizer of any vertex cycles the
+other three since it cannot fix all three. All six distances
+are therefore equal. The conjugacies follow from the three
+orthogonal axes in $D_2$, the three perpendicular half-turns
+cycled by the axial subgroup in $D_3$, and the vertex and
+opposite-edge axes of the tetrahedron.
+\end{proof}
+
+\begin{lemma}[Perpendicular half-turns]\label{orb:mark}
+For a time-reversal-invariant plane with an order-$q$ axis
+and a perpendicular half-turn, $q=2,3$, choose the axes to be
+$z,y$ respectively. The residue-zero line is real up to phase.
+Conversely all the real solutions of Proposition~\ref{disk:real}
+give these symmetries.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{ord:scalar}, the two residues are distinct,
+necessarily $0,1$. The half-turn $J_n$ interchanges them, so
+$J_n f$ spans the same line as $J_n\bar f$. Hence $f$ is real
+up to a phase. For real $f$ the two words $f,J_n f$ exhibit
+the half-turn as well as the axial symmetry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+By Lemma~\ref{sec:finite}, Proposition~\ref{ord:exclude}
+and Lemma~\ref{orb:poles}, a noncyclic stabilizer must be
+$D_2,D_3$ or $T$. For $D_2$ and $T$ choose one half-turn
+axis and a perpendicular half-turn. By Lemma~\ref{orb:mark}
+and Proposition~\ref{disk:real}, up to rotation about the
+marked axis the plane is one of $A_0,A_\pi,B_0,B_\pi$.
+The sign transform in that proposition is an axial rotation.
+Lemma~\ref{inc:klein} gives one orbit $V_2$ from the first
+three and shows the remaining one has stabilizer containing $T$.
+It is exactly $T$ by the list of groups. Denote its orbit by $V_T$.
+
+For $D_3$ mark the axis of order three and one perpendicular
+half-turn. The same exhaustion gives $D_0,D_\pi$ up to axial
+rotation. Each has stabilizer $D_3$ since $T$ has no subgroup
+of that type. Indeed the three half-turns of $T$ commute and
+the three of $D_3$ do not. Any rotation carrying one such plane
+to the other must preserve the unique axis line of order three.
+By Lemma~\ref{ax:norm} and reality it must preserve the positive
+representative, impossible since the phases differ.
+Thus we have precisely the two additional orbits $W_0,W_1$
+from Lemma~\ref{inc:three}. This proves the classification.
+Their locations in $\Gamma$ will be specified in the next proof.
+\end{proof}
+
+\begin{proposition}[Quotient of the three graphs]\label{orb:edges}
+The rotation classes represented by $A,B,D$ form the graph
+in Figure~\ref{sec:graph} with the indicated stabilizers.
+For every such plane and each of its nonidentity rotations,
+the corresponding marked axis is represented in a chart of
+the same order among the three graphs.
+\end{proposition}
+\begin{proof}
+For fixed order divide each positive graph by conjugation.
+By Proposition~\ref{cert:circles} this leaves $0\le\theta\le\pi$.
+With one marked axis this is the full quotient by rotations
+preserving the axis line by Lemma~\ref{ax:norm}.
+There is no identification between the two order-two graphs
+at this stage by~\eqref{cert:separate}.
+
+To forget the marking, two points of the same order representing
+the same plane up to rotation can only remain distinct if the
+corresponding axes are inequivalent under the stabilizer.
+Indeed otherwise one can compose the equivalence with a stabilizer
+element to preserve the axis line. Lemma~\ref{orb:poles} leaves
+this possibility only for $D_2$, where all three choices are
+accounted for by $A_0,A_\pi,B_0$ in Lemma~\ref{inc:klein}.
+For points of different orders the plane must have noncyclic
+stabilizer. The classification gives only $W_0,W_1,V_T$ carrying
+both orders. Each incidence occurs by Lemmas~\ref{inc:three}
+and~\ref{inc:tetra}, and each type of axis there is unique up
+to the stabilizer. This also proves the statement on markings.
+
+The resulting intervals visit the vertices in the orders
+$V_2,W_0,W_1,V_2$ on $A$, $V_2,V_T$ on $B$, and
+$W_1,V_T,W_0$ on $D$. No further noncyclic points are possible.
+The interiors of the six resulting edges therefore have the
+indicated cyclic stabilizers. The map from the compact graph
+formed by these identifications to the Hausdorff orbit space
+is continuous and injective, hence a homeomorphism onto its image.
+\end{proof}
