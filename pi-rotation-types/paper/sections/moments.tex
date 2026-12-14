@@ -1,0 +1,130 @@
+\section{Full stabilizers from moments}\label{mom:section}
+
+The combined actions of Section~\ref{cent:section} give lower bounds
+on the stabilizers. This section gives tests in the opposite
+direction. They also distinguish conjugate orbits in the even-length
+cases where Proposition~\ref{rev:quarter} leaves a possibility of
+coincidence.
+
+Use $P=EE^*$ at the exact zero. In fixed Cartesian axes let
+\[
+ m_i=\operatorname{Tr}(P S_i),\qquad
+ Q_{ij}=\operatorname{Re}\operatorname{Tr}(P S_i S_j).
+\]
+The three normalized spin operators transform as a vector. Thus
+$m$ and the real symmetric matrix $Q$ transform as a vector and a
+quadratic form. Use $P_{ij}$ for entries in the unit Dicke basis.
+
+\begin{lemma}[Stabilizer tests]\label{mom:tests}
+Let $C$ be a regular point of $\mathcal C_d$ with
+$d\in\{6,8,10,12\}$. Given containment in $H_C$ of a group in the
+first column of Table~\ref{mom:criteria}, the condition in the
+second column implies equality with $H_C$.
+For $C_q,D_q$ the specified axis is $z$. For $D_2$ use the three
+coordinate half-turns.
+\end{lemma}
+\begin{table}[htbp]
+\centering
+\caption{Sufficient conditions for exact stabilizers.
+In the axial tests one nonzero entry with the indicated shift suffices.}
+\label{mom:criteria}
+\begin{tabular}{ll}
+\toprule
+Group & Test\\
+\midrule
+$1$ & $\det[m,Qm,Q^2m]\ne0$\\
+$C_q$ & $m_z\ne0$, \quad $P_{i,i+q}\ne0$\\
+$D_2$ & $Q_{xx},Q_{yy},Q_{zz}$ pairwise distinct\\
+$D_q$, $q\ge3$ & $Q_{zz}\ne Q_{xx}$, \quad $P_{i,i+q}\ne0$\\
+$T$ & $\operatorname{Re}\operatorname{Tr}(P S_x S_y S_z)\ne0$\\
+$O$ & No further test\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+A stabilizer fixes each of $m,Qm,Q^2m$. In the first row they span
+the whole space. A nonzero $m_z$ in the cyclic case forces the
+directed axis to be preserved, since $m$ is fixed by the given
+axial rotation. A preserving rotation by $\theta$ must have
+$e^{iq\theta}=1$ by the entry test.
+
+The three coordinate half-turns make $Q$ diagonal. If its spectrum
+is simple then only the four proper diagonal sign matrices preserve
+it. For $D_q$ with $q\ge3$ the given rotation forces the transverse
+block to be scalar and the mixed entries to vanish. The unique
+simple eigenline is the axis, so rotations in the stabilizer
+preserve this line. The entry test bounds the subgroup fixing the
+directed axis by $q$, giving order at most $2q$.
+
+In the tetrahedral row a cube symmetry would include a quarter-turn
+about $z$. This sends $S_x S_y S_z$ to $-S_y S_x S_z$. Their traces
+against $P$ have opposite real parts, since the commutator
+$[S_x,S_y]$ is an imaginary multiple of $S_z$. Thus the cubic test
+excludes the cube. An order-$60$ group is excluded for $d=6,8,10$
+by Proposition~\ref{groups:upper}, and for $d=12$ by
+Lemma~\ref{char:full} since $5\nmid12$. Now use
+Lemma~\ref{groups:contain} for the last two rows.
+\end{proof}
+
+Define the real quantities
+\[
+ \mathcal B(A)=\sum_{\nu=x,y,z}S_\nu A S_\nu,\qquad
+ \eta=\operatorname{Im}\operatorname{Tr}
+       \big(P\mathcal B^4(P)\mathcal B^6(P)\big),\qquad
+ u=\|E^*\Theta_n E\|_{\mathrm F}^2 .
+\]
+In $u$ take the matrix of the antilinear map relative to ordinary
+conjugation on $\mathbb C^2$. Both scalars are independent of frame
+and invariant under rotations. For $\eta$ this follows by orthogonality
+of the matrix rotating the three spin operators. For $u$ use
+commutation with $\Theta_n$ and unitary invariance of the norm.
+Complex conjugation fixes $u$ since the matrix preceding conjugation
+in $\Theta_n$ is real. It negates $\eta$ since $S_y$ occurs twice in
+each term using it and the other spin matrices are real. Conjugation
+also negates $\det[m,Qm,Q^2m]$ since it induces the reflection
+$\operatorname{diag}(1,-1,1)$ on the spin coordinates.
+
+\begin{proposition}[Finite occurrence certificates]\label{mom:counts}
+For each entry $b$ in Table~\ref{mom:table} there are at least
+$b$ distinct conjugate pairs of regular rotation orbits of distance
+exactly $d$, each with the specified stabilizer.
+\end{proposition}
+\begin{table}[htbp]
+\centering
+\caption{Certified pairs of components. A dash makes no existence
+assertion. The entries are lower bounds.}\label{mom:table}
+\begin{tabular}{rrrrrrrrrrrrr}
+\toprule
+$d$ & $1$ & $C_2$ & $C_3$ & $C_4$ & $C_5$ & $D_2$ & $D_3$ & $D_4$ & $D_5$ & $T$ & $O$ & Total\\
+\midrule
+6 & -- & 1 & -- & -- & -- & 1 & 1 & 1 & -- & -- & 1 & 5\\
+8 & 80 & 26 & 5 & 2 & -- & 8 & 2 & 2 & -- & 1 & 2 & 128\\
+10 & 128 & 36 & 18 & 6 & 3 & 26 & 20 & 8 & 6 & 1 & 4 & 256\\
+12 & 16 & 16 & 16 & 16 & -- & 20 & 16 & 16 & -- & 8 & 4 & 128\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+Use the accompanying centres and finite checks. For each centre
+we verify the support and reversal tests of Section~\ref{cent:section}
+or the polyhedral identities of Lemma~\ref{cent:poly}
+and the two inequalities~\eqref{box:check} using~\eqref{box:int}.
+The radius comparison in Proposition~\ref{box:test} holds even
+for $D=3$, $M=440$. On each box at least one next-level row has
+centre modulus greater than $3H_0\rho$. This proves regularity and
+exact distance.
+
+For the remaining checks use rectangular complex intervals, enclosing
+each of the two parts of a normalized Dicke amplitude by multiplying
+the string-coordinate interval of radius $\rho/s_j$ by $\sqrt{b_j}$
+or $\sqrt{b_j/D}$ respectively. We evaluate Table~\ref{mom:criteria}
+with outward rounding and obtain strict inequalities in every
+indicated test. This gives the full groups by Lemma~\ref{mom:tests}.
+The $u$ intervals for a fixed distance are pairwise disjoint.
+At even length for every nontrivial group the $\eta$ interval
+excludes zero. For the trivial group the determinant test itself
+separates the two orientations. At odd length we can always use
+Theorem~\ref{thm:general}. Thus each witness gives a distinct
+conjugate pair of rotation orbits. Lemma~\ref{sec:orbit} makes
+each orbit an entire connected component.
+\end{proof}

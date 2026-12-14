@@ -1,0 +1,140 @@
+\section{Introduction}\label{sec:introduction}
+
+Write $V_n=\operatorname{Sym}^n(\mathbb C^2)$ and let $C$ be a
+complex two-plane in $V_n$ with orthogonal projector $P$. We use
+the distance
+\[
+ d(C)=\min\{k:\ P A P\notin\mathbb C P
+                 \text{ for some operator }A\text{ on } k\text{ sites}\}.
+\]
+It is enough to use the first $k$ sites, by permutation symmetry.
+The condition $d(C)\ge d$ is equivalent to correction of every
+erasure of $d-1$ sites by the Knill--Laflamme
+criterion~\cite{KL97}. In this paper $d\ge4$ is even and
+\[
+ n=3d^2/4+1,\qquad
+ \mathcal C_d=\{C\in\operatorname{Gr}_{\mathbb C}(2,V_n):d(C)\ge d\}.
+\]
+The topic is the geometry at these parameters. We make no assumption
+of minimum length.
+
+The action of $\mathrm{SU}(2)$ by simultaneous rotations descends
+on planes to $\mathrm{SO}(3)$. Let $H_C$ be the stabilizer of $C$
+in this rotation group. We call $C$ regular when the derivative
+of the full frame equations of Section~\ref{sec:setup} is onto at
+an orthonormal frame of $C$, equivalently at every one by
+equivariance. This definition imposes no symmetry. Use $C_q$ for a cyclic group of
+order $q$, $D_q$ for the rotation group of order $2q$ preserving a
+regular $q$-gon, and $T,O$ for the rotation groups of a regular
+tetrahedron and cube. Here $D_2$ consists of the identity and the
+half-turns about three orthogonal axes.
+
+\begin{theorem}\label{thm:main}
+For regular points of $\mathcal C_8$ the complete list of $H_C$
+up to conjugacy is
+\[
+ 1,\ C_2,\ C_3,\ C_4,\ D_2,\ D_3,\ D_4,\ T,\ O .
+\]
+For regular points of $\mathcal C_{10}$ the complete list consists
+of these groups together with $C_5,D_5$. Every group on either list
+occurs at distance exactly $d$.
+\end{theorem}
+
+\begin{corollary}\label{cor:counts}
+For $(d,n)=(6,28),(8,49),(10,76),(12,109)$ the space
+$\mathcal C_d$ contains at least $10$, $256$, $512$ and $256$
+connected components respectively, each of the form
+$\mathrm{SO}(3)/H_C$. The counted components come in disjoint
+complex conjugate pairs and contain no plane admitting a real basis.
+In the last three cases at least $160$, $256$ and $32$ components
+respectively have trivial stabilizer.
+\end{corollary}
+
+We also give two restrictions valid beyond the tabulated points.
+
+\begin{theorem}\label{thm:general}
+At every regular point of $\mathcal C_d$ any element of $H_C$
+of order $q\ge5$ has $q\mid d$ and $q\le d/2$. No regular point
+has a real basis in any rotated coordinates. If $4\mid d$,
+the orbit of every regular point and its complex conjugate
+are distinct connected components.
+\end{theorem}
+
+\begin{theorem}\label{thm:tetra}
+For a fixed $T<\mathrm{SO}(3)$ there are exactly two planes of
+$\mathcal C_6$ invariant under $T$. Both have distance six and
+stabilizer equal to the cube group normalizing $T$.
+\end{theorem}
+
+The last statement includes all singular possibilities. For the
+unrestricted loci our component counts are lower bounds.
+
+\paragraph{History and significance.}
+The spin-code construction of Gross~\cite{G21} uses a prescribed
+finite group, as do the codes with transversal phase gates of
+Kubischta and Teixeira~\cite{KT23}. Bond et
+al.~\cite[Conjectures~3.1--3.3]{BMOSV26}
+study minimum lengths and real solutions at odd distances.
+Giannisis Manes, Subramanian and Jiang~\cite[Supplement, Sections~VI.C--D]{GMSJ26}
+give symmetry reductions for two-mode loss codes. They conjecture
+octahedral examples at our even parameters and conjecture minimum
+length in their Conjectures~4 and~5. Table~S1 of that work includes
+numerical examples at the first three lengths of
+Corollary~\ref{cor:counts}, and for numerically optimized codes of
+at most $25$ photons they classify the observed
+symmetry~\cite[Supplement, Section~VII.E]{GMSJ26}.
+
+At length $28$ a fixed octahedral group preserves exactly two
+planes of distance at least six, complex
+conjugates~\cite[Proposition~9.3]{S26}, by the reduction
+of~\cite[Supplement, Section~VII.C]{GMSJ26}.
+Theorem~\ref{thm:tetra} shows that the tetrahedral subgroup already
+forces these two planes. At length $49$ the task
+description~\cite{QA26} reports that the same reduction has four
+codes among its solutions, two complex conjugate pairs. This agrees
+with the octahedral entry for $d=8$ in Table~\ref{mom:table}, which
+is a lower bound.
+
+At odd distance Tiwari~\cite[Sections~3 and~4]{T26} certifies smooth
+local families of codes near seeds of lengths $19$ and $37$. The
+seed has stabilizer $D_2$ and the generic nearby code has trivial
+stabilizer. His argument uses the derivative of the defining
+equations, quadrupole moments and a slice for the rotation action,
+as do Lemma~\ref{sec:orbit} and the $D_2$ test of
+Table~\ref{mom:criteria}. At length $37$ his generic nearby plane
+has no real frame in any axes. For general qubit codes He, Zhang,
+Huang and Zeng~\cite{HZHZ26} bound the order of a transversal
+diagonal gate in terms of the code parameters.
+
+We ask which symmetries can occur at the lengths $3d^2/4+1$ when
+the group is left free.
+In particular regularity allows an isolated rotation orbit with no
+nonidentity rotation preserving even the underlying plane.
+
+\paragraph{Proof strategy.}
+At a regular frame only infinitesimal rotations and logical basis
+changes lie in the derivative kernel. Taking characters at a
+stabilizing rotation and all its powers gives an identity on the
+cyclic group. A second difference reduces it to a count at two
+endpoints. Taking real traces at antiunitaries extends the
+time-reversal symmetry analysis of~\cite{KT26} to a test for conjugate
+orbits. To prove occurrence we certify roots on transverse slices
+and use moments to exclude larger stabilizers. To handle singular
+points in the tetrahedral case we eliminate the amplitudes in the
+three character spaces separately.
+
+\paragraph{Organization.}
+Section~\ref{sec:setup} gives the frame equations.
+Sections~\ref{char:section} and~\ref{groups:section} bound the
+rotation groups.
+Section~\ref{rev:section} treats conjugation.
+Sections~\ref{cent:section} and~\ref{box:section} certify symmetric
+centres and nearby regular solutions.
+Section~\ref{mom:section} determines the full stabilizers and
+separates the orbits.
+Sections~\ref{tet:section} through~\ref{elim:section} classify tetrahedral
+planes at length $28$.
+Section~\ref{asm:section} assembles the results.
+Section~\ref{open:section} lists open questions.
+The proofs of occurrence and the component counts use the accompanying
+finite certificates.

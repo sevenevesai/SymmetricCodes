@@ -6,6 +6,7 @@ Papers on quantum codes in the symmetric subspace of `n` qubits (permutation-inv
 
 | Paper | Folder | Version | DOI |
 |---|---|---|---|
+| [Rotation stabilizers and disconnected families of symmetric qubit codes](pi-rotation-types/README.md) | [`pi-rotation-types`](pi-rotation-types) | 1.0.0, 2026-12-14 | [10.5281/zenodo.25189663](https://doi.org/10.5281/zenodo.25189663) |
 | [Minimum length of symmetric qubit codes at distance six and bounds at distance eight](pi-six-bound/README.md) | [`pi-six-bound`](pi-six-bound) | 1.0.0, 2026-12-14 | [10.5281/zenodo.25184729](https://doi.org/10.5281/zenodo.25184729) |
 | [Time-reversal symmetric qubit codes of even distance below the conjectured minimum length](pi-time-reversal/README.md) | [`pi-time-reversal`](pi-time-reversal) | 1.0.0, 2026-12-14 | [10.5281/zenodo.25189206](https://doi.org/10.5281/zenodo.25189206) |
 

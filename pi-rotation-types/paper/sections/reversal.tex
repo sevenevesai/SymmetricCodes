@@ -1,0 +1,85 @@
+\section{Antiunitary symmetries}\label{rev:section}
+
+The kernel trace also detects operations reversing orientation.
+We use it to prove the general obstruction in
+Theorem~\ref{thm:general} and to distinguish mirror components at
+odd length.
+
+Write $\Theta_m$ for the antiunitary
+$(\Theta_m f)_j=(-1)^j\overline{f_{m-j}}$ on $V_m$. It is ordinary
+conjugation followed by the tensor power of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Direct multiplication on one qubit shows
+that $\Theta_m$ commutes with rotations, and
+$\Theta_m^2=(-1)^m I$. Thus the conjugate plane lies on the same
+rotation orbit exactly when some $B=\Theta_n R_n$ preserves the
+plane, where $R_n$ is the spin action of a lift of a rotation $R$.
+Ordinary conjugation and all its rotation conjugates occur with
+$R$ a half-turn.
+
+\begin{lemma}[Trace at an antiunitary]\label{rev:trace}
+Let $B$ preserve a regular plane and have logical antiunitary $L$.
+If $\theta$ is the rotation angle of $R$, then
+\begin{equation}\label{rev:eq}
+ 0=1+2\cos\theta+(T-1)(\operatorname{Tr}(L^2)-1),
+ \qquad T=-\frac{\sin(d\theta)}{\sin\theta},
+\end{equation}
+using continuous limits at $0,\pi$.
+\end{lemma}
+\begin{proof}
+For an antiunitary $U\mathsf K$ with ordinary conjugation
+$\mathsf K$, conjugation on Hermitian matrices complexifies
+to $X\mapsto U X^{\mathsf T} U^*$. Its trace on matrix units
+is $\sum_{i,j}U_{ij}\overline{U_{ji}}=\operatorname{Tr}(U\bar U)$.
+For $\Theta_t R_t$ this is the trace of $-R_t^2$ since $t=d-1$
+is odd. Summing its geometric progression gives $T$.
+
+In the frame domain $F\mapsto B F L^{-1}$ is conjugate linear,
+so its real trace is zero. The target trace of~\eqref{eq:frame} is
+$1+T(\operatorname{Tr}(L^2)-1)$ by the preceding calculation,
+since the identity direction has trace one. On the kernel, the
+rotation directions give $1+2\cos\theta$ because $\Theta_n$
+commutes with rotations. On basis changes the trace is
+$-\operatorname{Tr}(L^2)$ since multiplying Hermitian matrices by
+$i$ reverses the sign of the antiunitary action. Equivariance and
+surjectivity now give~\eqref{rev:eq}.
+\end{proof}
+
+\begin{proposition}[Necessary quarter-turn]\label{rev:quarter}
+If a regular plane is rotation equivalent to its complex conjugate,
+then $n$ is even and a half-turn acts as a scalar on the plane.
+No antiunitary $\Theta_n R_n$ with $R$ a half-turn preserves any
+regular plane.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{rev:trace}. For $\theta=\pi$, $T=d$ and $L^2=I$, so the right side
+of~\eqref{rev:eq} is $d-2\ne0$. At $\theta=0$ it is
+$3-(d+1)(2(-1)^n-1)$, also nonzero.
+
+Now $R^2\in H_C$, so $R$ has finite order by Lemma~\ref{sec:orbit}.
+For odd $k$ we have $B^k=\pm\Theta_nR_n^k$, since $\Theta_n$
+commutes with rotations and $\Theta_n^2=\pm I$, so
+odd powers of $B$ preserve the antiunitary form up to sign.
+An odd power removes the odd part of the order of $R$. By choosing
+a further odd power we may assume that $R$ has order $2^e$ and angle
+$2\pi/2^e$ for $e\ge2$, the smaller orders having been excluded.
+
+If $e=2$, then $T=0$ and~\eqref{rev:eq} forces
+$\operatorname{Tr}(L^2)=2$. Thus the half-turn $R^2$ acts as a
+scalar, possible only at even length by
+Proposition~\ref{char:orders}. Suppose $e\ge3$, so $R^2$ has
+order $q=2^{e-1}\ge4$ and $\theta=\pi/q$. If $q\mid d$, then
+$T=0$ and~\eqref{rev:eq} requires
+$\operatorname{Tr}(L^2)=2+2\cos\theta>2$, impossible for a unitary
+two-by-two matrix. The remaining case in Proposition~\ref{char:orders}
+has $q=4$, $d\equiv2\pmod4$ and residues $0,2$.
+Then $\operatorname{Tr}(L^2)=0$ and $T=\pm\sqrt2$. The right side
+of~\eqref{rev:eq} is $2+\sqrt2-T>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Lemma~\ref{char:full} gives the order bound. A real basis gives
+ordinary conjugation symmetry, excluded even after rotation by
+Proposition~\ref{rev:quarter}. If $4\mid d$ then $n$ is odd, so
+the same proposition excludes every equivalence to the conjugate.
+Both orbits are connected components by Lemma~\ref{sec:orbit}
+and preservation of rank by conjugation.
+\end{proof}

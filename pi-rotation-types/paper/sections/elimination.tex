@@ -1,0 +1,158 @@
+\section{Elimination and the two tetrahedral planes}\label{elim:section}
+
+We now solve the necessary equations~\eqref{branch:polys} with
+$s=\bar t$ and $z=|\delta|^2$. The following elimination keeps the
+sign of $(t-\bar t)^2$, so no numerical decisions on complex roots
+are needed. We give the polynomial operations and intermediate
+counts to specify the finite calculation.
+
+\begin{lemma}[Real parameter]\label{elim:real}
+Every solution arising from a tetrahedral plane has $t\in\mathbb R$.
+\end{lemma}
+\begin{proof}
+Suppose $t\ne s$. Interchange $t,s$ in $E$ to obtain $E'$.
+This polynomial vanishes by conjugation. Write
+\[
+  H=G,\qquad P=E+E',\qquad Q=(E-E')/(t-s),\qquad T_0=Z.
+\]
+These four polynomials are symmetric in $t,s$. Express them in
+$a=t+s$ and $b=ts$, retaining $z$. For example, a symmetric pair
+of monomials $t^j s^k+t^k s^j$ with $j>k$ becomes
+$b^k v_{j-k}$ where $v_0=2$, $v_1=a$,
+$v_i=a v_{i-1}-b v_{i-2}$.
+
+For any pair $F_1,F_2$ in this list let $[F_1,F_2]$ be the
+resultant in $z$ with $b=(a^2-c)/4$ substituted afterwards.
+Define
+\[
+  R=[H,P],\qquad S=[H,Q],\qquad U_0=[H,T_0],\qquad V=[P,Q].
+\]
+The three resultants
+\begin{equation}\label{elim:res}
+ \operatorname{Res}_a(R,S),\qquad
+ \operatorname{Res}_a(U_0,S),\qquad
+ \operatorname{Res}_a(V,U_0)
+\end{equation}
+must all vanish at $c=(t-s)^2$. This uses only necessity, including
+when a specialization drops degree. Compute the greatest common
+divisor $K_0(c)$ over $\mathbb Q$. Its degree is $15$ and
+$K_0(-c)$ has all $16$ coefficients nonzero of a single sign,
+as detailed in Table~\ref{elim:checks}. Thus $K_0$ cannot vanish at
+a negative real number. This contradicts
+$c=-4(\operatorname{Im}t)^2<0$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Rational calculations for the tetrahedral exclusion. The
+content of each polynomial may be removed using positive factors.
+For a list of polynomials the running gcd starts with the first.}
+\label{elim:checks}
+\begin{tabular}{ll}
+\toprule
+Operation & Result\\
+\midrule
+$\Delta=\operatorname{disc}_y\det(C+xM+yN)$
+ & $\deg_x\Delta=6$\\
+$\gcd(\Delta,\partial_x\Delta)$ & degree $0$\\
+Running gcd of~\eqref{elim:res} & degrees $21,18,15$\\
+Signs of $K_0(-c)$ after making its constant positive & $16$ positive\\
+$\gcd(G(t,t,h(t)),E(t,t,h(t)))$ & degree $0$\\
+Real roots of $G(t,t,-h(t))$ & four simple\\
+Signs of $h$ there in increasing order & $+,+,-,+$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Two choices]\label{elim:two}
+A tetrahedral plane has $t$ equal to the unique root in
+$(0.082,0.083)$ of
+\begin{equation}\label{elim:root}
+ 6763724800t^2+23836540560t-2017805361=0.
+\end{equation}
+It has $y=\bar x$ and the two choices of $\delta$ in
+Lemma~\ref{branch:quad} are nonzero and purely imaginary.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{elim:real} we have $s=t$. If $h(t)\ge0$ then
+$z=h(t)$, incompatible with the coprimality in
+Table~\ref{elim:checks}. Otherwise $z=-h(t)$ and
+$\bar\delta=-\delta$. Substitution and multiplication give
+$G(t,t,-h(t))$, up to a nonzero constant, as the product of
+$38920t-14527$, the quadratic of~\eqref{elim:root} and
+\[
+ 26324416921600t^3+130929870576960t^2
+       -104524921615940t+20620028042223 .
+\]
+The cubic has one real root by its negative discriminant.
+The four real roots lie respectively in
+$(-5.70,-5.69)$, $(-3.61,-3.60)$, $(0.082,0.083)$ and
+$(0.373,0.374)$ by endpoint signs. To check the sign of $h$,
+its numerator up to a positive constant is
+\[
+ \begin{aligned}
+ &2209741474050447769600t^4-7677865130595819192320t^3\\
+ &\quad +6438490846315014265856t^2+400959280190862079568t\\
+ &\quad -322812247226204092829 .
+ \end{aligned}
+\]
+It has four roots, one in each of $(-0.23,-0.22)$, $(0.21,0.22)$,
+$(1.51,1.52)$ and $(1.96,1.97)$ by endpoint signs. This gives
+the stated sign list, proving the lemma.
+\end{proof}
+
+For reproducibility, the resultant checks in Table~\ref{elim:checks}
+can be performed entirely by polynomial arithmetic. In the first
+two rows form the three-by-three determinant from~\eqref{tet:forms}
+and use the discriminant of a cubic. For the next two, start with
+the six transformed matrices of Section~\ref{branch:section},
+replace each $z^2$ by $h(t)h(s)$ in $G_0,E_0$, take the four
+symmetric polynomials above and form the resultant determinants
+in the indicated order. They are Sylvester determinants, with
+shifts of the first polynomial for the first block of rows and
+shifts of the second polynomial for the remaining rows.
+Compute each gcd by replacing $(A,B)$ by $(B,A\bmod B)$ until
+the second entry is zero. In the fifth row specialize $s,z$
+before this division. These instructions also describe the
+independent use of the accompanying rational calculation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tetra}]
+The preceding lemmas give at most two planes. We describe both
+by setting $t$ as in Lemma~\ref{elim:two} and using either sign of
+$\delta=\sqrt{h(t)}$. Because $y=\bar x$ the two lines are spanned
+by $A U x,\bar A U x$. Equivalently use the columns
+\[
+ f=F U x,\qquad g=G U x
+\]
+with the second divided by $\sqrt3$. Their supports are disjoint.
+The relation $2L F=-F+G$ and $WF=F$ give
+$2H_n f=-f+g$, so unitarity gives $\|g\|^2=3\|f\|^2$.
+The columns span an $O$-invariant plane by the actions of $L,W$.
+
+Here is the final finite substitution. Write the two columns as
+$a_0+\delta a_1$ using the real columns of
+$F U (u(t),e/2)$ and $G U (u(t),e/2)$ respectively.
+For each ordered column pair $a,b$ and test $(i,j)$ form the
+two-by-two matrix
+\[
+ B_{\alpha\beta}(a,b)=
+     \sum_{w=0}^{28-m}\binom{28-m}w
+        (a_\alpha)_{w+i}(b_\beta)_{w+j}.
+\]
+Take the remainders modulo the quadratic in~\eqref{elim:root} of
+$B_{00}-h(t)B_{11}$ and $B_{01}-B_{10}$.
+For $m=5$ and $0\le i,j\le5$ both remainders vanish on
+$B(f,g)$ and on $3B(f,f)-B(g,g)$. For $m=6$ at least one pair
+of remainders on $B(f,g)$ is nonzero. These are precisely the real
+part and the coefficient of $\delta$ in the string tests of
+Section~\ref{sec:setup}. The quadratic is irreducible over
+$\mathbb Q$ by its discriminant, and $\delta$ is purely imaginary
+and nonzero. Thus both planes have distance six.
+
+The lines on weights two modulo four are distinct because $F U$
+has rank three and the two $x$ vectors have middle coordinate one
+and different first coordinates. Conjugation interchanges the
+planes. By Lemmas~\ref{sec:orbit} and~\ref{groups:contain} the
+stabilizer of each is exactly the cube group normalizing the given
+tetrahedron.
+\end{proof}

@@ -1,0 +1,86 @@
+\section{Frames with prescribed symmetries}\label{cent:section}
+
+The occurrence proofs start from rational centres. This section
+identifies linear tests at a centre that imply its invariance under
+a combined physical and logical action. Section~\ref{box:section}
+will transfer the symmetry to an exact frame without imposing
+symmetry on the derivative.
+
+In string coordinates use raw columns $f,g$ for a frame candidate
+\[
+  E=(f,g/\sqrt D).
+\]
+Here and below $D=3$ in the tetrahedral and octahedral rows at
+even $n$, and $D=1$ elsewhere. A centre need not be orthonormal.
+By a combined action fixing it we mean $U_n E=E B$ with $U$
+unitary on one qubit, $U_n$ its tensor power and $B$ a two-by-two
+unitary. Scalar phases of $U_n$ can be absorbed in $B$. We only
+need the following cases.
+
+\subsection{Cyclic and dihedral actions}
+
+For order $q$ we check that $f$ is supported at weights zero modulo
+$q$ and $g$ at weights $r$ modulo $q$. In the table of witnesses
+$r=1$ except for $r=2$ at order four for even $n$, and for some
+half-turns with $r=0$ at even $n$. This gives the diagonal action
+of Section~\ref{char:section} with eigenvalues $1,z^r$.
+
+For a dihedral group we check in addition that reversal of weights
+is a logical unitary. If $n\equiv1\pmod q$, we use
+$g_j=f_{n-j}$. Otherwise the two words are individually symmetric
+or antisymmetric under reversal. Reversal is the tensor power of
+the Pauli $X$, hence a half-turn about a perpendicular axis.
+No test is imposed for the trivial group.
+
+\subsection{Tetrahedral and octahedral actions}
+
+Use single-qubit matrices
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \qquad S=\operatorname{diag}(1,i).
+\]
+On Pauli axes, $X,Z$ generate the four even sign changes and $HS$
+cycles the three unoriented axes. Their rotations generate $T$,
+and adding $S$ gives $O$. In string coordinates $H_n=2^{-n/2}K$
+where
+\[
+ K_{wj}=[x^j](1-x)^w(1+x)^{n-w},
+\]
+by counting the overlaps of a fixed weight-$w$ string with
+weight-$j$ strings.
+
+\begin{lemma}[Integral symmetry tests]\label{cent:poly}
+At odd length write $h=\lfloor n/2\rfloor$. Assume $f$ is supported
+on even weights, $g=X_n f$, and
+\begin{equation}\label{cent:odd}
+  K S_n (f,g)=(-1)^{(n-1)/4}2^h(f+g,\ i(f-g)).
+\end{equation}
+At even length write $h=n/2$. Assume both columns are supported on
+even weights, fixed by reversal, and
+\begin{equation}\label{cent:even}
+  K S_n (f,g)=2^{h-1}(f-g,\ 3f+g).
+\end{equation}
+These give combined actions fixing the centre for the generators
+of $T$. To include $O$ it suffices to check support of $f$ at
+weights zero modulo four for odd $n$, and support of $f,g$ at
+weights two and zero modulo four respectively for even $n$.
+\end{lemma}
+\begin{proof}
+The support and reversal conditions give the actions of $X,Z$.
+For odd length $n\equiv1\pmod4$ and~\eqref{cent:odd} gives
+$H_n S_n E=(-1)^{(n-1)/4} E HS$. For even length~\eqref{cent:even}
+gives
+\[
+ H_n S_n E=E\frac12
+       \begin{pmatrix}1&\sqrt3\\-\sqrt3&1\end{pmatrix}.
+\]
+The remaining support condition gives a diagonal logical action of
+$S_n$. In the odd case this uses reversal and $n\equiv1\pmod4$.
+\end{proof}
+
+All these checks use integer multiplication after clearing the
+common denominator of $f,g$. In the even case $n\equiv4\pmod8$,
+which will also fix the sign of the order-three action in
+Section~\ref{tet:section}.

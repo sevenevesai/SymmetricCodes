@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper."
+type: software
+title: "Rotation stabilizers and disconnected families of symmetric qubit codes"
+authors:
+  - family-names: Short
+    given-names: Mark T.
+    affiliation: SevenevesAI
+version: 1.0.0
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25189663
+url: https://github.com/sevenevesai/SymmetricCodes/tree/pi-rotation-types-v1.0.0/pi-rotation-types
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Rotation stabilizers and disconnected families of symmetric qubit codes"
+  authors:
+    - family-names: Short
+      given-names: Mark T.
+      affiliation: SevenevesAI
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25189663
+  url: https://doi.org/10.5281/zenodo.25189663

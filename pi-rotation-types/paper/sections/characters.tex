@@ -1,0 +1,114 @@
+\section{Orders of rotations}\label{char:section}
+
+The kernel in Lemma~\ref{sec:orbit} determines a character on each
+cyclic subgroup. We use its coefficients to restrict the weights
+of the two logical words. The resulting order bound also enters the
+conjugation argument of Section~\ref{rev:section}.
+
+Let a rotation of order $q\ge2$ stabilize a regular plane. By choosing
+coordinates and, if necessary, another generator of the cyclic group,
+we may use the single-qubit representative $\operatorname{diag}(1,z)$
+with $z=\exp(2\pi i/q)$. It acts at weight $j$ by $z^j$.
+Choose logical eigenvectors with eigenvalues $z^r,z^s$.
+In the ring $\mathbb Z[z,z^{-1}]/(z^q-1)$ let a bar send $z$ to
+$z^{-1}$. Write
+\[
+ X=\sum_{j=0}^n z^j,\qquad W=z^r+z^s,\qquad
+ D=\left|\sum_{j=0}^{d-1}z^j\right|^2,\qquad a=s-r ,
+\]
+where $|f|^2=f\bar f$.
+
+\begin{lemma}[Cyclic character]\label{char:id}
+At every such frame,
+\begin{equation}\label{char:eq}
+ X\bar W+\bar X W
+  =D(1+z^a+z^{-a})+4+z^a+z^{-a}+z+z^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Act on frames by the given physical rotation on the left and the
+inverse logical rotation on the right, so the chosen frame is fixed.
+On the real frame domain the trace is $X\bar W+\bar X W$.
+On $\mathcal H_t$ the trace is $D$ since the complexification is
+the full matrix algebra with its conjugation action.
+On $\mathcal L$ it is $|W|^2-1=1+z^a+z^{-a}$.
+Thus the trace on the target of~\eqref{eq:frame} is
+$1+D(|W|^2-1)$. On infinitesimal rotations the action is the
+three-dimensional rotation with trace $1+z+z^{-1}$.
+On infinitesimal basis changes it is the adjoint action on
+$\mathfrak u(2)$, with trace $|W|^2$. The derivative intertwines
+these actions and is onto. Adding the two kernel traces to the
+target trace proves the equality at this generator. Applying the
+same argument at every power gives equality at all $q$th roots of
+unity and hence the ring identity.
+\end{proof}
+
+\begin{proposition}[Endpoint restrictions]\label{char:orders}
+The possibilities for $q,r,s$ are contained in
+Table~\ref{char:table}. The residues are unordered.
+\end{proposition}
+\begin{table}[htbp]
+\centering
+\caption{Necessary conditions at a regular plane. Congruences in
+a row are modulo $q$ unless specified otherwise.}\label{char:table}
+\begin{tabular}{cll}
+\toprule
+Order & Residues & Conditions\\
+\midrule
+$2$ & $0,1$ & all $n$\\
+$2$ & $0,0$ & $n$ even\\
+$\ge3$ & $0,1$ & $n\equiv1$ and either $q\mid d$ or $q=3$\\
+$4$ & $0,2$ & $d\equiv2$, $n\equiv0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+Apply Lemma~\ref{char:id}. At $q=2$ substitute $z=-1$
+in~\eqref{char:eq}. Then $D=0$,
+$X$ is one or zero according as $n$ is even or odd, and the right
+side is $2+2(-1)^a$. This gives the first two rows.
+
+Suppose $q\ge3$. Use brackets for indicators of congruences.
+Multiply~\eqref{char:eq} by $(1-z)(1-z^{-1})$ and take the
+constant coefficient modulo $z^q-1$. The left side becomes
+\[
+ 2\sum_{b\in(r,s)}\big([b=0]+[b=n]-[b=n+1]-[b=-1]\big).
+\]
+Here the sum retains multiplicities. On the right, the factor $D$
+becomes $2-z^d-z^{-d}$. The result is
+\[
+ 8+8[a=0]-2([a=1]+[a=-1])
+    -2([d=0]+[d=a]+[d=-a]).
+\]
+For $a=0$ this is at least ten while the left side is at most eight.
+For $a\ne0$ the two distinct residues give at most four on the left.
+If $a=\pm1$ the three residues $0,a,-a$ are distinct, so equality
+requires $d\equiv0,\pm1$. Otherwise equality requires $a=-a$
+and $d\equiv a$. In either case both positive endpoints must be
+counted and neither negative endpoint can be counted.
+
+If $a=\pm1$, coincident positive endpoints would force the other
+residue to be a negative endpoint. Thus the residues are $0,n$
+and $n\equiv1$, since $n\equiv-1$ is forbidden.
+As $4(n-1)=3d^2$, the cases $d\equiv\pm1$ require $q=3$.
+In the remaining case $a=q/2$, the residues are $0,q/2$
+and $n\equiv0$ or $q/2$. As $d$ is even, $4\mid q$.
+Then $q/4$ divides both $d/2$ and $n=3(d/2)^2+1$,
+so $q=4$. For $d\equiv2\pmod4$, $n$ is divisible by four.
+\end{proof}
+
+\begin{lemma}[Excluding the full order]\label{char:full}
+If $q\ge5$, then $q\mid d$ and $q\le d/2$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{char:orders} it remains to exclude $q=d$.
+Then $d\mid 3(d/2)^2$ gives $4\mid d$, so $d\ge8$.
+Write the words as $f,g$ supported at weights $jd,jd+1$
+respectively. There are $3d/4+1\le d-1$ such pairs.
+By~\eqref{eq:band} the products $\overline{f_{jd}}g_{jd+1}$ vanish
+individually, since polynomials of degree at most $d-2$ interpolate
+arbitrarily on these indices. Thus at most $d-1$ weights are
+occupied. The main diagonal in~\eqref{eq:band} can now isolate each
+occupied weight. Its compression has rank one, which precludes a
+scalar compression on a two-plane.
+\end{proof}

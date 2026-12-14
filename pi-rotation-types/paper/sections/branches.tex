@@ -1,0 +1,96 @@
+\section{Pairing the two nonreal sectors}\label{branch:section}
+
+The remaining plane has a line in each nonreal eigenspace by
+Lemma~\ref{tet:triv} and Lemma~\ref{tet:repeat}. This section reduces
+the two lines to one projective parameter with a quadratic ambiguity.
+It includes the case in which the two lines have proportional
+coefficient vectors.
+
+Apply the same real coordinate change
+\[
+  U=\begin{pmatrix}
+ 325413&-8970&16445\\10868&121&-796\\1597&0&53
+ \end{pmatrix}
+\]
+in both spaces, replacing each form $J$ in~\eqref{tet:forms}
+by $\pi(U^{\mathsf T}J U)$. Index the new coordinates from zero.
+For the remainder of this section let $S=S_2$, $T'=S_4$.
+Direct multiplication gives
+\begin{equation}\label{branch:zeros}
+ \begin{gathered}
+  D_{01}=D_{02}=S_{01}=S_{02}=T'_{02}=0,
+  \qquad D_{12}S_{00}T'_{01}\ne0,\\
+  S_{22}T'_{00}\ne S_{00}T'_{22},\qquad
+  C_{00}N_{22}+N_{00}C_{22}\ne0 .
+ \end{gathered}
+\end{equation}
+One way to find the change is to put the null direction of the
+alternating form first, then choose the other two columns in its
+$S$-orthogonal plane, the last also $T'$-orthogonal to it.
+
+Write the lines as $A U x,\bar A U\bar y$.
+For any of the real symmetric forms put $J[x]=x^*Jx$.
+The off-diagonal tests with $J_2,J_4,K_4'$ give
+\begin{equation}\label{branch:off}
+ x^{\mathsf T} S y=x^{\mathsf T} T' y=x^{\mathsf T} D y=0 ,
+\end{equation}
+by the support expansion of Section~\ref{tet:section}. The normalized
+diagonal entries for $iK_2',J_4$ give
+\begin{equation}\label{branch:diag}
+ C[x]N[y]+N[x]C[y]=0,\qquad M[x]N[y]-N[x]M[y]=0 .
+\end{equation}
+Indeed conjugation negates the matrix $iK_2'$ and fixes $J_4$.
+
+\begin{lemma}[Quadratic parametrization]\label{branch:quad}
+Let $e=(1,0,0)^{\mathsf T}$ and $v=(0,1,t)^{\mathsf T}$. Set
+\begin{align*}
+ q(t)&=-v^{\mathsf T}Sv/S_{00},&
+ p(t)&=-(v^{\mathsf T}T'v+T'_{00}q(t))/T'_{01},\\
+ h(t)&=p(t)^2-4q(t),&
+ u(t)&=v+p(t)e/2 .
+\end{align*}
+After rescaling, all solutions of~\eqref{branch:off}
+and~\eqref{branch:diag} have the form
+\begin{equation}\label{branch:param}
+ x=u(t)+\delta e/2,\qquad y=u(t)-\delta e/2,\qquad
+ \delta^2=h(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $x=e$ projectively, the first two equations of~\eqref{branch:off}
+and~\eqref{branch:zeros} force $y=(0,0,1)^{\mathsf T}$ projectively.
+The last inequality in~\eqref{branch:zeros} excludes this. The same
+holds with $x,y$ interchanged. The alternating equation now makes
+the last two entries of $x,y$ proportional. If their common direction
+were $(0,1)$, scaling their last coordinates to one would give
+$S_{00}x_0 y_0+S_{22}=T'_{00}x_0 y_0+T'_{22}=0$, again impossible.
+After rescaling we may therefore take $x=v+x_0 e$, $y=v+y_0 e$.
+The two symmetric equations give $x_0 y_0=q(t)$ and
+$x_0+y_0=p(t)$, proving the formula.
+\end{proof}
+
+\subsection{Polynomial diagonal conditions}
+
+Put $s=\bar t$, $z=\delta\bar\delta$. Use
+\[
+ Z=z^2-h(t)h(s),\qquad
+ A_J=4u(t)^{\mathsf T}J u(s)+zJ_{00},\qquad
+ B_J=e^{\mathsf T}Ju(s),\quad B'_J=e^{\mathsf T}Ju(t).
+\]
+Thus $4J[x]=A_J+2(\delta B_J+\bar\delta B'_J)$, with the
+opposite sign for $4J[y]$. Introduce
+\begin{align*}
+ G_0={}&A_C A_N-4\big(h(t)B_C B_N+h(s)B'_C B'_N
+                       +z(B_C B'_N+B'_C B_N)\big),\\
+ E_0={}&h(t)(A_N B_M-A_M B_N)+z(A_N B'_M-A_M B'_N).
+\end{align*}
+Take $G,E$ to be the remainders of $G_0,E_0$ modulo $Z$ in $z$.
+All solutions satisfy
+\begin{equation}\label{branch:polys}
+  G=E=Z=0.
+\end{equation}
+For $G$ substitute~\eqref{branch:param} into the first condition
+of~\eqref{branch:diag}. For $E$ multiply the second condition by
+$\delta$ after substitution. This is a necessary condition even at
+a branch point. The proof of existence below checks the original
+equations separately.

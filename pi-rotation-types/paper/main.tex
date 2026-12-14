@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Rotation stabilizers and disconnected families of symmetric qubit codes},pdfauthor={Mark T. Short}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Rotation stabilizers and disconnected families\\of symmetric qubit codes}
+\author{Mark T. Short\\[2pt]\small Independent researcher\\\small\url{https://seveneves.ai}}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the possible rotation stabilizers at regular points of
+the loci of two-dimensional symmetric qubit codes of distance at
+least eight on $49$ qubits and at least ten on $76$ qubits, where a
+point is regular when the defining equations have onto derivative.
+There are nine and eleven groups up to conjugacy, including the trivial
+group in both cases.
+We certify at least $10$, $256$, $512$ and $256$ connected components of the
+distance-at-least-$d$ loci for $d=6,8,10,12$ respectively on
+$3d^2/4+1$ qubits.
+At distance six on $28$ qubits a fixed tetrahedral rotation group
+preserves precisely two planes, even allowing singular points; they
+are the two octahedral planes already known at this length.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/setup}
+\input{sections/characters}
+\input{sections/groups}
+\input{sections/reversal}
+\input{sections/centres}
+\input{sections/boxes}
+\input{sections/moments}
+\input{sections/tetrahedron}
+\input{sections/branches}
+\input{sections/elimination}
+\input{sections/assembly}
+\input{sections/open}
+\input{sections/acknowledgments}
+\input{sources/references}
+\end{document}

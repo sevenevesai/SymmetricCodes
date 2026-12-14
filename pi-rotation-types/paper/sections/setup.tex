@@ -1,0 +1,95 @@
+\section{The full equations and their derivative}\label{sec:setup}
+
+We define the test used throughout, first as an equivariant map for
+the character argument, then in coordinates for the certificates.
+All dimensions and derivatives of spaces of frames are real.
+
+Let $\mathcal H_t$ be the space of Hermitian operators on $V_t$,
+let $\mathcal L$ be the space of traceless Hermitian two-by-two
+matrices and put $[X]_0=X-\operatorname{Tr}(X)I/2$ for two-by-two
+matrices. In $\widetilde A$ extend $A\in\mathcal H_t$ by the identity
+on the remaining sites and compress to $V_n$. The first $t$ tensor
+factors of a symmetric vector lie in $V_t$, so this operation needs
+no choice of extension on its orthogonal complement.
+
+Put $t=d-1$. On all complex linear maps $E:\mathbb C^2\to V_n$
+consider
+\begin{equation}\label{eq:frame}
+ \Phi(E)=
+ \big(\operatorname{Tr}(E^*E)-2,\ A\mapsto[E^*\widetilde A E]_0\big)
+ \in \mathbb R\oplus\operatorname{Hom}_{\mathbb R}(\mathcal H_t,\mathcal L).
+\end{equation}
+The test at $A=I$ and the scalar output give $E^*E=I$.
+The remaining tests express detection on the first $t$ sites, since
+Hermitian operators span all operators over $\mathbb C$. Thus the zeros
+are exactly the orthonormal frames of the planes in $\mathcal C_d$.
+Changes of frame preserve the rank of the derivative by equivariance.
+There are $4(n+1)$ variables and $1+3d^2=4(n+1)-7$ outputs.
+
+\begin{lemma}[Rotation components]\label{sec:orbit}
+Every $H_C$ is finite. At a regular point the kernel of the frame
+derivative is the direct sum of the infinitesimal rotations and
+infinitesimal basis changes. The orbit of the plane is a connected
+component of $\mathcal C_d$ diffeomorphic to $\mathrm{SO}(3)/H_C$.
+\end{lemma}
+\begin{proof}
+A nonzero infinitesimal rotation is conjugate to a nonzero multiple
+of the diagonal generator with entries $i(n-2j)$ for $0\le j\le n$.
+Its compression is scalar since it is a sum of single-site operators.
+If it preserved the plane then the plane would lie in an eigenspace
+of dimension one. This excludes every positive-dimensional closed
+stabilizer. For instance, an infinite stabilizer in the compact
+rotation group would have nonidentity elements tending to the
+identity. Each difference of such an element from the identity
+maps $C$ into $C$, so a subsequential limit of the normalized
+differences is a nonzero infinitesimal rotation preserving $C$.
+
+A logical basis change acts freely on frames, and cancellation
+against an infinitesimal rotation would preserve the plane. Thus the
+joint orbit has dimension seven. At a regular zero this accounts for
+the kernel by the dimension count. The submersion theorem gives a
+seven-dimensional zero locus locally, in which the joint orbit is open
+by the inverse function theorem. Continuous local orthonormal frames
+give openness of the rotation orbit in $\mathcal C_d$. It is compact
+and connected, and the smooth orbit map identifies the indicated
+quotient with that orbit.
+\end{proof}
+
+\subsection{String coordinates}
+
+Let $e_j$ be the sum of all length-$n$ bit strings of weight $j$,
+$b_j=\binom nj$ and $D_j=e_j/\sqrt{b_j}$. Write $f_j$ for the
+coefficient of $e_j$ and call it a string amplitude. For arbitrary
+columns $f,g$ put
+\[
+  W_{a,b}^{(t)}(f,g)=\sum_{i=0}^{n-t}\binom{n-t}{i}
+                          \overline{f_{i+a}}g_{i+b},
+  \qquad 0\le a,b\le t .
+\]
+This is a matrix element of the extension of a matrix unit between
+fixed strings of weights $a,b$. The factor counts all strings on
+the remaining sites.
+
+\begin{lemma}[Polynomial diagonals]\label{sec:diagonal}
+For $0\le k\le t$ the span of the tests with $b-a=k$ consists of
+\begin{equation}\label{eq:band}
+  \sum_{j=0}^{n-k}\binom{n-k}{j}p(j)\overline{f_j} g_{j+k},
+  \qquad \deg p\le t-k .
+\end{equation}
+These tests and their adjoints give independent complex coordinates
+on the test space, counting the main diagonal once and using a
+polynomial basis on each diagonal.
+\end{lemma}
+\begin{proof}
+Put $m=n-k$, $s=t-k$. On dividing the coefficient at $j$ by
+$\binom mj$, the test with $a$ has coefficient
+\[
+  \frac{(j)_{\underline a}(m-j)_{\underline{s-a}}}
+       {(m)_{\underline s}},
+ \qquad (x)_{\underline r}=x(x-1)\cdots(x-r+1).
+\]
+These $s+1$ polynomials have a triangular evaluation matrix with
+nonzero diagonal at $0,\ldots,s$. Different diagonals are disjoint.
+The resulting number of coefficients is $(t+1)^2$, the complex
+dimension of the span of $\mathcal H_t$.
+\end{proof}
