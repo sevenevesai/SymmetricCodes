@@ -1,0 +1,200 @@
+\section{The count at regular points}\label{cnt:section}
+
+This section proves the three inequalities of Theorem~\ref{thm:count}
+and the local structure of the solution sets at regular codes. It uses
+the systems of Definition~\ref{rev:systems} and the zero sets of
+Lemma~\ref{rev:zeros}. The argument compares the number of equations
+with the dimension of the frame space after removing directions that are
+forced into the kernel of the derivative by changes of frame and by
+rotations. For Kramers codes this count and the local dimensions it
+gives are due to Tiwari~\cite[Sections~3 and~3.1]{T26}; we carry it out
+for the three systems at once. Section~\ref{cert:section} uses the local structure to describe the
+certified codes.
+
+Throughout, $d\ge2$ and $n\ge d$, and $F$ denotes one of the systems
+$F^G$, $F^K$, $F^R$. A \emph{frame} of a code $C$ is a point at which the
+system vanishes and which spans $C$: an orthogonal basis $(f,g)$ of $C$
+of equal norms for $F^G$; a vector $f$ with
+$C=\operatorname{span}\{f,\Theta f\}$ for $F^K$; and an orthogonal basis
+of equal norms in $V_n^\Theta$ for $F^R$. The \emph{frame group}
+$G_F$ is $\mathbb R_{>0}\times U(2)$ acting by $(f,g)\mapsto(f,g)A$ for
+$F^G$, the nonzero quaternions acting by
+$f\mapsto af+b\,\Theta f$ for $F^K$, and $\mathbb R_{>0}\times O(2)$
+acting by $(f,g)\mapsto(f,g)A$ for $F^R$. We write $xA$ for the action
+of $A\in G_F$ on a point $x$ of the domain in all three cases. The
+dimensions of $G_F$ are $5$, $4$ and $2$. The domains of $F^G$, $F^K$
+and $F^R$ have dimensions $4(n+1)$, $2(n+1)$ and $2(n+1)$.
+
+\begin{lemma}[Changes of frame]\label{cnt:gauge}
+The frames of a code form one orbit of $G_F$. For every $A\in G_F$ there
+is an invertible linear map $L_A$ with $F(xA)=L_AF(x)$ for every $x$ in
+the domain of $F$.
+\end{lemma}
+\begin{proof}
+For $F^G$ and $F^R$, two orthogonal bases of equal norms of the same
+plane, or of the same real plane $C\cap V_n^\Theta$, differ by an element
+of $G_F$. For $F^K$, every nonzero $f'\in C$ is $af+b\Theta f$, and
+$(f',\Theta f')=(f,\Theta f)Q$ with
+$Q=\left(\begin{smallmatrix}a&-\bar b\\ b&\bar a\end{smallmatrix}\right)$
+since $\Theta^2=-1$; the matrix $Q$ is invertible, so $f'$ is a frame of
+$C$.
+
+For a pair $x=(u,v)$ and Hermitian $H$ let $M_H(x)$ be the matrix of the
+numbers $\langle y,Hz\rangle$ with $y,z\in\{u,v\}$. Then
+$M_H(xA)=A^*M_H(x)A$. For $F^G$ the components belonging to $H$ are
+coordinates of the traceless part of $M_H(x)$, and for
+$A^*A=AA^*=cI$ the traceless part of $A^*MA$ is $A^*$ times the traceless
+part of $M$ times $A$. This is an invertible map of the traceless
+Hermitian matrices. For $F^R$ the same holds for even $l$ with real
+symmetric matrices. For odd $l$ the matrix $M_H(x)$ is $\beta$ times
+$\left(\begin{smallmatrix}0&i\\-i&0\end{smallmatrix}\right)$ with $\beta$
+real by Lemma~\ref{rev:real}, and $A^{\mathsf T}M_H(x)A=\det(A)\,M_H(x)$
+for real $A$. For $F^K$ and odd $l$ the matrix
+$M_H(f,\Theta f)$ is traceless Hermitian by Lemma~\ref{rev:kramers} and
+is determined by its first row $(\langle f,Hf\rangle,
+\langle f,H\Theta f\rangle)$. The components $A_{lq}$, $B_{lq}$ of rank
+$l$ and these first rows for $H\in\mathcal H_l$ determine each other by
+a fixed real-linear bijection, since both determine the functionals
+$T\mapsto\langle f,Tf\rangle$ and $T\mapsto\langle f,T\Theta f\rangle$
+on $\mathcal T_l$ and both consist of $3(2l+1)$ real numbers. The change
+$f\mapsto af+b\Theta f$ acts on $M_H(f,\Theta f)$ by $M\mapsto Q^*MQ$
+with $Q^*Q=(|a|^2+|b|^2)I$, which is invertible on traceless Hermitian
+matrices.
+\end{proof}
+
+\begin{definition}[Regular codes]\label{cnt:regular}
+A code $C$ of distance at least $d$, of the type of $F$, is
+\emph{regular} for $F$ if the derivative $DF$ is surjective at a frame of
+$C$. By Lemma~\ref{cnt:gauge} it is then surjective at every frame of
+$C$.
+\end{definition}
+
+\begin{lemma}[Forced kernel]\label{cnt:kernel}
+At every frame of a code of distance at least $d$ the kernel of $DF$
+contains a real subspace of dimension $8$ for $F^G$, $7$ for $F^K$ and $5$
+for $F^R$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a frame of $C$. By Lemma~\ref{cnt:gauge}, $F$ vanishes on the
+orbit of $x$ under $G_F$, so the kernel of $DF$ at $x$ contains the
+tangent space $\mathfrak g\,x$ of this orbit. It consists of the vectors
+$(f,g)A$ with $A\in\mathbb R I+\mathfrak u(2)$ for $F^G$, $af+b\,\Theta f$
+with $a,b\in\mathbb C$ for $F^K$, and $(f,g)A$ with
+$A\in\mathbb R I+\mathfrak o(2)$ for $F^R$. A rotation
+$R=e^{-i\theta J_k}$ is a product of single-site unitaries, so it
+preserves $\mathcal W_t$ under conjugation, and $RC$ has the same
+distance as $C$. By Lemma~\ref{rev:basic} it commutes with $\Theta$, so
+$Rx$ is a frame of $RC$ of the same type, and $F$ vanishes on the curve
+$\theta\mapsto e^{-i\theta J_k}x$. Hence the kernel also contains the
+vectors $iXx$ with $X$ a real combination of $J_x,J_y,J_z$.
+
+These span a space of dimension $\dim G_F+3$. Suppose $v+iXx=0$ with
+$v\in\mathfrak g\,x$ and $X\ne0$. Since $v$ has entries in $C$, the
+operator $X$ maps $C$ into $C$: for $F^G$ and $F^R$ directly, and for
+$F^K$ because $X\Theta f=-\Theta Xf\in\Theta C=C$ by
+Lemma~\ref{rev:basic}. The operator $X$ lies in $\mathcal T_1$ and $C$
+has distance at least two, so $PXP$ is a multiple $\lambda P$ of the
+projection onto $C$, and $X$ acts on $C$ as $\lambda$. But
+$X=\sum_kc_kJ_k$ with $c\ne0$ equals $\|c\|\,RJ_zR^{-1}$ for a rotation
+$R$, so its eigenvalues
+$\|c\|(n/2-w)$ are simple and no eigenspace contains a plane. Hence
+$X=0$, and then $v=0$ forces the parameters of $v$ to vanish because
+$(f,g)$, respectively $(f,\Theta f)$, is linearly independent. The
+dimension is $5+3$, $4+3$ and $2+3$ in the three cases.
+\end{proof}
+
+\begin{proof}[Proof of the inequalities of Theorem~\ref{thm:count}]
+At a regular frame the kernel of $DF$ has dimension equal to the domain
+dimension minus the number of components. By Lemma~\ref{cnt:kernel},
+$4(n+1)-3d^2\ge8$ for $F^G$, which is $4n\ge3d^2+4$. For $F^K$ with
+$d=2r+1$, $2(n+1)-3r(2r+1)\ge7$; since $3r(2r+1)=\frac32d(d-1)$ this is
+$4n\ge3d^2-3d+10$, and $n$ is odd, so $n\ge n^*(d)$. For $F^R$ with
+$d=2r$, $2(n+1)-(2r+1)(3r-2)-2\ge5$; since
+$(2r+1)(3r-2)=\frac32d^2-\frac12d-2$ this is $4n\ge3d^2-d+6$, and $n$ is
+even, so $n\ge n^*(d)$.
+\end{proof}
+
+For even $d=2r$ the bound $4n\ge3d^2+4$ reads $n\ge3r^2+1=n_d$. For odd
+$d=2r+1$ it reads $n\ge3r^2+3r+7/4$, that is $n\ge n_d+1$.
+
+\paragraph{Local structure.}
+The codes of each type form a manifold $B_F$: the Grassmannian of planes
+in $V_n$ for $F^G$, the quaternionic projective space of $V_n$ for
+$F^K$, whose points are the Kramers planes, and the Grassmannian of real
+planes in $V_n^\Theta$ for $F^R$. Their dimensions are $4(n-1)$,
+$2(n-1)$ and $2(n-1)$. In each case the frames of planes of the type,
+without the distance condition, form an embedded submanifold $S_F$ of
+the domain of $F$ on which $G_F$ acts freely and properly with quotient
+$B_F$.
+
+\begin{proposition}[Local structure]\label{cnt:manifold}
+Let $C$ be a regular code for $F$ with $m$ components and domain
+dimension $D$. There is a neighbourhood $W$ of $C$ in $B_F$ such that
+the codes in $W$ of distance at least $d$ form a smooth embedded
+submanifold of dimension $E=D-m-\dim G_F$. This dimension is
+$4(n-1)-3(d^2-1)$ for $F^G$, $2(n-1)-3r(2r+1)$ for $F^K$ and
+$2(n-1)-(2r+1)(3r-2)$ for $F^R$, and it is at least $3$.
+\end{proposition}
+\begin{proof}
+Let $S'$ be the set of points of the domain of $F$ at which $DF$ is
+surjective and the two vectors are linearly independent; for $F^K$ the
+second condition reads $f\ne0$. It is open in the domain and, by
+Lemma~\ref{cnt:gauge}, a union of $G_F$-orbits. By the regular value
+theorem the zeros of $F$ in $S'$ form an embedded submanifold $Z$ of the
+domain of dimension $D-m$, invariant under $G_F$ by
+Lemma~\ref{cnt:gauge}. By Lemma~\ref{rev:zeros} every point of $Z$ is a
+frame of a code, so $Z\subset S_F$, and $Z$ is an embedded submanifold
+of the embedded submanifold $S_F$. The set $S'\cap S_F$ is open in $S_F$, so its image $W$ in
+$B_F$ is open because the quotient map is open, and $W$ contains $C$.
+Since $S_F\to B_F$ is a principal $G_F$-bundle,
+the image of an invariant embedded submanifold is an embedded
+submanifold of dimension $D-m-\dim G_F$. A code in $W$ has all its
+frames in $S'$, so by Lemma~\ref{rev:zeros} the image of $Z$
+is the set of codes in $W$ of distance at least $d$. The three
+dimensions follow from the counts of Definition~\ref{rev:systems}, and
+$E\ge3$ is Lemma~\ref{cnt:kernel}.
+\end{proof}
+
+\begin{corollary}[Isolated orbits]\label{cnt:rigid}
+If $E=3$ in Proposition~\ref{cnt:manifold}, then every code of the
+type of $F$ and of distance at least $d$ near $C$ is a rotation of $C$.
+\end{corollary}
+\begin{proof}
+By the proof of Lemma~\ref{cnt:kernel}, no nonzero infinitesimal
+rotation $iXx$ is tangent to the orbit of $x$ under $G_F$, so the orbit
+map $SU(2)\to B_F$, $R\mapsto RC$, has injective derivative at the
+identity, and by equivariance at every point. Near the identity it maps
+into the three-dimensional manifold of Proposition~\ref{cnt:manifold},
+so by the inverse function theorem its image contains a neighbourhood
+of $C$ in that manifold.
+\end{proof}
+
+Table~\ref{cnt:table} lists $n^*(d)$ with the dimension $E$ at
+$n=n^*(d)$. Since $4n^*(d)$ exceeds the bound of
+Theorem~\ref{thm:count} by $0$, $2$, $4$ or $6$, the value of $E$ is
+$3$, $4$, $5$ or $6$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$d$ & $n_d$ & $n^*(d)$ & $E$ & $d$ & $n_d$ & $n^*(d)$ & $E$\\
+\midrule
+5 & 19 & 19 & 6 & 6 & 28 & 28 & 5\\
+7 & 37 & 35 & 5 & 8 & 49 & 48 & 4\\
+9 & 61 & 57 & 4 & 10 & 76 & 74 & 3\\
+11 & 91 & 85 & 3 & 12 & 109 & 108 & 6\\
+13 & 127 & 121 & 6 & 14 & 148 & 146 & 5\\
+15 & 169 & 161 & 5 & 16 & 193 & 190 & 4\\
+17 & 217 & 207 & 4 & 18 & 244 & 240 & 3\\
+19 & 271 & 259 & 3 & & & & \\
+21 & 331 & 319 & 6 & & & & \\
+23 & 397 & 383 & 5 & & & & \\
+\bottomrule
+\end{tabular}
+\caption{The length $n_d$ of~\eqref{eq:length}, the threshold $n^*(d)$
+of~\eqref{eq:nstar} and the dimension $E$ of
+Proposition~\ref{cnt:manifold} at $n=n^*(d)$, for Kramers codes (odd
+$d$) and $\Theta$-real codes (even $d$).}
+\label{cnt:table}
+\end{table}

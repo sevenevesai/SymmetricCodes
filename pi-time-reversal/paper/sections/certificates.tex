@@ -1,0 +1,147 @@
+\section{Certificates}\label{cert:section}
+
+This section states a finite criterion that proves a zero of the Kramers
+or real system with surjective derivative, and deduces
+Theorems~\ref{thm:main} and~\ref{thm:odd} and the remaining assertions
+of Theorem~\ref{thm:count} from its verification. The criterion is the
+existence test of Krawczyk~\cite{Kra69} and Moore~\cite{Moo77} in the
+form of a cube with a preconditioning matrix; see
+Rump~\cite{Rum10} for its role in verified computation. We include the
+proof. Section~\ref{ver:section} describes the computation that checks
+the hypotheses.
+
+\paragraph{Scaled coordinates.}
+For $0\le w\le n$ let $s_w=\lfloor\ell/2\rfloor$, where $\ell$ is the
+number of binary digits of $\binom nw$. For odd $n$ the coordinates
+$y\in\mathbb R^{2(n+1)}$ define
+\[
+ f_w=2^{-s_w}\,(y_w+i\,y_{n+1+w}) .
+\]
+For even $n$ the coordinates $y=(a,b)\in\mathbb R^{n+1}\times
+\mathbb R^{n+1}$ define $f$ from $a$, and $g$ from $b$ in the same way, by
+\[
+ 2^{s_w}f_w=a_{2w}+i\,a_{2w+1},\qquad
+ 2^{s_w}f_{n-w}=(-1)^w\,(a_{2w}-i\,a_{2w+1})\qquad(w<n/2),
+\]
+and $2^{s_{n/2}}f_{n/2}$ equal to $a_n$ for even $n/2$ and to $ia_n$ for
+odd $n/2$. These are real-linear isomorphisms onto $V_n$ and onto
+$V_n^\Theta\times V_n^\Theta$, since $s_{n-w}=s_w$ and $\Theta f=f$ is
+the condition $f_{n-w}=(-1)^w\overline{f_w}$. Composing $F^K$ or $F^R$
+with them and multiplying each component by a power of two gives the
+\emph{scaled system} $G\colon\mathbb R^{2(n+1)}\to\mathbb R^m$. Its
+components are quadratic forms with integer coefficients divided by
+powers of two. The \emph{rank-$d$ system} $G_d$ is formed in the same
+way from the components of rank $d$, as in
+Definition~\ref{rev:systems} with $l=d$: the values $A_{dq}$, $B_{dq}$
+for odd $d$, and $\langle f,Hf\rangle-\langle g,Hg\rangle$ and
+$\langle f,Hg\rangle$ for $H\in\mathcal H_d$ and even $d$.
+
+\begin{lemma}[Krawczyk test]\label{cert:krawczyk}
+Let $G$ be a continuously differentiable map from a neighbourhood of the
+cube $X=c+[-\rho,\rho]^m\subset\mathbb R^m$ to $\mathbb R^m$. Let
+$\mathbf M$ be a set of real $m\times m$ matrices given by a closed
+interval for each entry, containing $DG(x)$ for every $x\in X$, and let
+$P$ be a real $m\times m$ matrix. Suppose that
+\[
+ \bigl|\bigl(-PG(c)+(I-PJ)y\bigr)_i\bigr|<\rho
+\]
+for every index $i$, every $J\in\mathbf M$ and every
+$y\in[-\rho,\rho]^m$. Then $P$ and every $J\in\mathbf M$ are invertible,
+and $G$ has exactly one zero $x^*$ in $X$. In particular $DG(x^*)$ is
+invertible.
+\end{lemma}
+\begin{proof}
+Fix $J\in\mathbf M$ and an index $i$. Choose $y_j=\rho$ when
+$(I-PJ)_{ij}\ge0$ and $y_j=-\rho$ otherwise. Applying the hypothesis to
+$y$ and to $-y$, and using $\max(|a+b|,|a-b|)=|a|+|b|$, gives
+$\rho\sum_j|(I-PJ)_{ij}|<\rho$. Hence $\|I-PJ\|_\infty<1$, so $PJ$ is
+invertible, and so are $P$ and $J$.
+
+For $x\in X$ let $\tilde J(x)=\int_0^1DG(c+s(x-c))\,ds$. Each entry of
+$\tilde J(x)$ is an average of values in the corresponding interval of
+$\mathbf M$, so $\tilde J(x)\in\mathbf M$, and
+$G(x)=G(c)+\tilde J(x)(x-c)$. The continuous map $h(x)=x-PG(x)$
+satisfies
+\[
+ h(x)-c=-PG(c)+\bigl(I-P\tilde J(x)\bigr)(x-c),
+\]
+so by hypothesis $h$ maps $X$ into its interior. By Brouwer's theorem
+$h$ has a fixed point $x^*\in X$. Then $PG(x^*)=0$, and $G(x^*)=0$ since
+$P$ is invertible. If $x'\in X$ is another zero, then
+$0=G(x')-G(x^*)=\tilde J'(x'-x^*)$, where $\tilde J'$ is the average of
+$DG$ over the segment from $x^*$ to $x'$. This segment lies in $X$, so
+$\tilde J'\in\mathbf M$ is invertible and $x'=x^*$. Finally
+$DG(x^*)\in\mathbf M$.
+\end{proof}
+
+A record consists of $d$, $n$, a set $\Phi_0$ of $k=2(n+1)-m$ frozen
+indices, and a centre $c\in\mathbb R^{2(n+1)}$ with dyadic coordinates.
+The remaining set $\Phi$ of $m$ indices carries the free coordinates. Put
+\[
+ X=\{y:\ |y_i-c_i|\le\rho\text{ for }i\in\Phi,\ y_i=c_i\text{ for }
+ i\in\Phi_0\}.
+\]
+
+\begin{proposition}[Certificate criterion]\label{cert:criterion}
+Let $n\ge d\ge2$ have equal parity and let $G$, $G_d$ be the scaled
+systems. Suppose that
+\begin{enumerate}
+\item as a function of the free coordinates on $X$, the system $G$
+ satisfies the hypothesis of Lemma~\ref{cert:krawczyk} for some
+ $\mathbf M$ and $P$;
+\item some component of $G_d$ has no zero on $X$;
+\item some coordinate $y_i$ that enters $f$, that is any $i$ for odd $n$
+ and $i\le n$ for even $n$, has no zero on $X$.
+\end{enumerate}
+Then $G$ has exactly one zero $y^*\in X$. The vector $f$ of $y^*$
+spans a Kramers code $\operatorname{span}\{f,\Theta f\}$ for odd $n$, and
+$(f,g)$ spans a $\Theta$-real code for even $n$. This code has distance
+exactly $d$ and is regular.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{cert:krawczyk}, $X$ contains exactly one zero $y^*$, and
+the derivative of $G$ in the free coordinates is invertible there. Hence
+$DG(y^*)$ has rank $m$. The scaled system is $F^K$ or $F^R$ composed with
+a linear isomorphism and followed by an invertible diagonal map, so the
+derivative of $F^K$ or $F^R$ is surjective at the corresponding point.
+By condition~(3), $f\ne0$. Lemma~\ref{rev:zeros} shows that the point is
+a frame of a code of the stated type with distance at least $d$, which
+is regular by Definition~\ref{cnt:regular}. For odd $d$, condition~(2)
+and Lemma~\ref{rev:kramers} show that some element of $\mathcal T_d$ has
+nonscalar compression to the code; since $\mathcal H_d$ spans
+$\mathcal T_d$, so does some element of $\mathcal H_d$. For even $d$,
+condition~(2) and Lemma~\ref{rev:real} give such an element of
+$\mathcal H_d$ directly. Since $d\le n$, Lemma~\ref{set:distance} shows
+that the distance is exactly $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:odd}]
+For each of the eleven pairs $(d,n)$ of the two theorems, the
+computation of Section~\ref{ver:section} checks conditions~(1)--(3) of
+Proposition~\ref{cert:criterion} with $\rho=2^{-160}$, for the record
+listed in Table~\ref{ver:table} with its centre replaced by the refined
+centre that the computation obtains from it. The proposition gives a
+Kramers code for
+odd $n$ and a $\Theta$-real code for even $n$, of distance exactly $d$.
+The lengths agree with $n^*(d)$ as defined in~\eqref{eq:nstar}, and the
+differences $n_d-n^*(d)$ are read from Table~\ref{cnt:table}.
+\end{proof}
+
+\begin{proof}[Proof of the remaining assertions of Theorem~\ref{thm:count}]
+The codes of Theorems~\ref{thm:main} and~\ref{thm:odd} are regular by
+Proposition~\ref{cert:criterion}. Proposition~\ref{cnt:manifold} gives
+the local manifold structure and its dimension $2(n-1)-m_K$ or
+$2(n-1)-m_R+2$, which are the stated formulas.
+\end{proof}
+
+By Table~\ref{cnt:table} the dimension $E$ equals $3$ for the codes with
+$(d,n)=(11,85)$, $(19,259)$ and $(18,240)$. By
+Corollary~\ref{cnt:rigid}, near each of them every code of the same type
+and of distance at least $d$ is a rotation of it.
+
+The same computation certifies two further codes: a Kramers code of
+distance five on $19=n^*(5)=n_5$ qubits, the length of the code of
+Aydin, Alekseyev and Barg~\cite{AAB24}, and a Kramers code of distance
+nine on $59$ qubits, the length of the codes of He~\cite{H26},
+Tiwari~\cite{T26} and Zhang~\cite{Z26b}. The second
+exceeds $n^*(9)=57$; at $(9,59)$ the dimension $E$ is $8$.

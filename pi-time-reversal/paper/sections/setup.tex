@@ -1,0 +1,153 @@
+\section{Spherical tensors and distance}\label{set:section}
+
+This section expresses the distance of a symmetric code through the
+spherical tensor operators of the spin-$n/2$ representation. It applies
+to arbitrary two-dimensional subspaces of $V_n$ and uses no time
+reversal. The distance criterion, Lemma~\ref{set:distance}, is used in
+every later section. Lemma~\ref{set:loss} supplies the translation to
+photon loss used in Corollary~\ref{cor:loss}.
+
+\paragraph{Coordinates.}
+For $0\le w\le n$ let $e_w\in V_n$ be the sum of the $\binom nw$
+computational strings of Hamming weight $w$. In the coordinates
+$f=\sum_wf_we_w$ the inner product is
+\[
+ \langle f,g\rangle=\sum_{w=0}^n\binom nw\,\overline{f_w}\,g_w .
+\]
+Put $\sigma_+=|0\rangle\langle1|$ and $\sigma_-=|1\rangle\langle0|$, and
+let $J_\pm$ be the sums of $\sigma_\pm$ over the sites and $J_z$ half
+the sum of the Pauli $Z$ over the sites. Counting strings gives
+\[
+ J_+e_w=(n-w+1)\,e_{w-1},\qquad J_-e_w=(w+1)\,e_{w+1},\qquad
+ J_ze_w=(n/2-w)\,e_w ,
+\]
+with $e_{-1}=e_{n+1}=0$. Also $J_x=(J_++J_-)/2$ and
+$J_y=(J_+-J_-)/(2i)$, so $J_+^\dagger=J_-$, $[J_+,J_-]=2J_z$ and
+$[J_z,J_\pm]=\pm J_\pm$. A rotation $e^{-i\theta J_k}$ is the restriction
+to $V_n$ of a product of single-site unitaries.
+
+\paragraph{Tensors.}
+For $1\le l\le n$ define
+\[
+ T_{ll}=J_+^l,\qquad T_{l,q-1}=[J_-,T_{lq}]\quad(q\le l),
+\]
+and let $\mathcal T_l$ be the complex span of $T_{l,l},\ldots,T_{l,-l}$.
+Put $\mathcal T_0=\mathbb C\,I$. Each $T_{lq}$ maps $e_w$ to an integer
+multiple of $e_{w-q}$. Here and throughout, $\operatorname{End}(V_n)$ carries the adjoint
+action $X\mapsto[J_k,X]$ of the spin algebra.
+
+\begin{lemma}[Tensor components]\label{set:tensors}
+For $0\le l\le n$ the space $\mathcal T_l$ is the spin-$l$ component of
+$\operatorname{End}(V_n)$, it has dimension $2l+1$, and
+$\operatorname{End}(V_n)=\bigoplus_{l=0}^n\mathcal T_l$. Each
+$\mathcal T_l$ is closed under the adjoint $X\mapsto X^\dagger$. For
+$1\le q\le l$ there is a nonzero real $\mu_{lq}$ with
+$T_{l,-q}=\mu_{lq}T_{lq}^\dagger$, and $T_{l0}$ is Hermitian.
+\end{lemma}
+\begin{proof}
+By the Clebsch--Gordan rule, $\operatorname{End}(V_n)\cong V_n\otimes
+V_n^*$ contains each spin $l\le n$ exactly once and no other spin. The
+operator $J_+^l$ is nonzero for $l\le n$, commutes with $J_+$ and
+satisfies $[J_z,J_+^l]=lJ_+^l$, so it is a highest-weight vector of
+weight $l$. Repeated commutators with $J_-$ therefore span an irreducible
+module of spin $l$, of dimension $2l+1$, which is the spin-$l$
+component. The adjoint-action Casimir $\mathcal C(X)=\sum_k[J_k,[J_k,X]]$
+satisfies $\mathcal C(X)^\dagger=\mathcal C(X^\dagger)$ because each
+$J_k$ is Hermitian. Since $\mathcal T_l$ is the eigenspace of
+$\mathcal C$ for the eigenvalue $l(l+1)$, it is closed under the
+adjoint. The operator $T_{lq}^\dagger$ has $J_z$-weight $-q$ and the
+weight spaces of an irreducible module are one-dimensional, so
+$T_{l,-q}=\mu_{lq}T_{lq}^\dagger$ with $\mu_{lq}\ne0$. In the basis
+$(e_w)$ both $T_{l,-q}$ and $T_{lq}^\dagger$ have real matrices, the
+latter being $D^{-1}T_{lq}^{\mathsf T}D$ with
+$D=\operatorname{diag}\binom nw$. Hence $\mu_{lq}$ is real. Finally
+$T_{l0}$ is diagonal with integer entries in an orthogonal basis, so it
+is Hermitian.
+\end{proof}
+
+For $l\ge1$ let $\mathcal H_l$ consist of the $2l+1$ Hermitian operators
+\[
+ T_{l0},\qquad T_{lq}+T_{lq}^\dagger,\qquad i\,(T_{lq}-T_{lq}^\dagger)
+ \qquad(1\le q\le l),
+\]
+and put $\mathcal H_0=\{I\}$. By Lemma~\ref{set:tensors} the set
+$\mathcal H_l$ is a complex basis of $\mathcal T_l$ and a real basis of
+its Hermitian elements.
+
+\paragraph{Distance.}
+Let $\mathcal W_t$ be the span of the operators on
+$(\mathbb C^2)^{\otimes n}$ that act as the identity outside some set of
+at most $t$ sites, and let $\Pi$ be the orthogonal projection onto $V_n$.
+
+\begin{lemma}[Compression of local operators]\label{set:compression}
+For $0\le t\le n$ the compressions $\Pi X\Pi|_{V_n}$ with
+$X\in\mathcal W_t$ form exactly $\bigoplus_{l\le t}\mathcal T_l$.
+\end{lemma}
+\begin{proof}
+The map $X\mapsto\Pi X\Pi|_{V_n}$ is linear and commutes with
+conjugation by $U^{\otimes n}$ for every $U\in SU(2)$, since $\Pi$
+commutes with $U^{\otimes n}$. The space $\mathcal W_t$ is a sum of
+copies of $\operatorname{End}(\mathbb C^2)^{\otimes s}$ with $s\le t$, and
+these contain only spins at most $s$. The image is therefore a submodule
+of $\operatorname{End}(V_n)$ whose spins are at most $t$, so it lies in
+$\bigoplus_{l\le t}\mathcal T_l$ by Lemma~\ref{set:tensors}. Conversely,
+expanding $J_+^l$ and using $\sigma_+^2=0$ gives
+$J_+^l=l!\sum_{|S|=l}\sigma_+^{\otimes S}$ on $V_n$, where
+$\sigma_+^{\otimes S}$ acts as $\sigma_+$ on the sites of $S$. All
+$\binom nl$ terms have the same compression by permutation symmetry, so
+$J_+^l$ is $l!\binom nl$ times the compression of an operator in
+$\mathcal W_l$. The image is a submodule containing $J_+^l$ for each
+$l\le t$ and hence contains each $\mathcal T_l$ with $l\le t$.
+\end{proof}
+
+Taking $t=n$ shows that every compression to $V_n$ is attained on $n$
+sites. Hence a code has distance at most $n$.
+
+\begin{lemma}[Distance criterion]\label{set:distance}
+Let $C\subset V_n$ be a code with orthogonal projection $P$, and let
+$1\le d\le n$. Then $C$ has distance at least $d$ if and only if $PHP$ is
+a multiple of $P$ for every $H\in\mathcal H_l$ and every $l<d$. It has
+distance exactly $d$ if moreover $PHP$ is not a multiple of $P$ for some
+$H\in\mathcal H_d$.
+\end{lemma}
+\begin{proof}
+Since $P=P\Pi$, the compression of $X$ to $C$ is the compression of
+$\Pi X\Pi$. By Lemma~\ref{set:compression} the compressions of
+$\mathcal W_{d-1}$ are those of $\bigoplus_{l<d}\mathcal T_l$, which is
+spanned by the sets $\mathcal H_l$ with $l<d$. Scalar compression is a
+linear condition, which proves the first claim. If the first claim holds
+and $PHP$ is not scalar for some $H\in\mathcal H_d$, then the operator in
+$\mathcal W_d$ whose compression is $H$ shows that the distance is at
+most $d$.
+\end{proof}
+
+\paragraph{Photon loss.}
+The Schwinger correspondence sends the normalized vector
+$e_w/\binom nw^{1/2}$ to the two-mode Fock state $|n-w,w\rangle$. It
+identifies $V_n$ with the space of $n$ photons in two modes $a,b$, with
+$J_+=a^\dagger b$ and $J_-=b^\dagger a$.
+
+A \emph{loss} of $s$ photons is an operator $a^kb^j$ with $k+j=s$. On
+the space of $n$ photons these are, up to scalar factors, the Kraus
+operators of the pure-loss channel with equal transmissivity in the two
+modes; with unequal transmissivities the Kraus operators carry a further
+factor that is not scalar on that space, and the lemma does not apply.
+
+\begin{lemma}[Loss codes]\label{set:loss}
+If $C\subset V_n$ has distance at least $d$, its image under the
+Schwinger correspondence corrects the error set of all losses of at most
+$d-1$ photons.
+\end{lemma}
+\begin{proof}
+Two losses of different totals map
+$n$ photons to orthogonal photon-number spaces. By the Knill--Laflamme
+condition~\cite{KL97} it suffices that the compression to $C$ of
+$(a^\dagger)^{k'}(b^\dagger)^{j'}a^kb^j$ is scalar whenever
+$k+j=k'+j'=s\le d-1$. These operators span a module under the mode
+rotations $SU(2)$ isomorphic to
+$\operatorname{Sym}^s(\mathbb C^2)\otimes\operatorname{Sym}^s(\mathbb C^2)^*$,
+whose spins are at most $s$. Restriction to the $n$-photon space is
+equivariant, so their restrictions lie in
+$\bigoplus_{l\le s}\mathcal T_l$. By Lemma~\ref{set:distance} their
+compressions to $C$ are scalar.
+\end{proof}

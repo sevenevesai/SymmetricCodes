@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Time-reversal symmetric qubit codes of even distance below the conjectured minimum length},pdfauthor={Mark T. Short}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Time-reversal symmetric qubit codes of even distance\\below the conjectured minimum length}
+\author{Mark T. Short\\[2pt]\small Independent researcher\\\small\url{https://seveneves.ai}}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A permutation-invariant qubit code of distance $d$ has been conjectured
+to need $\lceil(3d^2+1)/4\rceil$ qubits.
+Tiwari gave codes below this length at the odd distances $11$ to $25$,
+spanned by a vector and its time reversal, at the least lengths at which
+such a code can be a regular point of its defining equations.
+We construct codes of distance exactly $d$ on $108,146,190$ and $240$
+qubits for $d=12,14,16,18$, spanned by two vectors fixed by time
+reversal; we know of no earlier code below the conjectured length at
+even distance.
+These lengths are the least even $n\ge(3d^2-d+6)/4$, and no code of this
+type is a regular point of its defining equations at a shorter length;
+the count does not bound the length of codes in general.
+We also certify independently codes of distance exactly $d$ at
+Tiwari's lengths $85,121,161,207,259,319$ and $383$ for
+$d=11,13,\ldots,23$.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/setup}
+\input{sections/reversal}
+\input{sections/count}
+\input{sections/certificates}
+\input{sections/verification}
+\input{sections/open}
+\input{sections/acknowledgments}
+\input{sources/references}
+\end{document}

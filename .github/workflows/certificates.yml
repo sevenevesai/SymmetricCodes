@@ -18,3 +18,13 @@ jobs:
       - run: python -O -S pi-eight-bound/fortynine.py
       - run: python -O -S pi-eight-bound/challenge.py
       - run: python -O pi-eight-bound/interval.py 0 26 43 44 27
+  pi-time-reversal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -O pi-time-reversal/certify.py
+      - run: python pi-time-reversal/crosscheck.py

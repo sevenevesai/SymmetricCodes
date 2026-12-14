@@ -1,0 +1,35 @@
+\section{Open problems}\label{open:section}
+
+\paragraph{Existence at every threshold.}
+Theorems~\ref{thm:main} and~\ref{thm:odd} cover eleven distances, and
+Tiwari~\cite{T26} adds distance $25$ on $453=n^*(25)$ qubits. Whether a
+Kramers code
+of distance $d$ on $n^*(d)$ qubits exists for every odd $d\ge11$, and a
+$\Theta$-real code for every even $d\ge12$, is not proved. Such families
+would bound the minimum length by $3d^2/4-3d/4+O(1)$ for odd $d$ and by
+$3d^2/4-d/4+O(1)$ for even $d$.
+
+\paragraph{Small distances.}
+Table~\ref{cnt:table} allows regular codes at $(d,n)=(7,35)$, $(9,57)$,
+$(6,28)$, $(8,48)$ and $(10,74)$. A numerical search found none of the
+respective type, and no nonexistence is proved here.
+Xiang~\cite{X26} reports that distance seven needs $37$ qubits, which
+would exclude $(7,35)$. At distance eight the minimum length over all
+symmetric codes is $47$, $48$ or $49$~\cite{S26}. For distance nine it
+is reported to lie between $52$ and
+$59$~\cite[Section~7]{T26}, \cite[Proposition~2]{Z26b}.
+
+\paragraph{Singular and unsymmetric codes.}
+Theorem~\ref{thm:count} bounds the length of regular codes only. Codes
+at singular points of the Kramers or real system, and codes without
+time-reversal symmetry, may be shorter than $n^*(d)$. The largest
+general lower bounds known to us are $20n>11d(d+1)$ for every
+$d$~\cite{X26} and, for odd $d$,
+$n\ge1+\lfloor10^6d(d+1)/1{,}813{,}801\rfloor$~\cite[Section~4]{T26};
+they are recent deposits whose proofs we have not checked. Whether the minimum length
+has leading coefficient $3/4$ is open.
+
+\paragraph{Exact amplitudes.}
+The certified codes are specified by cubes of radius $2^{-160}$. No
+closed form of their amplitudes is known, and no symmetry beyond time
+reversal and the permutations of the sites is asserted for them.

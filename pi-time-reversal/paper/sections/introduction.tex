@@ -1,0 +1,224 @@
+\section{Introduction}\label{sec:introduction}
+
+A symmetric qubit code is a two-dimensional complex subspace $C$ of
+$V_n=\operatorname{Sym}^n(\mathbb C^2)\subset(\mathbb C^2)^{\otimes n}$.
+It encodes one qubit and every permutation of the sites acts as the
+identity on it. Its distance is the least number of sites supporting an
+operator whose compression to $C$ is not a multiple of the identity.
+By the Knill--Laflamme condition~\cite{KL97}, distance at least $d$ is
+equivalent to correcting $d-1$ erasures, and distance at least $2t+1$
+to correcting $t$ arbitrary errors. Put
+\begin{equation}\label{eq:length}
+ n_d=\left\lceil(3d^2+1)/4\right\rceil .
+\end{equation}
+For odd $d=2t+1$ this is $3t^2+3t+1$.
+
+We write a vector of $V_n$ as $f=\sum_w f_we_w$, where $e_w$ is the sum
+of the computational strings of Hamming weight $w$. Time reversal is the
+antiunitary map
+\begin{equation}\label{eq:theta}
+ (\Theta f)_w=(-1)^w\,\overline{f_{n-w}} ,
+\end{equation}
+the restriction to $V_n$ of $(iY)^{\otimes n}$ composed with complex
+conjugation in the computational basis. It reverses every collective
+spin component. A \emph{Kramers code} is a code
+$\operatorname{span}\{f,\Theta f\}$ with $n$ odd, where $\Theta^2=-1$.
+A \emph{$\Theta$-real code} is a code with an orthonormal basis of
+vectors fixed by $\Theta$, with $n$ even, where $\Theta^2=1$. Define
+\begin{equation}\label{eq:nstar}
+ n^*(d)=\begin{cases}
+ \text{the least odd } n\ge(3d^2-3d+10)/4, & d\ \text{odd},\\
+ \text{the least even } n\ge(3d^2-d+6)/4, & d\ \text{even}.
+ \end{cases}
+\end{equation}
+Here and throughout, dimensions of manifolds and of real vector spaces
+are real dimensions.
+
+\begin{theorem}\label{thm:main}
+For $d=12,14,16,18$ there is a $\Theta$-real code of distance exactly
+$d$ on $n^*(d)=108,146,190,240$ qubits.
+In every case $n^*(d)<n_d$, with differences $1,2,3,4$.
+\end{theorem}
+
+We know of no earlier code of even distance $d$ on fewer than $n_d$
+qubits. At odd distance such codes were known before this paper.
+He~\cite{H26} gave one at distance nine, and
+Tiwari~\cite[Section~3]{T26} gave Kramers codes of exact distance
+$11,13,\ldots,25$ on $85,121,161,207,259,319,383$ and $453$ qubits. The
+next theorem confirms the first seven of Tiwari's parameters by
+certificates computed independently of his. We have not compared the
+codes themselves with his.
+
+\begin{theorem}[Tiwari~{\cite[Section~3]{T26}}]\label{thm:odd}
+For $d=11,13,15,17,19,21,23$ there is a Kramers code of distance exactly
+$d$ on $n^*(d)=85,121,161,207,259,319,383$ qubits.
+In every case $n^*(d)<n_d$, with differences $6,6,8,10,12,12,14$.
+\end{theorem}
+
+Each code of Theorems~\ref{thm:main} and~\ref{thm:odd} is the unique
+solution of its defining equations in a cube of radius $2^{-160}$ in
+scaled coordinates, with some coordinates held fixed
+(Proposition~\ref{cert:criterion}). The centre of the cube is computed
+by the verification program from a recorded dyadic point by Newton
+steps (Section~\ref{ver:section}).
+No closed form of the amplitudes is asserted.
+
+\begin{corollary}\label{cor:loss}
+The bound $n\ge(3d^2+1)/4$ conjectured by Bond et
+al.~\cite[abstract]{BMOSV26} for every permutation-invariant code
+of distance $d$ on $n$ qubits, equivalently their bound
+$d\le\sqrt{12n-3}/3$~\cite[Conjecture~3.1]{BMOSV26}, and the minimum
+length $n_d$ proposed by
+Giannisis Manes, Subramanian and Jiang~\cite[Conjecture~5]{GMSJ26}, fail
+at the even distances $12$, $14$, $16$ and $18$. For each of the eleven
+distances of Theorems~\ref{thm:main} and~\ref{thm:odd}, a two-mode
+bosonic code with exactly $n^*(d)$ photons corrects $d-1$ photon losses
+in the sense of Lemma~\ref{set:loss}. In particular $108$ photons
+suffice for eleven losses.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives codes of even distance $d$ on fewer than
+$n_d$ qubits, and $n<n_d$ means $n<(3d^2+1)/4$ for an integer $n$.
+Lemma~\ref{set:loss} turns each code of Theorems~\ref{thm:main}
+and~\ref{thm:odd} into a loss code with the same number of photons.
+\end{proof}
+
+At odd distance $d=2t+1$, where $n_d=3t^2+3t+1$, both proposals already
+fail by the codes of He~\cite{H26} for $t=4$ and of Tiwari~\cite{T26} for
+$4\le t\le12$; Theorem~\ref{thm:odd} confirms this for $5\le t\le11$.
+
+The lengths $n^*(d)$ come from a count of equations. Each type of code
+is described by a system of real quadratic equations in a frame of the
+code (Definition~\ref{rev:systems}): one system for arbitrary codes,
+one for Kramers codes and one for $\Theta$-real codes. A code is
+\emph{regular} for a system when the derivative of the system is
+surjective at a frame of the code (Definition~\ref{cnt:regular}).
+
+\begin{theorem}\label{thm:count}
+Let $d\ge2$.
+\begin{enumerate}
+\item Every code of distance at least $d$ that is regular for the
+ general system satisfies $4n\ge3d^2+4$.
+\item (Tiwari~\cite[Section~3.1]{T26}.) For odd $d$, every Kramers
+ code of distance at least $d$ that is regular for the Kramers system
+ satisfies $n\ge n^*(d)$.
+\item For even $d$, every $\Theta$-real code of distance at least $d$
+ that is regular for the real system satisfies $n\ge n^*(d)$.
+\end{enumerate}
+The codes of Theorem~\ref{thm:main} are regular for the real system and
+those of Theorem~\ref{thm:odd} for the Kramers system. Near
+each of them the codes of the same type and distance at least $d$ form a
+smooth manifold of dimension $2(n-1)-3r(2r+1)$ for $d=2r+1$ and
+$2(n-1)-(2r+1)(3r-2)$ for $d=2r$.
+\end{theorem}
+
+Part~(1) gives $n\ge n_d$ for even $d$ and $n\ge n_d+1$ for odd $d$.
+The codes of Theorems~\ref{thm:main} and~\ref{thm:odd} lie below $n_d$,
+so they are singular points of the general system and regular points of
+their own.
+The three bounds concern regular points only. They are not lower bounds
+on the minimum length, which may be attained at singular points or
+without either symmetry. The dimensions in the last assertion lie
+between $3$ and $6$ (Table~\ref{cnt:table}).
+Tiwari obtains part~(2) in the form $2(n+1)\ge3r(2r+1)+7$ for a system
+that includes the normalization of $f$, from three tangent directions
+of frame changes and three of rotations, and notes that it covers
+regular solutions only. We prove it again in Section~\ref{cnt:section}
+because the same argument gives parts~(1) and~(3).
+
+\paragraph{History and significance.}
+Bond et al.~\cite[Conjecture~3.1]{BMOSV26} proposed, for $d=2t+1$,
+that minimal permutation-invariant codes correcting $t$ errors have
+$3t^2+3t+1$ qubits and that every permutation-invariant qubit code on
+$n$ qubits has distance at most $\sqrt{12n-3}/3$. Their abstract states
+the bound $n\ge(3d^2+1)/4$ for codes correcting $d-1$ deletions without
+restriction on $d$, so it covers even distances as well. The counting
+of equations against free parameters that leads to the growth
+$3d^2/4$ goes back to Kubischta and Teixeira~\cite{KT25}.
+Giannisis Manes, Subramanian and
+Jiang~\cite{GMSJ26} constructed two-mode loss codes from finite group
+symmetry, proposed codes of length $n_d$ for all distances in their
+Conjecture~4 and proposed $n_d$ as the minimum in their Conjecture~5.
+Zhang~\cite[Theorem~1]{Z26a} certified codes of length $3t^2+3t+1$
+with binary tetrahedral symmetry for $t\le9$. Zhang and
+Chen~\cite[Equation~(11)]{ZC26} proved $n\ge d(d+1)/2+1$ for every
+symmetric qubit code of distance $d$. Lower bounds with a larger
+leading coefficient have been deposited since: by He~\cite{H26b}, by
+Tiwari~\cite[Section~4]{T26} with
+$\liminf_t n_{\min}(t)/t^2\ge4{,}000{,}000/1{,}813{,}801$, by
+Xiang~\cite{X26} with $20n>11d(d+1)$, and by
+Zhang~\cite[Theorem~2]{Z26a}. We have not checked these proofs and use
+none of them. At distance six the proposed
+length is necessary: Yu~\cite[Theorem~1]{Y26} proved that a two-mode
+code correcting five losses needs $28=n_6$ photons, and
+Lemma~\ref{set:loss} transfers the bound to symmetric qubit codes.
+
+Kubischta and Teixeira~\cite{KT26} derived selection rules for quantum
+codes from time reversal. He~\cite[Theorem~1]{H26} gave the earliest
+code below $n_d$ known to us. It corrects four errors on $59$ qubits,
+and its two words are exchanged by time reversal, so it is a Kramers
+code of distance at least nine. Tiwari~\cite{T26} gave a Kramers code
+of exact distance nine on $59$ qubits and the Kramers codes of exact
+distance $11$ to $25$ listed above, each certified by a contraction
+test in ball arithmetic, together with the count of
+Theorem~\ref{thm:count}(2), which identifies the lengths from $85$ on as
+the least odd lengths at which a Kramers code can be regular.
+Zhang~\cite[Theorem~1]{Z26b} gave a
+code of distance nine at $59$ qubits whose second word is also the
+time reversal of its first (Remark~\ref{rev:zhang}).
+The codes of Theorem~\ref{thm:odd} were found without knowledge of
+Tiwari's deposit of December~5, 2026, which is earlier and has
+priority.
+Theorem~\ref{thm:main} extends the failure of both conjectures to even
+distance; a search of arXiv, Zenodo, GitHub and two public problem
+boards on December~14, 2026 found no earlier code below $n_d$ at even
+distance.
+Theorem~\ref{thm:count} bounds below the lengths at which
+time-reversal codes can be regular points of their defining equations,
+and Theorems~\ref{thm:main} and~\ref{thm:odd} show that the bound is
+attained for $d=12,\ldots,18$ and $d=11,\ldots,23$.
+Neither result changes the leading coefficient $3/4$: by
+\eqref{eq:nstar}, $n^*(d)=3d^2/4-3d/4+O(1)$ for odd $d$ and
+$n^*(d)=3d^2/4-d/4+O(1)$ for even $d$.
+
+\paragraph{Proof strategy.}
+Time reversal multiplies the rank-$l$ part of a Hermitian operator by
+$(-1)^l$ (Lemma~\ref{rev:parity}). This is the selection rule of
+Kubischta and Teixeira~\cite{KT26}; we include a short proof. On a
+Kramers plane all even ranks then compress to scalars, and on a
+$\Theta$-real plane about half of the remaining real conditions hold
+automatically. We count the real equations against the dimension of the
+frame space. Collective rotations and changes of frame give $8$, $7$
+and $5$ independent directions in the kernel of the derivative of the
+general, Kramers and real systems at every frame of a
+code of distance at least two (Lemma~\ref{cnt:kernel}), so
+surjectivity forces the inequalities of Theorem~\ref{thm:count}.
+Counts of Knill--Laflamme equations against free parameters already
+motivate the proposed
+lengths~\cite{KT25}, \cite[Supplement, Section~VI.B]{GMSJ26}. For
+Kramers codes the count at regular points and the resulting local
+dimensions are Tiwari's~\cite[Sections~3 and~3.1]{T26}. He also shows
+that the codes near the $19$-qubit code of Aydin, Alekseyev and
+Barg~\cite{AAB24} and near a $37$-qubit code of distance seven form
+smooth manifolds of dimensions $6$ and $9$, all invariant under time
+reversal~\cite[Sections~3 and~4]{T26b}. What we
+have not found elsewhere is the count for $\Theta$-real codes, which
+predicts the even lengths, the count at regular points of the general
+system, and the local structure of Proposition~\ref{cnt:manifold} for
+general and $\Theta$-real codes. For
+existence we fix
+scale, frame and family directions by freezing coordinates, which
+leaves a square system, and prove a zero with nonsingular Jacobian by
+the test of Krawczyk~\cite{Kra69} and Moore~\cite{Moo77} in ball
+arithmetic~\cite{Joh17}.
+
+\paragraph{Organization.}
+Section~\ref{set:section} expresses distance through spherical tensor
+operators. Section~\ref{rev:section} proves the parity of ranks under
+time reversal and writes the defining systems.
+Section~\ref{cnt:section} proves the inequalities of
+Theorem~\ref{thm:count}. Section~\ref{cert:section} states the
+certificate criterion, lists the certified codes and completes the
+proofs. Section~\ref{ver:section} describes the computation and how to
+repeat it. Section~\ref{open:section} lists open problems. All proof
+ingredients other than the finite computation are supplied in the paper.

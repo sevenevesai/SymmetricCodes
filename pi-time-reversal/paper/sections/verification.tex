@@ -1,0 +1,100 @@
+\section{Computer-assisted verification}\label{ver:section}
+
+The proofs of Theorems~\ref{thm:main} and~\ref{thm:odd} and of the
+regularity assertion of
+Theorem~\ref{thm:count} depend on a finite computation that checks
+conditions~(1)--(3) of Proposition~\ref{cert:criterion} for thirteen
+records. This section states what the computation checks, how to repeat
+it, and what it does not cover.
+
+\paragraph{What is checked.}
+For each record the program builds the integer matrices of the tensors
+$T_{lq}$ for $l\le d$ by the recursion of Section~\ref{set:section} and
+checks exactly that each chain closes, that no $T_{lq}$ vanishes, and
+that $T_{l,-q}$ is a real multiple of $T_{lq}^\dagger$. For even $n$ it
+checks exactly, for every operator of $\mathcal H_l$ with $l\le d$, the
+reality pattern of Lemma~\ref{rev:real} on the coordinate basis of
+$V_n^\Theta$. It forms $G$ and $G_d$ with integer coefficients and checks
+that $G$ has as many components as free coordinates. In ball arithmetic
+at $512$ bits~\cite{Joh17} it refines the free coordinates of the
+recorded centre by Newton steps with a fixed preconditioner $P$, takes
+the cube of radius $\rho=2^{-160}$ about the refined centre, encloses the
+derivative of $G$ over the cube, and evaluates an enclosure of
+$-PG(c)+(I-P\mathbf M)[-\rho,\rho]^m$. Condition~(1) holds when every
+entry of this enclosure is smaller than $\rho$ in absolute value.
+Conditions~(2) and~(3) are checked by enclosing the components of $G_d$
+and the coordinates of $f$ over the cube. The preconditioner $P$ is a
+floating-point inverse of the derivative at the recorded centre; it enters the
+test as an exact dyadic matrix, so its accuracy affects only whether the
+test succeeds. The refined centre is recomputed at each run and is not
+recorded; the recorded centres are given in units of $2^{-64}$.
+Table~\ref{ver:table} lists the outcome.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrcc}
+\toprule
+$d$ & $n$ & $m$ & $k$ & bound in~(1) & gap in~(2)\\
+\midrule
+5 & 19 & 30 & 10 & $6.4\cdot10^{-63}$ & $0.158$\\
+9 & 59 & 108 & 12 & $6.7\cdot10^{-62}$ & $0.088$\\
+11 & 85 & 165 & 7 & $3.3\cdot10^{-61}$ & $0.139$\\
+13 & 121 & 234 & 10 & $1.1\cdot10^{-60}$ & $0.092$\\
+15 & 161 & 315 & 9 & $1.7\cdot10^{-60}$ & $0.101$\\
+17 & 207 & 408 & 8 & $7.1\cdot10^{-60}$ & $0.064$\\
+19 & 259 & 513 & 7 & $2.0\cdot10^{-59}$ & $0.063$\\
+21 & 319 & 630 & 10 & $1.5\cdot10^{-59}$ & $0.047$\\
+23 & 383 & 759 & 9 & $2.7\cdot10^{-59}$ & $0.058$\\
+12 & 108 & 210 & 8 & $4.2\cdot10^{-61}$ & $0.111$\\
+14 & 146 & 287 & 7 & $8.0\cdot10^{-60}$ & $0.094$\\
+16 & 190 & 376 & 6 & $1.0\cdot10^{-59}$ & $0.063$\\
+18 & 240 & 477 & 5 & $1.5\cdot10^{-59}$ & $0.067$\\
+\bottomrule
+\end{tabular}
+\caption{The certified records: distance $d$, length $n$, number $m$ of
+equations, number $k$ of frozen coordinates, an upper bound for the
+entries of the enclosure in condition~(1), to be compared with
+$\rho=2^{-160}\approx6.8\cdot10^{-49}$, and a lower bound for the
+largest absolute value of a component of $G_d$ on the cube. The first
+nine records are Kramers codes and the last four are the $\Theta$-real
+codes of Theorem~\ref{thm:main}.}
+\label{ver:table}
+\end{table}
+
+\paragraph{Reproduction.}
+The records and programs are in the repository and the archived record
+named in the acknowledgments, in the directory
+\texttt{pi-time-reversal}. The computation was
+run with Python~3.13.2, python-flint~0.7.1 and NumPy~2.1.3; the
+cross-check below uses mpmath~1.3.0. From the root of the repository:
+\begin{verbatim}
+python -O pi-time-reversal/certify.py
+python pi-time-reversal/crosscheck.py
+\end{verbatim}
+The first command prints one line ending in \texttt{PASS} per record,
+then \texttt{PASS}, and exits with status $0$. The second recomputes, in
+floating point with 40 significant digits, the reduced matrices of the
+two words on $t$ sites for $t=d-1$ and $t=d$, without using the tensors
+or Lemma~\ref{rev:parity}. For $0\le a,b\le t$ and $x,y\in\{f,g\}$ put
+$L_{ab}(x,y)=\sum_h\binom{n-t}{h}\,\overline{x_{h+a}}\,y_{h+b}$.
+Distance at least $t+1$ means $L_{ab}(f,f)=L_{ab}(g,g)$ and
+$L_{ab}(f,g)=L_{ab}(g,f)=0$ for all $a,b$. The program divides
+$|L_{ab}(f,f)-L_{ab}(g,g)|$, $|L_{ab}(f,g)|$ and $|L_{ab}(g,f)|$ by
+$\sum_h\binom{n-t}{h}\,|f_{h+a}|\,|f_{h+b}|$ and reports the largest
+quotient. It is at most $2.6\cdot10^{-15}$ at $t=d-1$ and at least
+$0.23$ at $t=d$ for every record. The denominator can be much smaller
+than the Cauchy--Schwarz scale
+$(L_{aa}(f,f)L_{bb}(f,f))^{1/2}$, so the value at $t=d$ shows that the
+conditions fail there, not by how much. It is a consistency check
+and not part of the proof: exact distance is proved by condition~(2) of
+Proposition~\ref{cert:criterion}.
+
+\paragraph{What is not checked.}
+No part of the paper is formalized in a proof assistant. The lemmas of
+Sections~\ref{set:section}--\ref{cert:section} are proved in the text
+only. The computation assumes the correctness of the ball arithmetic
+library and of the program that writes the components of
+Definition~\ref{rev:systems}; the exact checks above test the tensors and
+the reality pattern but not the assembly of the components. The
+numerical search that produced the recorded centres is not part of the
+proof.

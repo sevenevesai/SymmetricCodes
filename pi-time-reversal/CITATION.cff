@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper."
+type: software
+title: "Time-reversal symmetric qubit codes of even distance below the conjectured minimum length"
+authors:
+  - family-names: Short
+    given-names: Mark T.
+    affiliation: SevenevesAI
+version: 1.0.0
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25189206
+url: https://github.com/sevenevesai/SymmetricCodes/tree/pi-time-reversal-v1.0.0/pi-time-reversal
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Time-reversal symmetric qubit codes of even distance below the conjectured minimum length"
+  authors:
+    - family-names: Short
+      given-names: Mark T.
+      affiliation: SevenevesAI
+  year: 2026
+  month: 12
+  doi: 10.5281/zenodo.25189206
+  url: https://doi.org/10.5281/zenodo.25189206

@@ -1,0 +1,213 @@
+\section{Time reversal and the defining systems}\label{rev:section}
+
+This section shows that time reversal multiplies the rank-$l$ part of a
+Hermitian operator by $(-1)^l$, deduces which compression conditions hold
+automatically on Kramers and $\Theta$-real planes, and writes the three
+systems of real quadratic equations counted in
+Section~\ref{cnt:section} and certified in Section~\ref{cert:section}.
+The parity of ranks is the selection rule of Kubischta and
+Teixeira~\cite[Equation~(23)]{KT26}, who deduce that on a Kramers pair
+the even ranks compress to scalars and that a Kramers code has odd
+distance~\cite[Equations~(9) and~(24)--(25)]{KT26}, and that a vector
+fixed by $\Theta$ on an even number of qubits has vanishing odd-weight
+expectations~\cite[Equation~(7)]{KT26}. The parity is also used by He~\cite{H26} and
+Tiwari~\cite[Section~3.1]{T26} for their Kramers codes and in the proof
+of Zhang's lower bound
+for distance nine~\cite[proof of Proposition~2]{Z26b}. We include a
+short proof in the present coordinates.
+
+\begin{lemma}[Time reversal]\label{rev:basic}
+The map $\Theta$ of~\eqref{eq:theta} is antiunitary, that is
+$\langle\Theta u,\Theta v\rangle=\langle v,u\rangle$, and
+$\Theta^2=(-1)^n$. It satisfies $\Theta J_\pm\Theta^{-1}=-J_\mp$ and
+$\Theta J_k\Theta^{-1}=-J_k$ for $k=x,y,z$, and it commutes with every
+rotation $e^{-i\theta J_k}$.
+\end{lemma}
+\begin{proof}
+Substituting $w\mapsto n-w$ in the inner product gives
+$\langle\Theta u,\Theta v\rangle=\sum_w\binom nw u_{n-w}\overline{v_{n-w}}
+=\langle v,u\rangle$, and
+$(\Theta^2f)_w=(-1)^w(-1)^{n-w}f_w$. In coordinates
+$(J_-f)_w=wf_{w-1}$ and $(J_+f)_w=(n-w)f_{w+1}$, so
+\[
+ (\Theta J_-f)_w=(-1)^w(n-w)\overline{f_{n-w-1}}=-(J_+\Theta f)_w .
+\]
+Conjugating $\Theta J_-\Theta^{-1}=-J_+$ by $\Theta$ and using that
+$\Theta^2$ is a scalar gives $\Theta J_+\Theta^{-1}=-J_-$. The operator
+$J_z$ is diagonal with real entries $n/2-w$, which change sign under
+$w\mapsto n-w$, so $\Theta J_z\Theta^{-1}=-J_z$. Since $\Theta$ is
+antilinear, $\Theta J_x\Theta^{-1}=-J_x$ and
+$\Theta J_y\Theta^{-1}=\Theta\bigl(-\tfrac i2(J_+-J_-)\bigr)\Theta^{-1}
+=\tfrac i2(-J_-+J_+)=-J_y$. Hence
+$\Theta e^{-i\theta J_k}\Theta^{-1}=e^{(+i\theta)(-J_k)}=e^{-i\theta J_k}$.
+\end{proof}
+
+\begin{lemma}[Parity of ranks]\label{rev:parity}
+For every $l$ and every $X\in\mathcal T_l$,
+$\Theta X^\dagger\Theta^{-1}=(-1)^lX$. In particular
+$\Theta H\Theta^{-1}=(-1)^lH$ for every Hermitian $H\in\mathcal T_l$.
+\end{lemma}
+\begin{proof}
+The case $l=0$ is immediate. Let $l\ge1$ and
+$\Phi(X)=\Theta X^\dagger\Theta^{-1}$. The two antilinear operations make
+$\Phi$ complex-linear. Using $J_-^\dagger=J_+$ and
+Lemma~\ref{rev:basic},
+\[
+ \Phi([J_-,X])=\Theta[X^\dagger,J_+]\Theta^{-1}
+ =[\Phi(X),-J_-]=[J_-,\Phi(X)] .
+\]
+Moreover $\Phi(J_+^l)=\Theta J_-^l\Theta^{-1}=(-J_+)^l=(-1)^lJ_+^l$. By
+induction on $l-q$, $\Phi(T_{lq})=(-1)^lT_{lq}$ for every $q$, and
+linearity gives the claim on $\mathcal T_l$.
+\end{proof}
+
+\begin{lemma}[Pairing]\label{rev:pairing}
+For $u,v\in V_n$ and Hermitian $H\in\mathcal T_l$,
+$\langle\Theta u,H\Theta v\rangle=(-1)^l\langle v,Hu\rangle$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{rev:parity}, $H\Theta=(-1)^l\Theta H$. Antiunitarity gives
+$\langle\Theta u,\Theta Hv\rangle=\langle Hv,u\rangle=\langle v,Hu\rangle$.
+\end{proof}
+
+\paragraph{Kramers planes.}
+For odd $n$ and $f\in V_n$ put
+\[
+ A_{lq}(f)=\langle f,T_{lq}f\rangle,\qquad
+ B_{lq}(f)=\langle f,T_{lq}\Theta f\rangle .
+\]
+
+\begin{lemma}[Kramers planes]\label{rev:kramers}
+Let $n$ be odd and $f\in V_n$ nonzero. Then $\Theta f$ is orthogonal to
+$f$ and has the same norm, so $C=\operatorname{span}\{f,\Theta f\}$ is a
+code. For even $l$ every Hermitian $H\in\mathcal T_l$ has scalar
+compression to $C$. For odd $l$ every element of $\mathcal T_l$ has scalar
+compression to $C$ if and only if $A_{lq}(f)=B_{lq}(f)=0$ for
+$-l\le q\le l$. Hence, for odd $d\le n$, the code $C$ has distance at
+least $d$ if and only if $A_{lq}(f)=B_{lq}(f)=0$ for every odd $l<d$ and
+every $q$.
+\end{lemma}
+\begin{proof}
+Antiunitarity gives $\|\Theta f\|=\|f\|$ and
+$\langle\Theta f,f\rangle=\langle\Theta f,\Theta(\Theta f)\rangle
+=-\langle\Theta f,f\rangle$, so $\langle\Theta f,f\rangle=0$. Let
+$H\in\mathcal T_l$ be Hermitian. Lemma~\ref{rev:pairing} with $u=v=f$
+gives $\langle\Theta f,H\Theta f\rangle=(-1)^l\langle f,Hf\rangle$. With
+$u=f$ and $v=\Theta f$ it gives
+$-\langle\Theta f,Hf\rangle=(-1)^l\langle\Theta f,Hf\rangle$. For even
+$l$ the off-diagonal entry vanishes and the diagonal entries agree, so the
+compression is scalar. For odd $l$ the diagonal entries are
+$\pm\langle f,Hf\rangle$, so the compression is scalar if and only if
+$\langle f,Hf\rangle=\langle f,H\Theta f\rangle=0$. Every
+$T\in\mathcal T_l$ is $H_1+iH_2$ with $H_1,H_2\in\mathcal T_l$ Hermitian
+by Lemma~\ref{set:tensors}, so these conditions for all Hermitian $H$ are
+equivalent to $\langle f,Tf\rangle=\langle f,T\Theta f\rangle=0$ for all
+$T\in\mathcal T_l$, and hence for the basis $T_{lq}$. The last statement
+follows from Lemma~\ref{set:distance}.
+\end{proof}
+
+By Lemma~\ref{set:tensors}, $A_{l,-q}=\mu_{lq}\overline{A_{lq}}$ for
+$q\ge1$ and $A_{l0}$ is real. The values $A_{lq}$ with $q\ge0$ and
+$B_{lq}$ with $|q|\le l$ therefore carry $3(2l+1)$ real conditions per
+odd rank.
+
+\paragraph{$\Theta$-real planes.}
+For even $n$ the map $\Theta$ is an antilinear involution. Its fixed
+vectors form a real subspace $V_n^\Theta$ with
+$V_n=V_n^\Theta\oplus iV_n^\Theta$, of real dimension $n+1$.
+
+\begin{lemma}[$\Theta$-real planes]\label{rev:real}
+Let $n$ be even, $u,v\in V_n^\Theta$ and $H\in\mathcal T_l$ Hermitian.
+Then $\langle u,Hv\rangle$ is real for even $l$ and imaginary for odd
+$l$, and $\langle u,Hu\rangle=0$ for odd $l$. Let $(f,g)$ be an
+orthogonal basis of equal norms of a code $C$ with $f,g\in V_n^\Theta$.
+Then $H$ has scalar compression to $C$ if and only if
+$\langle f,Hf\rangle=\langle g,Hg\rangle$ and $\langle f,Hg\rangle=0$
+for even $l$, and if and only if $\operatorname{Im}\langle f,Hg\rangle=0$
+for odd $l$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{rev:pairing} with $\Theta u=u$ and $\Theta v=v$ gives
+$\langle u,Hv\rangle=(-1)^l\langle v,Hu\rangle=(-1)^l
+\overline{\langle u,Hv\rangle}$, which is the first claim. For odd $l$
+the real number $\langle u,Hu\rangle$ is also imaginary, hence zero. The
+compression of $H$ in the basis $(f,g)$ is $\|f\|^{-2}$ times the matrix
+of the numbers $\langle x,Hy\rangle$ with $x,y\in\{f,g\}$, whose
+off-diagonal entries are conjugate. For even $l$ this matrix is real
+symmetric. For odd $l$ its diagonal vanishes and its off-diagonal entry
+is imaginary. In both cases it is scalar exactly under the stated
+conditions.
+\end{proof}
+
+\paragraph{The systems.}
+Fix $d\ge2$ and $n\ge d$. Write $d=2r+1$ for odd $d$ and $d=2r$ for
+even $d$.
+
+\begin{definition}[Defining systems]\label{rev:systems}
+\begin{enumerate}
+\item The \emph{general system} $F^G\colon V_n\times V_n\to\mathbb R^{3d^2}$
+ has, for each $l<d$ and $H\in\mathcal H_l$, the three components
+ $\langle f,Hf\rangle-\langle g,Hg\rangle$,
+ $\operatorname{Re}\langle f,Hg\rangle$ and
+ $\operatorname{Im}\langle f,Hg\rangle$.
+\item For odd $n$ and odd $d$, the \emph{Kramers system}
+ $F^K\colon V_n\to\mathbb R^{m_K}$ with $m_K=3r(2r+1)$ has, for each odd
+ $l<d$, the components $A_{l0}$, the real and imaginary parts of
+ $A_{lq}$ for $1\le q\le l$, and the real and imaginary parts of
+ $B_{lq}$ for $|q|\le l$.
+\item For even $n$ and even $d$, the \emph{real system}
+ $F^R\colon V_n^\Theta\times V_n^\Theta\to\mathbb R^{m_R}$ with
+ $m_R=(2r+1)(3r-2)+2$ has, for $l=0$ and each even $l<d$ and each
+ $H\in\mathcal H_l$, the components
+ $\langle f,Hf\rangle-\langle g,Hg\rangle$ and $\langle f,Hg\rangle$, and
+ for each odd $l<d$ and $H\in\mathcal H_l$ the component
+ $\operatorname{Im}\langle f,Hg\rangle$.
+\end{enumerate}
+\end{definition}
+
+The components of $F^R$ are real by Lemma~\ref{rev:real}. The counts
+follow from $|\mathcal H_l|=2l+1$: the general system has
+$\sum_{l<d}3(2l+1)=3d^2$ components, the Kramers system has
+$\sum_{k=1}^r3(4k-1)=3r(2r+1)$, and the real system has
+$2+\sum_{k=1}^r(4k-1)+2\sum_{k=1}^{r-1}(4k+1)=6r^2-r$, which equals
+$(2r+1)(3r-2)+2$.
+
+\begin{lemma}[Zero sets]\label{rev:zeros}
+\begin{enumerate}
+\item For $f\ne0$, $F^G(f,g)=0$ if and only if $f$ and $g$ are orthogonal
+ of equal norm and $\operatorname{span}\{f,g\}$ is a code of distance at
+ least $d$.
+\item For odd $n$, odd $d$ and $f\ne0$, $F^K(f)=0$ if and only if
+ $\operatorname{span}\{f,\Theta f\}$ has distance at least $d$.
+\item For even $n$, even $d$ and nonzero $f\in V_n^\Theta$, $F^R(f,g)=0$
+ if and only if $f$ and $g$ are orthogonal of equal norm and
+ $\operatorname{span}\{f,g\}$ is a $\Theta$-real code of distance at least
+ $d$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $F^G$ and $F^R$ the components with $H=I$ state that $f$ and $g$ are
+orthogonal of equal norm, so $g\ne0$ and the span is a plane. The
+compression of $H$ in the basis $(f,g)$ is then $\|f\|^{-2}$ times the
+matrix of the numbers $\langle x,Hy\rangle$, which is scalar exactly when
+the components for $H$ vanish; for $F^R$ this is Lemma~\ref{rev:real}.
+Lemma~\ref{set:distance} gives parts~(1) and~(3), and part~(2) is
+Lemma~\ref{rev:kramers}.
+\end{proof}
+
+\begin{remark}\label{rev:zhang}
+He's code on $59$ qubits is the span of a vector $u$ and
+$\Theta u$~\cite[Section~3]{H26}, so it is a Kramers code by
+construction. Its conditions of odd parity are $108$ real equations in
+$u$, the number $m_K$ of Definition~\ref{rev:systems} at $d=9$.
+Tiwari's codes, including the one of distance nine on $59$ qubits, are
+spans of a unit vector and its time reversal~\cite[Sections~2
+and~3]{T26}; his system is $F^K$ together with the normalization.
+Zhang's code of distance nine on $59$ qubits~\cite[Equation~(1)]{Z26b}
+has words $A$ and $B$ with $B(w)=(-1)^w\overline{A(59-w)}$ on each string
+of weight $w$. In the present notation $B=\Theta A$, so it is a Kramers
+code. Its first word is supported on weights divisible by three, which
+is not part of Definition~\ref{rev:systems}. The certified code of
+distance nine on $59$ qubits in Table~\ref{ver:table} has no such
+restriction.
+\end{remark}
